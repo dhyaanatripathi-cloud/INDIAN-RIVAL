@@ -4,680 +4,403 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INDIAN RIVAL | Learn. Experiment. Invent.</title>
+<title>INDIAN RIVAL</title>
 <style>
-:root {
-  --bg:#07111f;
-  --panel:#101f32;
-  --panel2:#162941;
-  --text:#f4f8ff;
-  --muted:#a9bbd0;
-  --orange:#ff8b32;
-  --blue:#36b8ff;
-  --green:#42dfa0;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#091626ee;
-  border-bottom:1px solid #263b54;
-  padding:14px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.logo {
-  font-size:25px;
-  font-weight:900;
-  color:var(--orange);
-  letter-spacing:1px;
-}
-nav {display:flex;gap:8px;flex-wrap:wrap}
-button {
-  border:0;
-  border-radius:10px;
-  padding:11px 16px;
-  cursor:pointer;
-  font-weight:bold;
-  background:#20364f;
-  color:white;
-  transition:.2s;
-}
-button:hover {transform:translateY(-2px);background:#315477}
-button.primary {background:var(--orange);color:#111}
-button.green {background:var(--green);color:#071a14}
-button.blue {background:var(--blue);color:#061522}
-main {max-width:1200px;margin:auto;padding:25px 18px}
-.hero {
-  padding:55px 25px;
-  text-align:center;
-  border-radius:24px;
-  background:linear-gradient(135deg,#122d4a,#183b56,#30294c);
-  border:1px solid #355574;
-}
-.hero h1 {font-size:clamp(36px,7vw,65px);margin:0 0 12px}
-.hero h1 span {color:var(--orange)}
-.hero p {color:var(--muted);font-size:18px;line-height:1.6}
-.india {color:#ffae50;font-weight:bold;letter-spacing:2px}
-.tagline {font-weight:bold;letter-spacing:3px;color:var(--green)}
-.section-title {margin:35px 0 18px;font-size:26px}
-.subject-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:16px;
-}
-.subject-card {
-  background:var(--panel);
-  border:1px solid #29415d;
-  padding:23px;
-  border-radius:18px;
-  cursor:pointer;
-  transition:.2s;
-}
-.subject-card:hover {transform:translateY(-5px);border-color:var(--orange)}
-.subject-icon {font-size:42px}
-.subject-card h3 {margin:12px 0 6px}
-.subject-card p {color:var(--muted);line-height:1.5}
-.panel {
-  background:var(--panel);
-  border:1px solid #29415d;
-  border-radius:18px;
-  padding:22px;
-  margin:18px 0;
-}
-.hidden {display:none!important}
-.back {margin-bottom:18px}
-.mode-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:15px;
-}
-.mode-card {
-  background:var(--panel2);
-  padding:25px;
-  border-radius:16px;
-  border:1px solid #385573;
-}
-.mode-card h3 {font-size:23px}
-.mode-card p {color:var(--muted);line-height:1.6}
-.lesson-list {display:grid;gap:12px}
-.lesson {
-  background:var(--panel2);
-  border-radius:13px;
-  padding:17px;
-  border:1px solid #2d4662;
-}
-.lesson h3 {margin-top:0}
-.lesson p {line-height:1.65;color:#d0dceb}
-.lesson button {margin:5px 5px 0 0}
-.model-wrap {
-  background:radial-gradient(circle at center,#234b6b,#0b192a 70%);
-  border:1px solid #3b6687;
-  border-radius:20px;
-  padding:18px;
-  overflow:hidden;
-}
-.model-heading {text-align:center}
-.model-heading h2 {margin-bottom:5px}
-.model-heading p {color:var(--muted)}
-.model-stage {
-  height:390px;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  perspective:1000px;
-  overflow:hidden;
-  touch-action:none;
-  cursor:grab;
-  user-select:none;
-}
-.model-stage:active {cursor:grabbing}
-.model {
-  width:230px;
-  height:230px;
-  position:relative;
-  transform-style:preserve-3d;
-  transform:rotateX(-20deg) rotateY(25deg) scale(var(--zoom,1));
-  transition:transform .08s linear;
-}
-.model .part {
-  position:absolute;
-  transform-style:preserve-3d;
-}
-.cube {
-  width:170px;height:170px;
-  left:30px;top:30px;
-}
-.face {
-  position:absolute;
-  width:170px;height:170px;
-  border:2px solid #ffffff9c;
-  display:flex;align-items:center;justify-content:center;
-  font-size:65px;
-  background:#249be888;
-  box-shadow:inset 0 0 30px #ffffff22;
-  backface-visibility:visible;
-}
-.front {transform:translateZ(85px)}
-.backface {transform:rotateY(180deg) translateZ(85px)}
-.right {transform:rotateY(90deg) translateZ(85px)}
-.left {transform:rotateY(-90deg) translateZ(85px)}
-.top {transform:rotateX(90deg) translateZ(85px)}
-.bottom {transform:rotateX(-90deg) translateZ(85px)}
-.sphere {
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#ffb4c0,#e83d66 40%,#761d49 80%);
-  box-shadow:inset -18px -15px 35px #290c2e,0 0 35px #fa4d8b88;
-}
-.heart {
-  width:155px;height:155px;
-  left:38px;top:38px;
-  border-radius:45% 45% 50% 50%;
-  background:radial-gradient(circle at 30% 25%,#ff9c9c,#e32e54 55%,#701b42);
-  box-shadow:inset -15px -15px 25px #4d1230,0 0 35px #ff527788;
-  transform:rotate(-45deg);
-}
-.heart:before,.heart:after {
-  content:"";position:absolute;width:155px;height:155px;
-  border-radius:50%;background:inherit;
-}
-.heart:before {top:-75px;left:0}
-.heart:after {left:75px;top:0}
-.atom-core {
-  width:65px;height:65px;left:82px;top:82px;
-  border-radius:50%;background:radial-gradient(circle,#fff27d,#ff8b22 55%,#d64014);
-  box-shadow:0 0 35px #ffb52b;
-}
-.orbit {
-  width:220px;height:95px;left:5px;top:68px;
-  border:3px solid #5de3ff;border-radius:50%;
-  box-shadow:0 0 14px #36b8ff;
-}
-.orbit.one {transform:rotateZ(0deg) rotateX(65deg)}
-.orbit.two {transform:rotateZ(60deg) rotateX(65deg)}
-.orbit.three {transform:rotateZ(120deg) rotateX(65deg)}
-.electron {
-  width:19px;height:19px;border-radius:50%;
-  background:#64eaff;box-shadow:0 0 18px #64eaff;
-  left:103px;top:25px;
-}
-.molecule-center {
-  width:70px;height:70px;left:80px;top:80px;
-  border-radius:50%;background:#e82d4f;
-  box-shadow:0 0 25px #ff4b65;
-}
-.molecule-small {
-  width:48px;height:48px;border-radius:50%;
-  background:#e8f4ff;box-shadow:0 0 18px #b8e6ff;
-}
-.molecule-small.a {left:20px;top:30px}
-.molecule-small.b {left:165px;top:145px}
-.rod {
-  position:absolute;height:13px;width:125px;
-  background:#c5d5e8;left:52px;top:108px;
-  transform:rotate(35deg);
-}
-.gear {
-  width:150px;height:150px;left:40px;top:40px;
-  border:18px dashed #ffb13b;border-radius:50%;
-  box-shadow:0 0 25px #ff9e2e88;
-}
-.gear:after {
-  content:"";position:absolute;inset:25px;border:10px solid #54caff;border-radius:50%;
-}
-.motor-core {
-  width:75px;height:75px;left:77px;top:77px;
-  border-radius:50%;background:linear-gradient(45deg,#e1eaf3,#718ca8);
-  border:8px solid #ff9d36;
-}
-.ring {
-  width:180px;height:180px;left:25px;top:25px;
-  border:12px solid #42d5ff;border-radius:50%;
-  box-shadow:0 0 22px #42d5ff88;
-}
-.water {
-  width:150px;height:150px;left:40px;top:40px;
-  border-radius:50% 50% 55% 45%;
-  transform:rotate(45deg);
-  background:linear-gradient(135deg,#a8f1ff,#168de8 65%,#064b91);
-  box-shadow:inset -15px -15px 25px #003e77,0 0 30px #36b8ff88;
-}
-.model-label {
-  text-align:center;
-  color:#d8eaff;
-  font-size:13px;
-  margin-top:-5px;
-}
-.controls {display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px}
-.controls button {min-width:90px}
-.model-info {
-  background:#0a1b2b;
-  border-radius:12px;
-  padding:15px;
-  line-height:1.6;
-  color:#dceaff;
-}
-.model-info strong {color:var(--green)}
-.quiz-question {font-size:21px;line-height:1.5}
-.option {
-  display:block;width:100%;text-align:left;margin:9px 0;
-  background:#1a3049;padding:15px;border:1px solid #385573;
-}
-.option.correct {background:#126b4b}
-.option.wrong {background:#8b2e39}
-.feedback {font-weight:bold;margin-top:12px;line-height:1.5}
-footer {
-  margin-top:45px;padding:30px 15px;text-align:center;
-  border-top:1px solid #29415d;color:var(--muted);
-}
-footer strong {color:var(--orange)}
-.about-card {text-align:center;padding:35px}
-.about-card h1 {font-size:42px;color:var(--orange)}
-.about-card h2 {color:var(--green)}
-.small {color:var(--muted);font-size:13px}
-@media(max-width:600px) {
-  header {justify-content:center}
-  .logo {width:100%;text-align:center}
-  nav {justify-content:center}
-  .model-stage {height:310px}
-  .model {transform:rotateX(-20deg) rotateY(25deg) scale(var(--zoom,1)) scale(.85)}
-  .hero {padding:35px 15px}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#071321;color:#f5f8ff;font-family:Arial,sans-serif}
+header{padding:16px 5%;background:#0c1c2e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:#ff963c}
+button{border:0;padding:12px 17px;border-radius:9px;background:#263d59;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{filter:brightness(1.2)}
+.primary{background:#ff963c;color:#111}
+.green{background:#36d99a;color:#071b14}
+.blue{background:#39b9ff;color:#071321}
+main{max-width:1100px;margin:auto;padding:22px}
+.hidden{display:none!important}
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(130deg,#173858,#292b53);border-radius:22px}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:10px}
+.hero h1 span{color:#ff963c}
+.hero p{color:#c4d5e8;line-height:1.6}
+.india{color:#ffb45e;font-weight:bold;letter-spacing:3px}
+.tag{color:#50e6a7;letter-spacing:3px;font-weight:bold}
+h2{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#12253a;border:1px solid #2e4b68;border-radius:16px;padding:20px;cursor:pointer}
+.card:hover{border-color:#ff963c;transform:translateY(-3px)}
+.card p,.muted{color:#b6c9dd;line-height:1.6}
+.icon{font-size:40px}
+.panel{background:#12253a;border:1px solid #2e4b68;padding:20px;border-radius:16px;margin:15px 0}
+.mode{background:#192f49;padding:23px;border-radius:15px}
+.lesson{background:#192f49;padding:18px;border-radius:13px;margin:12px 0}
+.diagram{background:#f3f8ff;border-radius:15px;padding:12px;margin:15px 0;text-align:center;overflow:hidden}
+.diagram svg{width:100%;max-width:650px;height:auto;display:block;margin:auto}
+.diagram-title{color:#142b43;font-weight:bold;font-size:18px;margin:8px}
+.explain{line-height:1.75;color:#dce9f7}
+.explain strong{color:#54e4a7}
+.quiz-option{display:block;width:100%;text-align:left;background:#203a57;margin:9px 0;padding:15px}
+.correct{background:#08794f}
+.wrong{background:#9c3442}
+footer{text-align:center;padding:30px;color:#aabbd0;border-top:1px solid #29435d;margin-top:40px}
+footer strong{color:#ff963c}
+@media(max-width:600px){header{justify-content:center}.logo{width:100%;text-align:center}main{padding:14px}.hero{padding:35px 12px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">🇮🇳 INDIAN RIVAL</div>
-  <nav>
-    <button onclick="showHome()" id="homeBtn">Home</button>
-    <button onclick="showAbout()" id="aboutBtn">About</button>
-    <button onclick="toggleLanguage()" id="languageBtn">ગુજરાતી</button>
-  </nav>
+<div class="logo">🇮🇳 INDIAN RIVAL</div>
+<nav>
+<button onclick="home()">Home</button>
+<button onclick="about()">About</button>
+<button onclick="languageToggle()" id="langButton">ગુજરાતી</button>
+</nav>
 </header>
 
 <main>
-  <section id="homePage">
-    <div class="hero">
-      <div class="india">MADE IN INDIA 🇮🇳</div>
-      <h1>INDIAN <span>RIVAL</span></h1>
-      <p class="tagline">LEARN. EXPERIMENT. INVENT.</p>
-      <p>Explore knowledge. Understand science. Discover the world through practical learning.</p>
-      <p>Class 9 | GSEB + CBSE | English + Gujarati</p>
-      <button class="primary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">START LEARNING</button>
-    </div>
+<section id="home">
+<div class="hero">
+<div class="india">MADE IN INDIA 🇮🇳</div>
+<h1>INDIAN <span>RIVAL</span></h1>
+<div class="tag">LEARN. EXPERIMENT. INVENT.</div>
+<p>Explore Mathematics, Science and Technology through MCQs, practical knowledge, real-life examples and educational diagrams.</p>
+<p>CLASS 9 | GSEB + CBSE | ENGLISH + GUJARATI</p>
+<button class="primary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">START LEARNING</button>
+</div>
+<h2>Explore Your Subjects</h2>
+<div class="grid" id="subjects"></div>
+</section>
 
-    <h2 class="section-title" id="subjectTitle">Explore Your Subjects</h2>
-    <div class="subject-grid" id="subjects"></div>
-  </section>
+<section id="subjectPage" class="hidden">
+<button onclick="home()">← Back</button>
+<h1 id="subjectHeading"></h1>
+<p class="muted" id="subjectDescription"></p>
+<div class="grid">
+<div class="mode">
+<h2>📝 MCQ Learning</h2>
+<p class="muted">Test your knowledge with questions, answers and explanations.</p>
+<button class="primary" onclick="startMode('mcq')">Start MCQ</button>
+</div>
+<div class="mode">
+<h2>🔬 Practical Knowledge</h2>
+<p class="muted">Learn concepts with colourful diagrams, real-life examples and activities.</p>
+<button class="green" onclick="startMode('practical')">Explore Practical</button>
+</div>
+</div>
+</section>
 
-  <section id="subjectPage" class="hidden">
-    <button class="back" onclick="showHome()">← Back to Subjects</button>
-    <h1 id="subjectName"></h1>
-    <p id="subjectDescription" style="color:var(--muted)"></p>
-    <div class="mode-grid">
-      <div class="mode-card">
-        <div style="font-size:42px">📝</div>
-        <h3 id="mcqTitle">MCQ Learning</h3>
-        <p id="mcqDescription">Test your knowledge with multiple-choice questions and explanations.</p>
-        <button class="primary" onclick="showMode('mcq')">Start MCQ</button>
-      </div>
-      <div class="mode-card">
-        <div style="font-size:42px">🔬</div>
-        <h3 id="practicalTitle">Practical Knowledge</h3>
-        <p id="practicalDescription">Understand real-life concepts with interactive models and activities.</p>
-        <button class="green" onclick="showMode('practical')">Explore Practical</button>
-      </div>
-    </div>
-  </section>
+<section id="learningPage" class="hidden">
+<button onclick="backSubject()">← Back</button>
+<h1 id="learningHeading"></h1>
+<div id="learningContent"></div>
+</section>
 
-  <section id="modePage" class="hidden">
-    <button class="back" onclick="showSubject()">← Back</button>
-    <h1 id="modeHeading"></h1>
-    <div id="modeContent"></div>
-  </section>
-
-  <section id="aboutPage" class="hidden">
-    <button class="back" onclick="showHome()">← Back to Home</button>
-    <div class="panel about-card">
-      <div style="font-size:55px">🇮🇳</div>
-      <h1>MADE IN INDIA</h1>
-      <h2>INDIAN RIVAL</h2>
-      <h3>LEARN. EXPERIMENT. INVENT.</h3>
-      <p>Interactive Class 9 learning for GSEB and CBSE students.</p>
-      <p>Learn through MCQs, practical knowledge, real-life examples and interactive diagrams.</p>
-      <h2>KRISHAV TRIPATHI</h2>
-      <p><strong>FOUNDER &amp; CREATOR</strong></p>
-      <p>Proudly Made in India. Built for the future of learning.</p>
-    </div>
-  </section>
+<section id="aboutPage" class="hidden">
+<button onclick="home()">← Back</button>
+<div class="panel" style="text-align:center;padding:35px">
+<h1 style="color:#ff963c">MADE IN INDIA 🇮🇳</h1>
+<h2>INDIAN RIVAL</h2>
+<h3>LEARN. EXPERIMENT. INVENT.</h3>
+<p>Interactive Class 9 learning platform for GSEB and CBSE students.</p>
+<h2 style="color:#50e6a7">KRISHAV TRIPATHI</h2>
+<h3>FOUNDER & CREATOR</h3>
+<p>Proudly Made in India. Built for the future of learning.</p>
+</div>
+</section>
 </main>
 
 <footer>
-  <strong>INDIAN RIVAL 🇮🇳</strong>
-  <p>LEARN. EXPERIMENT. INVENT.</p>
-  <p>MADE IN INDIA</p>
+<strong>INDIAN RIVAL 🇮🇳</strong>
+<p>LEARN. EXPERIMENT. INVENT.</p>
+<p>MADE IN INDIA</p>
 </footer>
 
 <script>
-let language = "en";
-let currentSubject = "math";
-let currentMode = "practical";
-let currentLesson = null;
-let questionIndex = 0;
-let score = 0;
-let answered = false;
-let rotationX = -20;
-let rotationY = 25;
-let zoom = 1;
+let lang="en",current="math",mode="practical",qIndex=0,score=0,answered=false;
 
-const subjects = {
-  math: {
-    icon:"📐", name:"Mathematics", gu:"ગણિત",
-    description:"Discover mathematics in daily life, shapes, numbers and calculations.",
-    lessons:[
-      {title:"3D Geometry",gu:"ત્રિ-પરિમાણીય ભૂમિતિ",model:"cube",
-       explanation:"A cube is a three-dimensional shape. It has 6 square faces, 12 edges and 8 vertices.",
-       practical:"Dice, ice cubes and many boxes are examples of cube-shaped objects.",
-       activity:"Rotate the model and observe its faces, edges and corners."},
-      {title:"Mathematics in Shopping",gu:"ખરીદીમાં ગણિત",model:"gear",
-       explanation:"Percentages help us calculate discounts, taxes and price changes.",
-       practical:"If a ₹500 item has a 10% discount, the discount is ₹50 and the final price is ₹450.",
-       activity:"Try calculating discounts on items while shopping."}
-    ],
-    questions:[
-      {q:"How many faces does a cube have?",gu:"ઘનને કેટલી સપાટીઓ હોય છે?",o:["4","6","8","12"],a:1,e:"A cube has 6 square faces."},
-      {q:"What is 10% of 500?",gu:"500 ના 10% કેટલા?",o:["5","10","50","100"],a:2,e:"10% of 500 = 50."}
-    ]
-  },
-  physics: {
-    icon:"⚡",name:"Physics",gu:"ભૌતિક વિજ્ઞાન",
-    description:"Understand motion, electricity, energy, light and forces.",
-    lessons:[
-      {title:"Electric Motor",gu:"ઇલેક્ટ્રિક મોટર",model:"motor",
-       explanation:"An electric motor converts electrical energy into mechanical energy using magnetic effects.",
-       practical:"Electric fans, mixers and many machines use electric motors.",
-       activity:"Observe how a fan changes electrical energy into rotational movement."},
-      {title:"Motion and Speed",gu:"ગતિ અને ઝડપ",model:"ring",
-       explanation:"Speed tells us how much distance an object travels in a unit of time.",
-       practical:"If a car travels 100 km in 2 hours, its average speed is 50 km/h.",
-       activity:"Calculate your walking speed by measuring distance and time."}
-    ],
-    questions:[
-      {q:"What does an electric motor convert?",gu:"ઇલેક્ટ્રિક મોટર શું રૂપાંતરિત કરે છે?",o:["Heat to light","Electrical to mechanical energy","Sound to light","Water to electricity"],a:1,e:"An electric motor converts electrical energy into mechanical energy."},
-      {q:"What is the SI unit of speed?",gu:"ઝડપનો SI એકમ કયો છે?",o:["Metre","Second","Metre per second","Kilogram"],a:2,e:"The SI unit of speed is metre per second (m/s)."}
-    ]
-  },
-  chemistry: {
-    icon:"🧪",name:"Chemistry",gu:"રસાયણ વિજ્ઞાન",
-    description:"Explore atoms, molecules, matter and chemical changes.",
-    lessons:[
-      {title:"Water Molecule",gu:"પાણીનો અણુ",model:"molecule",
-       explanation:"A water molecule contains two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O.",
-       practical:"Water is essential for living organisms and many everyday activities.",
-       activity:"Observe the model and identify the oxygen and hydrogen atoms."},
-      {title:"Atoms and Molecules",gu:"પરમાણુ અને અણુ",model:"atom",
-       explanation:"Atoms are basic units of elements. Atoms can join together to form molecules.",
-       practical:"Air, water and many materials contain molecules.",
-       activity:"Rotate the atom model and observe the nucleus and electron paths."}
-    ],
-    questions:[
-      {q:"What is the chemical formula of water?",gu:"પાણીનું રાસાયણિક સૂત્ર કયું છે?",o:["CO₂","H₂O","O₂","NaCl"],a:1,e:"Water contains two hydrogen atoms and one oxygen atom."},
-      {q:"What is the basic unit of an element?",gu:"તત્ત્વનો મૂળભૂત એકમ કયો છે?",o:["Cell","Atom","Organ","Tissue"],a:1,e:"An atom is the basic unit of an element."}
-    ]
-  },
-  biology: {
-    icon:"🧬",name:"Biology",gu:"જીવવિજ્ઞાન",
-    description:"Discover cells, organs, the human body and living organisms.",
-    lessons:[
-      {title:"Human Heart",gu:"માનવ હૃદય",model:"heart",
-       explanation:"The human heart is a muscular organ that pumps blood throughout the body. It has four chambers.",
-       practical:"Blood carries oxygen and nutrients to different parts of the body.",
-       activity:"Rotate the model and learn how the heart works as a pump."},
-      {title:"Digestive System",gu:"પાચનતંત્ર",model:"digest",
-       explanation:"Digestion breaks food into simpler substances that the body can absorb and use.",
-       practical:"The mouth, food pipe, stomach and intestines work together during digestion.",
-       activity:"Follow the journey of food from the mouth to the intestines."},
-      {title:"Respiratory System",gu:"શ્વસનતંત્ર",model:"lungs",
-       explanation:"The respiratory system helps us take in oxygen and remove carbon dioxide.",
-       practical:"The lungs expand when we breathe in and relax when we breathe out.",
-       activity:"Observe your breathing rate before and after gentle exercise."}
-    ],
-    questions:[
-      {q:"How many chambers does the human heart have?",gu:"માનવ હૃદયમાં કેટલા ખંડ હોય છે?",o:["2","3","4","5"],a:2,e:"The human heart has four chambers."},
-      {q:"Where does most absorption of digested nutrients occur?",gu:"પચેલા પોષક તત્વોનું મોટાભાગનું શોષણ ક્યાં થાય છે?",o:["Mouth","Small intestine","Food pipe","Large intestine"],a:1,e:"Most nutrient absorption takes place in the small intestine."}
-    ]
-  },
-  environment: {
-    icon:"🌍",name:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન",
-    description:"Learn about nature, ecosystems, pollution and conservation.",
-    lessons:[
-      {title:"Water Cycle",gu:"જળચક્ર",model:"water",
-       explanation:"The water cycle includes evaporation, condensation and precipitation.",
-       practical:"Sunlight causes water to evaporate. Water vapour cools and forms clouds.",
-       activity:"Observe how water evaporates from a wet surface in sunlight."},
-      {title:"Our Environment",gu:"આપણું પર્યાવરણ",model:"ring",
-       explanation:"The environment includes living and non-living things around us.",
-       practical:"Plants, animals, air, water and soil are parts of our environment.",
-       activity:"Observe a nearby garden and identify living and non-living things."}
-    ],
-    questions:[
-      {q:"What causes evaporation in the water cycle?",gu:"જળચક્રમાં બાષ્પીભવન શાના કારણે થાય છે?",o:["Sun's heat","Moonlight","Wind only","Sound"],a:0,e:"Heat from the Sun causes evaporation."},
-      {q:"Which of these is a living component?",gu:"આમાંથી કયું સજીવ ઘટક છે?",o:["Rock","Water","Plant","Air"],a:2,e:"A plant is a living component of the environment."}
-    ]
-  },
-  computer: {
-    icon:"💻",name:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન",
-    description:"Understand computers, algorithms, websites and digital technology.",
-    lessons:[
-      {title:"How a Website Works",gu:"વેબસાઇટ કેવી રીતે કામ કરે છે",model:"cube",
-       explanation:"A website is made using technologies such as HTML, CSS and JavaScript.",
-       practical:"HTML creates structure, CSS controls appearance and JavaScript adds interaction.",
-       activity:"Open a website and identify its heading, buttons and navigation."},
-      {title:"Algorithms and Logic",gu:"અલ્ગોરિધમ અને તર્ક",model:"gear",
-       explanation:"An algorithm is a step-by-step method to solve a problem.",
-       practical:"A recipe is like an algorithm because it gives instructions in order.",
-       activity:"Write the steps needed to make a simple sandwich."}
-    ],
-    questions:[
-      {q:"Which language creates the structure of a webpage?",gu:"વેબપેજનું માળખું કઈ ભાષા બનાવે છે?",o:["HTML","CSS","JavaScript","Python only"],a:0,e:"HTML creates the structure of a webpage."},
-      {q:"What is an algorithm?",gu:"અલ્ગોરિધમ એટલે શું?",o:["A computer screen","Step-by-step instructions","A keyboard","A type of wire"],a:1,e:"An algorithm is a step-by-step method to solve a problem."}
-    ]
-  }
+const data={
+math:{
+icon:"📐",name:"Mathematics",gu:"ગણિત",
+description:"Understand mathematics through shapes, numbers, graphs and daily life.",
+lessons:[
+{title:"Parts of a Circle",gu:"વર્તુળના ભાગો",diagram:"circle",
+explain:"A circle is a round shape. Its centre is the middle point. The radius is the distance from the centre to the circle. The diameter passes through the centre and joins two points on the circle.",
+example:"Wheels, clocks and coins are everyday examples of circular shapes.",
+activity:"Find three circular objects around you. Identify their centres and edges."},
+{title:"Types of Angles",gu:"ખૂણાના પ્રકાર",diagram:"angles",
+explain:"An angle is formed when two rays meet at a common point. An acute angle is less than 90°, a right angle is 90°, and an obtuse angle is greater than 90° but less than 180°.",
+example:"A book corner makes a right angle. A wide-open door can make an obtuse angle.",
+activity:"Use a ruler to draw an acute, right and obtuse angle."},
+{title:"Graphs in Daily Life",gu:"દૈનિક જીવનમાં આલેખ",diagram:"graph",
+explain:"A graph represents information visually. The horizontal axis is called the X-axis and the vertical axis is called the Y-axis.",
+example:"A graph can show how temperature changes during a day.",
+activity:"Record your temperature readings from a weather app at different times and plot them."}
+],
+questions:[
+{q:"How many degrees are there in a right angle?",o:["45°","90°","180°","360°"],a:1,e:"A right angle measures exactly 90°."},
+{q:"What is the diameter of a circle?",o:["Half the radius","Twice the radius","Three times the radius","Equal to zero"],a:1,e:"Diameter = 2 × radius."}
+]},
+physics:{
+icon:"⚡",name:"Physics",gu:"ભૌતિક વિજ્ઞાન",
+description:"Explore electricity, motion, forces, energy and light.",
+lessons:[
+{title:"Simple Electric Circuit",gu:"સરળ વિદ્યુત પરિપથ",diagram:"circuit",
+explain:"An electric circuit is a closed path through which electric current flows. A basic circuit has a cell, connecting wires and a bulb.",
+example:"A torch uses a battery and a bulb to produce light.",
+activity:"Draw a simple circuit showing a cell, switch and bulb. Use only a low-voltage educational battery kit with adult supervision."},
+{title:"Force and Motion",gu:"બળ અને ગતિ",diagram:"motion",
+explain:"A force is a push or pull. It can change the speed, direction or shape of an object.",
+example:"Pushing a shopping trolley makes it move. Brakes apply force to slow a bicycle.",
+activity:"Observe how a toy car moves when pushed gently and then more strongly."},
+{title:"Reflection of Light",gu:"પ્રકાશનું પરાવર્તન",diagram:"reflection",
+explain:"Reflection occurs when light strikes a surface and bounces back. A plane mirror produces a virtual, upright image.",
+example:"We see our face in a mirror because light reflects from it.",
+activity:"Observe how the image changes when you move in front of a mirror."}
+],
+questions:[
+{q:"What is an electric current measured in?",o:["Volt","Ampere","Metre","Kilogram"],a:1,e:"The SI unit of electric current is ampere."},
+{q:"A force is a:",o:["Push or pull","Colour","Temperature","Sound"],a:0,e:"A force is a push or pull."}
+]},
+chemistry:{
+icon:"🧪",name:"Chemistry",gu:"રસાયણ વિજ્ઞાન",
+description:"Discover atoms, molecules, matter and chemical changes.",
+lessons:[
+{title:"Structure of an Atom",gu:"પરમાણુનું બંધારણ",diagram:"atom",
+explain:"An atom contains a central nucleus made of protons and neutrons. Electrons occupy regions around the nucleus.",
+example:"All matter is made up of atoms. Different elements have different atomic structures.",
+activity:"Identify the proton, neutron and electron in the diagram."},
+{title:"Water Molecule",gu:"પાણીનો અણુ",diagram:"molecule",
+explain:"A water molecule has two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O.",
+example:"Water is essential for plants, animals and humans.",
+activity:"Count the hydrogen and oxygen atoms in the diagram."},
+{title:"Rusting of Iron",gu:"લોખંડને કાટ લાગવો",diagram:"rust",
+explain:"Rusting is a chemical change. Iron reacts with oxygen and moisture to form rust.",
+example:"Iron gates, tools and vehicles can rust when exposed to moisture and air.",
+activity:"Observe an iron object over several days. Do not damage or handle rusty sharp objects."}
+],
+questions:[
+{q:"What is the formula of water?",o:["CO₂","H₂O","O₂","NaCl"],a:1,e:"Water contains two hydrogen atoms and one oxygen atom."},
+{q:"Which particles are found in the nucleus?",o:["Electrons only","Protons and neutrons","Electrons and protons","Only neutrons"],a:1,e:"The nucleus contains protons and neutrons."}
+]},
+biology:{
+icon:"🧬",name:"Biology",gu:"જીવવિજ્ઞાન",
+description:"Explore the human body, cells, organs and living organisms.",
+lessons:[
+{title:"Human Digestive System",gu:"માનવ પાચનતંત્ર",diagram:"digest",
+explain:"Digestion begins in the mouth. Food passes through the food pipe to the stomach. Digestion continues in the small intestine, where most nutrients are absorbed.",
+example:"When we eat rice, digestive enzymes help break down its starch into simpler sugars.",
+activity:"Follow the arrows in the diagram to understand the journey of food."},
+{title:"Human Respiratory System",gu:"માનવ શ્વસનતંત્ર",diagram:"lungs",
+explain:"Air enters through the nose and travels through the windpipe to the lungs. Oxygen passes into the blood in tiny air sacs called alveoli.",
+example:"During exercise, breathing becomes faster because the body needs more oxygen.",
+activity:"Observe your breathing before and after gentle walking."},
+{title:"Human Heart",gu:"માનવ હૃદય",diagram:"heart",
+explain:"The heart is a muscular organ with four chambers. It pumps blood to the lungs and the rest of the body.",
+example:"Blood carries oxygen and nutrients to different body parts.",
+activity:"Feel your pulse at your wrist and count beats for one minute."},
+{title:"Plant Cell",gu:"વનસ્પતિ કોષ",diagram:"cell",
+explain:"A plant cell has a cell wall, cell membrane, cytoplasm, nucleus and a large vacuole. Chloroplasts help the plant make food using sunlight.",
+example:"Leaves contain many cells with chloroplasts.",
+activity:"Identify the cell wall, nucleus and chloroplast in the diagram."}
+],
+questions:[
+{q:"Where does most nutrient absorption occur?",o:["Mouth","Small intestine","Food pipe","Large intestine"],a:1,e:"Most nutrient absorption occurs in the small intestine."},
+{q:"How many chambers does the human heart have?",o:["2","3","4","5"],a:2,e:"The human heart has four chambers."}
+]},
+environment:{
+icon:"🌍",name:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન",
+description:"Understand ecosystems, water, pollution and nature.",
+lessons:[
+{title:"Water Cycle",gu:"જળચક્ર",diagram:"watercycle",
+explain:"The water cycle includes evaporation, condensation, precipitation and collection. Sunlight heats water, vapour rises, clouds form and water returns as rain.",
+example:"Rain fills rivers, lakes and groundwater.",
+activity:"Observe water droplets forming on the outside of a cold glass."},
+{title:"Food Chain",gu:"ખાદ્ય શૃંખલા",diagram:"foodchain",
+explain:"A food chain shows how energy passes from one living organism to another. Green plants are producers. Animals are consumers.",
+example:"Grass → grasshopper → frog → snake is an example of a food chain.",
+activity:"Create a food chain using organisms found in your local environment."},
+{title:"Rainwater Harvesting",gu:"વરસાદી પાણીનો સંગ્રહ",diagram:"harvest",
+explain:"Rainwater harvesting collects and stores rainwater for later use or allows it to recharge groundwater.",
+example:"Rooftop rainwater can be directed through pipes into a storage tank or recharge pit.",
+activity:"Draw a rainwater harvesting system for your home or school."}
+],
+questions:[
+{q:"Which process forms clouds?",o:["Condensation","Combustion","Rusting","Digestion"],a:0,e:"Water vapour cools and condenses to form tiny droplets in clouds."},
+{q:"Which organisms are producers?",o:["Lions","Green plants","Frogs","Snakes"],a:1,e:"Green plants make their own food using sunlight."}
+]},
+computer:{
+icon:"💻",name:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન",
+description:"Learn about computers, websites, coding and algorithms.",
+lessons:[
+{title:"How a Website Works",gu:"વેબસાઇટ કેવી રીતે કામ કરે છે",diagram:"website",
+explain:"HTML creates the structure of a website. CSS controls its appearance. JavaScript adds interaction. A browser reads these files and displays the website.",
+example:"INDIAN RIVAL is a website that uses HTML, CSS and JavaScript.",
+activity:"Identify the heading, buttons and navigation on a website."},
+{title:"Computer Input and Output",gu:"કમ્પ્યુટર ઇનપુટ અને આઉટપુટ",diagram:"computer",
+explain:"Input devices send data to a computer. The CPU processes the data. Output devices show the result.",
+example:"A keyboard is an input device. A monitor is an output device.",
+activity:"Identify five input and output devices around you."},
+{title:"Algorithm",gu:"અલ્ગોરિધમ",diagram:"algorithm",
+explain:"An algorithm is a sequence of steps used to solve a problem. Steps should be clear and arranged in the correct order.",
+example:"A recipe is like an algorithm because it gives instructions step by step.",
+activity:"Write an algorithm for preparing a glass of lemonade."}
+],
+questions:[
+{q:"Which language creates webpage structure?",o:["HTML","CSS","JavaScript","SQL"],a:0,e:"HTML defines the structure of a webpage."},
+{q:"Which is an input device?",o:["Monitor","Speaker","Keyboard","Printer"],a:2,e:"A keyboard sends input to the computer."}
+]}
 };
 
-function t(en,gu) { return language==="en" ? en : gu; }
-
-function showOnly(id) {
-  ["homePage","subjectPage","modePage","aboutPage"].forEach(x=>{
-    document.getElementById(x).classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
+function svg(inner){
+return `<div class="diagram"><div class="diagram-title">📊 ${lang==="en"?"LEARNING DIAGRAM":"શૈક્ષણિક આકૃતિ"}</div>
+<svg viewBox="0 0 600 330" role="img">${inner}</svg></div>`;
 }
-function showHome(){showOnly("homePage");}
-function showAbout(){showOnly("aboutPage");}
-function showSubject(){showOnly("subjectPage");}
-function toggleLanguage(){
-  language=language==="en"?"gu":"en";
-  document.getElementById("languageBtn").textContent=language==="en"?"ગુજરાતી":"English";
-  renderSubjects();
-  if(!document.getElementById("subjectPage").classList.contains("hidden")) openSubject(currentSubject);
-  if(!document.getElementById("modePage").classList.contains("hidden")) showMode(currentMode);
+function label(x,y,text,color="#183653",size=17){
+return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="bold" fill="${color}">${text}</text>`;
+}
+function line(x1,y1,x2,y2,color="#263e59",width=4){
+return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+}
+function circle(x,y,r,color,stroke="#183653"){
+return `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${stroke}" stroke-width="3"/>`;
+}
+function box(x,y,w,h,color,txt){
+return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="${color}" stroke="#183653" stroke-width="2"/>${label(x+w/2,y+h/2+6,txt)}`;
+}
+function diagram(type){
+let s="";
+switch(type){
+case "circle":
+s=`<circle cx="300" cy="160" r="105" fill="#d9edff" stroke="#2675bd" stroke-width="5"/>${line(300,160,405,160,"#ed8b24",5)}${line(195,160,405,160,"#22a875",4)}${circle(300,160,6,"#e33")}${label(300,145,"Centre")}${label(355,145,"Radius","#b55b00")}${label(300,290,"Diameter","#16865f")}`;break;
+case "angles":
+s=`${line(110,240,300,240,"#2675bd",7)}${line(300,240,240,80,"#ed8b24",7)}<path d="M250 240 A50 50 0 0 1 283 193" fill="none" stroke="#20a875" stroke-width="5"/>${label(200,275,"Acute angle")}${line(300,240,300,60,"#2675bd",7)}${label(390,120,"Right angle")}${line(300,240,470,100,"#ed8b24",7)}${label(450,275,"Obtuse angle")}`;break;
+case "graph":
+s=`${line(80,270,520,270,"#183653",4)}${line(80,270,80,45,"#183653",4)}${[0,1,2,3,4].map((v)=>`<rect x="${115+v*80}" y="${230-v*38}" width="42" height="${40+v*38}" rx="5" fill="${["#3a9fe8","#32bf91","#ffac43","#b17be8","#e56b79"][v]}"/>`).join("")}${label(300,315,"Time")}${label(35,35,"Value")}`;break;
+case "circuit":
+s=`${line(150,90,450,90)}${line(450,90,450,240)}${line(450,240,150,240)}${line(150,240,150,90)}<rect x="125" y="145" width="50" height="42" rx="5" fill="#f4b63f" stroke="#183653" stroke-width="3"/>${line(145,135,145,195,"#183653",3)}${line(157,145,157,185,"#183653",3)}<circle cx="450" cy="165" r="30" fill="#ffe477" stroke="#183653" stroke-width="4"/>${label(300,65,"Connecting wire")}${label(150,220,"Cell")}${label(450,220,"Bulb")}${label(300,295,"Closed circuit")}`;break;
+case "motion":
+s=`${line(65,245,535,245)}<rect x="130" y="155" width="110" height="65" rx="15" fill="#35a9e8" stroke="#183653" stroke-width="3"/>${circle(155,225,18,"#333")}${circle(215,225,18,"#333")}${line(250,180,390,180,"#ef8e2c",7)}<path d="M390 180 l-25 -17 v34z" fill="#ef8e2c"/>${label(300,115,"Direction of motion")}${label(300,295,"Push or pull = Force")}`;break;
+case "reflection":
+s=`${line(300,65,300,270,"#2675bd",9)}${line(90,235,300,130,"#ed8b24",5)}${line(300,130,510,235,"#20a875",5)}${label(170,220,"Incident ray")}${label(435,220,"Reflected ray")}${label(300,295,"Plane mirror")}`;break;
+case "atom":
+s=`${circle(300,165,35,"#ed8b24")}${circle(285,155,8,"#e74b53")}${circle(315,175,8,"#e74b53")}${[75,110].map(r=>`<ellipse cx="300" cy="165" rx="${r*1.7}" ry="${r}" fill="none" stroke="#2589c9" stroke-width="3" transform="rotate(${r} 300 165)"/>`).join("")}${circle(430,165,10,"#2589c9")}${label(300,230,"Nucleus")}${label(440,140,"Electron")}`;break;
+case "molecule":
+s=`${line(230,160,300,160,"#536d87",12)}${line(300,160,370,160,"#536d87",12)}${circle(230,160,45,"#e8f3ff")}${circle(300,160,55,"#e34d5f")}${circle(370,160,45,"#e8f3ff")}${label(230,167,"H")}${label(300,167,"O","#fff")}${label(370,167,"H")}${label(300,270,"H₂O = 2 Hydrogen + 1 Oxygen")}`;break;
+case "rust":
+s=`<rect x="90" y="130" width="420" height="75" rx="15" fill="#8a9bac" stroke="#183653" stroke-width="3"/><path d="M100 135 Q180 110 230 145 T350 140 T500 150 L500 195 L100 195Z" fill="#b95c32"/>${label(300,90,"Iron + Oxygen + Moisture")}${label(300,255,"Rust forms on iron","#9b4b2b")}`;break;
+case "digest":
+s=`<path d="M290 55 L290 110 Q250 120 250 160 Q250 205 310 205 Q370 205 355 155 Q350 125 320 120 L320 55" fill="#f1a34b" stroke="#183653" stroke-width="4"/><path d="M300 205 Q220 225 250 265 Q280 295 350 260 Q390 230 350 205" fill="none" stroke="#d85c56" stroke-width="17" stroke-linecap="round"/>${label(300,35,"Mouth")}${label(390,120,"Food pipe")}${label(410,190,"Stomach")}${label(300,315,"Intestines")}${line(300,40,300,70,"#183653",3)}`;break;
+case "lungs":
+s=`${line(300,50,300,130,"#2787c5",18)}${line(300,120,230,165,"#2787c5",12)}${line(300,120,370,165,"#2787c5",12)}<path d="M280 125 Q180 110 170 205 Q160 290 260 265 Q290 230 280 125Z" fill="#e879a0" stroke="#9d365f" stroke-width="4"/><path d="M320 125 Q420 110 430 205 Q440 290 340 265 Q310 230 320 125Z" fill="#e879a0" stroke="#9d365f" stroke-width="4"/>${label(300,35,"Windpipe")}${label(215,220,"Left lung")}${label(385,220,"Right lung")}`;break;
+case "heart":
+s=`<path d="M300 270 C250 220 165 170 210 100 C245 55 290 90 300 120 C330 70 390 70 415 120 C455 190 350 250 300 270Z" fill="#e34f68" stroke="#922b50" stroke-width="5"/>${line(300,95,300,210,"#ffd4dc",7)}${line(255,130,300,160,"#ffd4dc",6)}${line(345,130,300,160,"#ffd4dc",6)}${label(300,305,"Four chambers of the heart")}`;break;
+case "cell":
+s=`<rect x="95" y="55" width="410" height="225" rx="50" fill="#c7edb8" stroke="#398b4d" stroke-width="12"/><rect x="110" y="70" width="380" height="195" rx="42" fill="#e4f7ce" stroke="#71b46b" stroke-width="5"/>${circle(300,165,43,"#a78bdc")}${circle(300,165,16,"#6843a6")}${[0,1,2,3].map(i=>circle(170+i*80,115+(i%2)*90,13,"#46a9a0")).join("")}${label(300,35,"Plant cell")}${label(300,230,"Nucleus")}${label(300,310,"Cell wall • Cytoplasm • Chloroplast")}`;break;
+case "watercycle":
+s=`<circle cx="100" cy="80" r="36" fill="#ffca4c"/>${label(100,140,"Sun") }<path d="M210 125 Q220 65 275 90 Q310 30 365 95 Q425 65 450 130Z" fill="#c7d9e9" stroke="#6c91b3" stroke-width="3"/>${label(330,120,"Cloud")}${[260,300,340].map(x=>line(x,150,x-10,190,"#288bda",4)).join("")}<path d="M65 270 Q180 235 290 270 T540 270" fill="none" stroke="#298dd5" stroke-width="12"/>${label(300,315,"Collection of water")}${label(180,210,"Rain")}${label(450,210,"Evaporation")}`;break;
+case "foodchain":
+s=`${box(20,110,115,75,"#b5e79b","Grass")}${box(170,110,115,75,"#f4d27b","Insect")}${box(320,110,115,75,"#9bd6f3","Frog")}${box(470,110,110,75,"#f0a4a4","Snake")}${[135,285,435].map(x=>`${line(x,148,x+35,148,"#183653",4)}<path d="M${x+35} 148 l-12 -9 v18z" fill="#183653"/>`).join("")}${label(300,250,"Energy passes through the food chain")}`;break;
+case "harvest":
+s=`<path d="M100 90 L300 35 L500 90 L500 115 L100 115Z" fill="#e4a84e" stroke="#183653" stroke-width="4"/><rect x="145" y="115" width="310" height="140" fill="#f3d8aa" stroke="#183653" stroke-width="4"/><rect x="390" y="230" width="100" height="65" rx="10" fill="#70c9f0" stroke="#183653" stroke-width="4"/>${line(460,100,440,230,"#258bca",7)}${label(300,80,"Rain on rooftop")}${label(440,275,"Tank")}${label(280,210,"House")}`;break;
+case "website":
+s=`${box(50,70,145,75,"#ffd28a","HTML")}${box(225,70,145,75,"#9ed9ff","CSS")}${box(400,70,145,75,"#a7e8bf","JavaScript")}${[195,370].map(x=>line(x,107,x+30,107)).join("")}${line(300,145,300,205)}${box(170,205,260,75,"#cbb2f5","Webpage")}${label(300,320,"Structure + Design + Interaction")}`;break;
+case "computer":
+s=`<rect x="210" y="45" width="180" height="125" rx="10" fill="#83caff" stroke="#183653" stroke-width="5"/><rect x="225" y="60" width="150" height="95" fill="#e6f4ff"/><path d="M270 170 L330 170 L345 215 L255 215Z" fill="#829ab3" stroke="#183653" stroke-width="3"/>${box(25,95,130,65,"#b3e8c5","Keyboard")}${box(445,95,130,65,"#f6c3a3","Monitor")}${line(155,125,210,125)}${line(390,125,445,125)}${label(300,270,"Input → Processing → Output")}`;break;
+case "algorithm":
+s=`${box(180,15,240,55,"#b8e9ca","START")}${line(300,70,300,100)}${box(180,100,240,55,"#b8dfff","Step 1: Input")}${line(300,155,300,185)}${box(180,185,240,55,"#ffe2a2","Step 2: Process")}${line(300,240,300,265)}${box(180,265,240,50,"#cbb8f0","END / Output")}`;break;
+}
+return svg(s);
+}
+
+function show(id){
+["home","subjectPage","learningPage","aboutPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function home(){show("home")}
+function about(){show("aboutPage")}
+function backSubject(){openSubject(current)}
+function languageToggle(){
+lang=lang==="en"?"gu":"en";
+document.getElementById("langButton").textContent=lang==="en"?"ગુજરાતી":"English";
+renderSubjects();
 }
 function renderSubjects(){
-  document.getElementById("subjectTitle").textContent=t("Explore Your Subjects","તમારા વિષયો પસંદ કરો");
-  document.getElementById("subjects").innerHTML=Object.entries(subjects).map(([id,s])=>`
-    <div class="subject-card" onclick="openSubject('${id}')">
-      <div class="subject-icon">${s.icon}</div>
-      <h3>${t(s.name,s.gu)}</h3>
-      <p>${t(s.description,s.description)}</p>
-      <button class="blue">${t("Explore Subject →","વિષય જુઓ →")}</button>
-    </div>`).join("");
+document.getElementById("subjects").innerHTML=Object.entries(data).map(([id,s])=>`
+<div class="card" onclick="openSubject('${id}')">
+<div class="icon">${s.icon}</div><h3>${lang==="en"?s.name:s.gu}</h3>
+<p>${s.description}</p><button class="blue">${lang==="en"?"Explore →":"જુઓ →"}</button>
+</div>`).join("");
 }
 function openSubject(id){
-  currentSubject=id;
-  const s=subjects[id];
-  document.getElementById("subjectName").textContent=s.icon+" "+t(s.name,s.gu);
-  document.getElementById("subjectDescription").textContent=s.description;
-  document.getElementById("mcqTitle").textContent=t("MCQ Learning","MCQ અભ્યાસ");
-  document.getElementById("practicalTitle").textContent=t("Practical Knowledge","પ્રાયોગિક જ્ઞાન");
-  document.getElementById("mcqDescription").textContent=t("Test your knowledge with multiple-choice questions and explanations.","પ્રશ્નો અને સમજૂતી દ્વારા તમારું જ્ઞાન ચકાસો.");
-  document.getElementById("practicalDescription").textContent=t("Understand real-life concepts with interactive models and activities.","ઇન્ટરેક્ટિવ મોડેલ અને પ્રવૃત્તિઓ દ્વારા વાસ્તવિક જીવનના ખ્યાલો સમજો.");
-  showSubject();
+current=id;let s=data[id];
+document.getElementById("subjectHeading").textContent=s.icon+" "+(lang==="en"?s.name:s.gu);
+document.getElementById("subjectDescription").textContent=s.description;
+show("subjectPage");
 }
-function showMode(mode){
-  currentMode=mode;
-  showOnly("modePage");
-  document.getElementById("modeHeading").textContent=mode==="mcq"?t("📝 MCQ Learning","📝 MCQ અભ્યાસ"):t("🔬 Practical Knowledge","🔬 પ્રાયોગિક જ્ઞાન");
-  if(mode==="mcq") startQuiz();
-  else renderLessons();
+function startMode(m){
+mode=m;show("learningPage");
+document.getElementById("learningHeading").textContent=m==="mcq"?"📝 MCQ Learning":"🔬 Practical Knowledge";
+if(m==="mcq"){qIndex=0;score=0;renderQuestion()}
+else renderLessons();
 }
 function renderLessons(){
-  const s=subjects[currentSubject];
-  document.getElementById("modeContent").innerHTML=`
-    <p style="color:var(--muted)">${t("Choose a topic to explore its practical explanation and interactive 3D model.","પ્રાયોગિક સમજૂતી અને ઇન્ટરેક્ટિવ 3D મોડેલ માટે વિષય પસંદ કરો.")}</p>
-    <div class="lesson-list">
-    ${s.lessons.map((l,i)=>`
-      <div class="lesson">
-        <h3>${t(l.title,l.gu)}</h3>
-        <p>${l.explanation}</p>
-        <button class="green" onclick="openLesson(${i})">${t("Explore 3D Model","3D મોડેલ જુઓ")} 🔍</button>
-      </div>`).join("")}
-    </div>`;
+let s=data[current];
+document.getElementById("learningContent").innerHTML=s.lessons.map((l,i)=>`
+<div class="lesson">
+<h3>${lang==="en"?l.title:l.gu}</h3>
+<p class="muted">${l.explain}</p>
+<button class="green" onclick="openLesson(${i})">${lang==="en"?"Read Topic & Diagram":"વિષય અને આકૃતિ જુઓ"}</button>
+</div>`).join("");
 }
 function openLesson(i){
-  currentLesson=subjects[currentSubject].lessons[i];
-  rotationX=-20;rotationY=25;zoom=1;
-  const l=currentLesson;
-  document.getElementById("modeContent").innerHTML=`
-    <div class="model-wrap">
-      <div class="model-heading">
-        <h2>${t(l.title,l.gu)}</h2>
-        <p>${t("Drag the model to rotate. Use the controls to zoom.","મોડેલ ફેરવવા ખેંચો. ઝૂમ કરવા કંટ્રોલનો ઉપયોગ કરો.")}</p>
-      </div>
-      <div class="model-stage" id="modelStage">
-        <div class="model" id="modelObject">${makeModel(l.model)}</div>
-      </div>
-      <div class="model-label">${t("INTERACTIVE 3D-STYLE LEARNING MODEL","ઇન્ટરેક્ટિવ 3D-સ્ટાઇલ શૈક્ષણિક મોડેલ")}</div>
-      <div class="controls">
-        <button onclick="rotateModel(-15,0)">↶ ${t("Left","ડાબે")}</button>
-        <button onclick="rotateModel(15,0)">↷ ${t("Right","જમણે")}</button>
-        <button onclick="changeZoom(.15)">＋ ${t("Zoom In","મોટું")}</button>
-        <button onclick="changeZoom(-.15)">－ ${t("Zoom Out","નાનું")}</button>
-        <button onclick="resetModel()">⟲ ${t("Reset","ફરીથી")}</button>
-      </div>
-      <div class="model-info">
-        <strong>${t("How it works","તે કેવી રીતે કાર્ય કરે છે")}</strong>
-        <p>${l.explanation}</p>
-        <strong>${t("Real-life connection","વાસ્તવિક જીવનમાં ઉપયોગ")}</strong>
-        <p>${l.practical}</p>
-        <strong>${t("Try this","આ અજમાવો")}</strong>
-        <p>${l.activity}</p>
-      </div>
-    </div>
-    <button class="back" style="margin-top:18px" onclick="renderLessons()">← ${t("Back to Topics","વિષયો પર પાછા જાઓ")}</button>`;
-  setupDrag();
-}
-function makeModel(type){
-  if(type==="heart") return `<div class="part heart"></div>`;
-  if(type==="atom") return `<div class="part atom-core"></div><div class="part orbit one"></div><div class="part orbit two"></div><div class="part orbit three"></div><div class="part electron"></div>`;
-  if(type==="molecule") return `<div class="part rod"></div><div class="part molecule-center"></div><div class="part molecule-small a"></div><div class="part molecule-small b"></div>`;
-  if(type==="motor") return `<div class="part gear"></div><div class="part motor-core"></div>`;
-  if(type==="ring") return `<div class="part ring"></div><div class="part atom-core"></div>`;
-  if(type==="water") return `<div class="part water"></div>`;
-  if(type==="digest") return `<div class="part" style="left:82px;top:25px;width:65px;height:65px;border-radius:50%;background:#ffb64a;box-shadow:0 0 20px #ffb64a"></div><div class="part" style="left:90px;top:85px;width:48px;height:110px;border-radius:25px;background:linear-gradient(#ffb64a,#e65c3d);transform:rotate(8deg)"></div><div class="part" style="left:42px;top:145px;width:145px;height:70px;border:13px solid #f3a34e;border-radius:50%;box-shadow:0 0 15px #ffb64a"></div>`;
-  if(type==="lungs") return `<div class="part" style="left:103px;top:25px;width:25px;height:100px;background:#c8d9e9;border-radius:15px"></div><div class="part sphere" style="left:25px;top:95px;width:90px;height:125px;background:radial-gradient(circle at 30% 25%,#ffb4c0,#d94b76 60%,#76254b)"></div><div class="part sphere" style="left:120px;top:95px;width:90px;height:125px;background:radial-gradient(circle at 30% 25%,#ffb4c0,#d94b76 60%,#76254b)"></div>`;
-  return `<div class="cube"><div class="face front">📦</div><div class="face backface">📦</div><div class="face right">📦</div><div class="face left">📦</div><div class="face top">📦</div><div class="face bottom">📦</div></div>`;
-}
-function updateModel(){
-  const m=document.getElementById("modelObject");
-  if(m)m.style.transform=`rotateX(${rotationX}deg) rotateY(${rotationY}deg) scale(${zoom})`;
-}
-function rotateModel(x,y){rotationX+=x;rotationY+=y;updateModel();}
-function changeZoom(n){zoom=Math.max(.55,Math.min(1.8,zoom+n));updateModel();}
-function resetModel(){rotationX=-20;rotationY=25;zoom=1;updateModel();}
-function setupDrag(){
-  const stage=document.getElementById("modelStage");
-  if(!stage)return;
-  let down=false,lastX=0,lastY=0;
-  stage.addEventListener("pointerdown",e=>{
-    down=true;lastX=e.clientX;lastY=e.clientY;
-    stage.setPointerCapture(e.pointerId);
-  });
-  stage.addEventListener("pointermove",e=>{
-    if(!down)return;
-    rotationY+=(e.clientX-lastX)*.65;
-    rotationX-=(e.clientY-lastY)*.65;
-    lastX=e.clientX;lastY=e.clientY;
-    updateModel();
-  });
-  stage.addEventListener("pointerup",()=>down=false);
-  stage.addEventListener("pointercancel",()=>down=false);
-  stage.addEventListener("wheel",e=>{
-    e.preventDefault();
-    changeZoom(e.deltaY<0?.08:-.08);
-  },{passive:false});
-}
-function startQuiz(){
-  questionIndex=0;score=0;answered=false;
-  renderQuestion();
+let l=data[current].lessons[i];
+document.getElementById("learningContent").innerHTML=`
+<div class="panel">
+<h2>${lang==="en"?l.title:l.gu}</h2>
+${diagram(l.diagram)}
+<div class="explain">
+<h3>📖 ${lang==="en"?"Explanation":"સમજૂતી"}</h3>
+<p>${l.explain}</p>
+<h3>🏠 ${lang==="en"?"Real-Life Example":"વાસ્તવિક જીવનનું ઉદાહરણ"}</h3>
+<p>${l.example}</p>
+<h3>🧠 ${lang==="en"?"Practical Activity":"પ્રાયોગિક પ્રવૃત્તિ"}</h3>
+<p>${l.activity}</p>
+</div>
+</div>
+<button class="primary" onclick="renderLessons()">← ${lang==="en"?"All Topics":"બધા વિષયો"}</button>`;
 }
 function renderQuestion(){
-  const qs=subjects[currentSubject].questions;
-  if(questionIndex>=qs.length){
-    document.getElementById("modeContent").innerHTML=`
-      <div class="panel" style="text-align:center">
-        <h2>${t("Quiz Completed!","ક્વિઝ પૂર્ણ થઈ!")}</h2>
-        <h1 style="font-size:50px;color:var(--green)">${score} / ${qs.length}</h1>
-        <p>${t("Your score","તમારો સ્કોર")}</p>
-        <button class="primary" onclick="startQuiz()">${t("Try Again","ફરી પ્રયાસ કરો")}</button>
-      </div>`;
-    return;
-  }
-  answered=false;
-  const q=qs[questionIndex];
-  document.getElementById("modeContent").innerHTML=`
-    <div class="panel">
-      <p class="small">${t("QUESTION","પ્રશ્ન")} ${questionIndex+1} / ${qs.length}</p>
-      <div class="quiz-question">${t(q.q,q.gu)}</div>
-      <div id="options">
-        ${q.o.map((o,i)=>`<button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
-      </div>
-      <div id="feedback" class="feedback"></div>
-      <button id="nextQuestion" class="primary hidden" onclick="nextQuestion()">${t("Next Question →","આગળનો પ્રશ્ન →")}</button>
-    </div>`;
+let qs=data[current].questions;
+if(qIndex>=qs.length){
+document.getElementById("learningContent").innerHTML=`
+<div class="panel"><h2>Quiz Completed! 🎉</h2>
+<h1 style="color:#42dfa0">${score} / ${qs.length}</h1>
+<button class="primary" onclick="qIndex=0;score=0;renderQuestion()">Try Again</button></div>`;
+return;
 }
-function answerQuestion(i){
-  if(answered)return;
-  answered=true;
-  const q=subjects[currentSubject].questions[questionIndex];
-  const buttons=document.querySelectorAll(".option");
-  buttons.forEach((b,index)=>{
-    if(index===q.a)b.classList.add("correct");
-    else if(index===i)b.classList.add("wrong");
-    b.disabled=true;
-  });
-  const good=i===q.a;
-  if(good)score++;
-  document.getElementById("feedback").innerHTML=(good?"✅ "+t("Correct!","સાચો જવાબ!"): "❌ "+t("Not quite!","ખોટો જવાબ!"))+"<br>"+q.e;
-  document.getElementById("nextQuestion").classList.remove("hidden");
+answered=false;let q=qs[qIndex];
+document.getElementById("learningContent").innerHTML=`
+<div class="panel">
+<p>Question ${qIndex+1} / ${qs.length}</p>
+<h3>${q.q}</h3>
+${q.o.map((o,i)=>`<button class="quiz-option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}
+<div id="feedback" class="explain"></div>
+<button id="next" class="primary hidden" onclick="qIndex++;renderQuestion()">Next Question →</button>
+</div>`;
 }
-function nextQuestion(){questionIndex++;renderQuestion();}
-
+function answer(i){
+if(answered)return;answered=true;
+let q=data[current].questions[qIndex];
+let options=document.querySelectorAll(".quiz-option");
+options.forEach((b,j)=>{
+if(j===q.a)b.classList.add("correct");
+else if(j===i)b.classList.add("wrong");
+b.disabled=true;
+});
+if(i===q.a)score++;
+document.getElementById("feedback").innerHTML=(i===q.a?"✅ Correct!":"❌ Incorrect.")+"<br>"+q.e;
+document.getElementById("next").classList.remove("hidden");
+}
 renderSubjects();
-showHome();
 </script>
 </body>
 </html>
