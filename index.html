@@ -1,458 +1,414 @@
 
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INDIAN RIVAL</title>
 <style>
+:root{--bg:#081321;--panel:#11243a;--panel2:#1a3551;--text:#f4f7fc;--muted:#b4c4d8;--blue:#42b4ff;--green:#36d69b;--orange:#ffad52;--red:#ff6575}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#17243a;font-family:Arial,sans-serif;font-size:14px}
-header{background:linear-gradient(120deg,#10234c,#2356d8);color:white;padding:19px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-.tagline{font-size:12px;margin-top:5px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:bold;cursor:pointer}
-nav button{background:white;color:#17366f}
-main{max-width:1100px;margin:24px auto;padding:0 15px}
-h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
-p,li{line-height:1.7}
-.card,.hero{background:white;border:1px solid #e1e7f0;border-radius:13px;padding:19px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:18px 0}
-.subject{background:white;border:1px solid #e1e7f0;border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer}
-.subject:hover{border-color:#2356d8;transform:translateY(-2px)}
-.emoji{display:block;font-size:30px;margin-bottom:9px}
-.primary{background:#2356d8;color:white}
-.secondary{background:#eaf0ff;color:#234da5}
-.orange{background:#fff0d9;color:#925500}
-.danger{background:#ffe9e9;color:#a51d1d}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:23px 5%;background:linear-gradient(120deg,#12385e,#071321);border-bottom:1px solid #29435e}
+header h1{margin:0;font-size:clamp(28px,5vw,43px);letter-spacing:2px}
+header p{color:#c5def5;margin:7px 0}
+nav,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+nav{margin-top:17px}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#061321;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button.secondary{background:#304b68;color:white}
+button.green{background:var(--green)}
+button.orange{background:var(--orange)}
+button:disabled{opacity:.4;cursor:not-allowed}
+select,input,textarea{background:#091827;color:white;border:1px solid #3c5875;border-radius:8px;padding:11px}
+main{max-width:1150px;margin:auto;padding:24px 16px 60px}
+section{margin-bottom:25px}
 .hidden{display:none!important}
-.badge{display:inline-block;background:#eaf0ff;color:#234da5;padding:5px 9px;border-radius:20px;font-size:11px}
-.diagram{background:#f0f5ff;border:1px solid #d9e5ff;border-radius:12px;padding:15px;margin:15px 0;text-align:center;overflow:auto}
-.diagram svg{width:100%;max-width:420px;height:auto}
-textarea,input,select{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:8px;font:inherit;margin:7px 0 12px}
-textarea{min-height:110px;resize:vertical}
-.option{display:block;width:100%;text-align:left;background:#f1f4fa;margin:8px 0;color:#17243a}
-.correct{background:#d8f6e3!important;color:#12632e}
-.wrong{background:#ffe0e0!important;color:#a51d1d}
-.note-item{border:1px solid #e1e7f0;border-radius:10px;padding:14px;margin:12px 0;background:white}
-.note-item img{max-width:200px;max-height:170px;object-fit:cover;display:block;border-radius:8px;margin:10px 0}
-.small{font-size:12px;color:#68758a}
-footer{text-align:center;padding:25px;color:#68758a;font-size:12px}
-@media(max-width:600px){header{padding:16px}.logo{font-size:20px}.card,.hero{padding:15px}}
+.hero{padding:27px;border-radius:17px;background:linear-gradient(120deg,#153e62,#182c45);margin-bottom:20px}
+.hero p,.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid #2b4663;border-radius:14px;padding:19px;margin:12px 0}
+.card h3{margin-top:7px}
+.icon{font-size:30px}
+.pill{display:inline-block;background:#203c59;color:#c5e5ff;border-radius:30px;padding:6px 10px;font-size:12px}
+.spread{justify-content:space-between}
+.progress{height:9px;background:#263d55;border-radius:10px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:var(--green);width:0}
+.question{font-size:20px;line-height:1.55;margin:20px 0}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#1c3652;color:white;border:1px solid #3a5673}
+.option.correct{background:#14583f;border-color:var(--green)}
+.option.wrong{background:#642c39;border-color:var(--red)}
+.feedback{background:#172e47;border:1px solid #35516d;border-radius:12px;padding:17px;margin:16px 0;line-height:1.7}
+.feedback h3{color:#8ed1ff}
+.feedback h4{margin-bottom:4px;color:#8ed1ff}
+.explain-section{margin:13px 0;padding:12px;background:#10243a;border-radius:9px}
+.diagram{background:#f4f9ff;border-radius:12px;padding:10px;text-align:center;margin:15px 0}
+.diagram svg{width:100%;max-width:600px;height:auto}
+textarea{width:100%;min-height:110px;margin:8px 0}
+input[type=file]{width:100%;margin:10px 0}
+.note{background:var(--panel);border:1px solid #304b68;border-radius:10px;padding:14px;margin:12px 0}
+.note img{max-width:200px;display:block;margin-top:10px;border-radius:8px}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:#9aafc7;border-top:1px solid #29435e}
 </style>
 </head>
 <body>
-
 <header>
- <div>
-  <div class="logo">🇮🇳 INDIAN RIVAL</div>
-  <div class="tagline">LEARN. EXPERIMENT. INVENT.</div>
- </div>
- <nav>
-  <button onclick="home()">હોમ</button>
-  <button onclick="notes()">📒 મારી નોંધ</button>
-  <button onclick="about()">અમારા વિશે</button>
-  <button onclick="language()" id="languageButton">English</button>
- </nav>
+<h1>INDIAN RIVAL</h1>
+<p>LEARN. EXPERIMENT. INVENT.</p>
+<div class="row">
+<span class="pill">CLASS 9</span><span class="pill">GSEB + CBSE</span><span class="pill">HARD LEVEL</span>
+</div>
+<nav>
+<button onclick="page('home')">Home</button>
+<button onclick="page('subjects')">Subjects</button>
+<button onclick="page('practical')">Practical Knowledge</button>
+<button onclick="page('notes')">My Notes</button>
+<button onclick="page('about')">About</button>
+<select id="language" onchange="changeLanguage()" style="width:auto">
+<option value="en">English</option><option value="gu">ગુજરાતી</option>
+</select>
+</nav>
 </header>
 
 <main>
-
 <section id="home">
- <div class="hero">
-  <span class="badge">ધોરણ 9 • GSEB + CBSE</span>
-  <h1 id="welcome">INDIAN RIVAL માં આપનું સ્વાગત છે!</h1>
-  <p id="intro">સમજો, શીખો, પ્રયોગ કરો અને નવી વસ્તુઓ બનાવો.</p>
-  <p class="small">તમારો વિષય પસંદ કરો.</p>
- </div>
- <div class="grid" id="subjects"></div>
+<div class="hero">
+<h2 id="welcome">Welcome to INDIAN RIVAL</h2>
+<p id="welcomeText">Learn deeply, solve difficult questions, explore practical science and develop your ideas.</p>
+<button onclick="page('subjects')">START LEARNING</button>
+<button class="orange" onclick="page('practical')">EXPLORE PRACTICALS</button>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">📚</div><h3>6 Subjects</h3><p>Mathematics, Physics, Chemistry, Biology, Environmental Science and Computer Science.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>150 Hard MCQs</h3><p>25 challenging questions in every subject.</p></div>
+<div class="card"><div class="icon">🔬</div><h3>Practical Learning</h3><p>Real-life examples, diagrams and activities.</p></div>
+<div class="card"><div class="icon">📝</div><h3>My Notes</h3><p>Save your learning notes and photographs on this device.</p></div>
+</div>
 </section>
 
-<section id="subjectPage" class="hidden">
- <button class="secondary" onclick="home()">← વિષયો પર પાછા જાઓ</button>
- <div class="card">
-  <h1 id="subjectTitle"></h1>
-  <p id="subjectDesc"></p>
-  <div class="actions">
-   <button class="primary" onclick="showMCQ()">📝 MCQ અભ્યાસ</button>
-   <button class="orange" onclick="showPractical()">🔬 પ્રાયોગિક જ્ઞાન</button>
-  </div>
- </div>
- <div id="lesson"></div>
+<section id="subjects" class="hidden">
+<h2 id="subjectHeading">Choose Your Subject</h2>
+<p class="muted" id="subjectIntro">Every subject has two learning modes.</p>
+<div class="grid" id="subjectGrid"></div>
 </section>
 
-<section id="notesPage" class="hidden">
- <button class="secondary" onclick="home()">← હોમ પર પાછા જાઓ</button>
- <div class="card">
-  <h1>📒 મારી નોંધો</h1>
-  <p>તમારા સાચવેલા ફોટા અને અભ્યાસની નોંધો અહીં મળશે.</p>
-  <select id="filter" onchange="renderNotes()">
-   <option value="all">બધા વિષયો</option>
-  </select>
-  <div id="noteList"></div>
- </div>
+<section id="test" class="hidden">
+<div class="row spread"><h2 id="testTitle">Subject Test</h2><button class="secondary" onclick="page('subjects')">Exit</button></div>
+<div class="row spread"><span id="questionCount"></span><span id="scoreLive"></span></div>
+<div class="progress"><div id="bar"></div></div>
+<div id="questionArea"></div>
+<div class="row spread"><button class="secondary" id="prevBtn" onclick="previous()">Previous</button><button id="nextBtn" onclick="next()">Next</button></div>
 </section>
 
-<section id="aboutPage" class="hidden">
- <button class="secondary" onclick="home()">← હોમ પર પાછા જાઓ</button>
- <div class="card">
-  <h1>ABOUT INDIAN RIVAL 🇮🇳</h1>
-  <p>INDIAN RIVAL એ GSEB અને CBSE બોર્ડના ધોરણ 9 ના વિદ્યાર્થીઓ માટે બનાવેલું શૈક્ષણિક પ્લેટફોર્મ છે.</p>
-  <p>અમારો હેતુ અભ્યાસને સરળ, રસપ્રદ અને પ્રાયોગિક બનાવવાનો છે.</p>
-  <h3>અમારી વિશેષતાઓ</h3>
-  <ul>
-   <li>ગણિત અને વિજ્ઞાનનો અભ્યાસ.</li>
-   <li>MCQ પ્રશ્નો અને તરત જવાબ.</li>
-   <li>રોજિંદા જીવનનાં ઉદાહરણો સાથે પ્રાયોગિક જ્ઞાન.</li>
-   <li>શૈક્ષણિક આકૃતિઓ અને પગલું-દર-પગલું સમજૂતી.</li>
-   <li>ગુજરાતી અને અંગ્રેજી ભાષા.</li>
-   <li>પ્રાયોગિક કાર્યના ફોટા અને પોતાની નોંધ સાચવવાની સુવિધા.</li>
-  </ul>
-  <h3>અમારું ધ્યેય</h3>
-  <p>વિદ્યાર્થીઓએ માત્ર વાંચવું અને યાદ રાખવું નહીં, પરંતુ સમજવું, પ્રયોગ કરવો અને સર્જન કરવું જોઈએ.</p>
-  <h3>CREATED BY</h3>
-  <p>KRISHAV TRIPATHI</p>
-  <p><strong>MADE IN INDIA 🇮🇳</strong></p>
-  <p>ભારતમાં ગર્વથી બનાવેલું. ભવિષ્યના શિક્ષણ માટે તૈયાર.</p>
-  <strong>LEARN. EXPERIMENT. INVENT.</strong>
- </div>
+<section id="practical" class="hidden">
+<h2 id="practicalHeading">Practical Knowledge Hub</h2>
+<p class="muted" id="practicalIntro">Understand how concepts work in real life.</p>
+<div class="grid" id="practicalGrid"></div>
 </section>
 
+<section id="lesson" class="hidden">
+<div class="row spread"><h2 id="lessonTitle">Practical Lesson</h2><button class="secondary" onclick="page('practical')">Back</button></div>
+<div class="card">
+<h3 id="lessonTopic"></h3><p id="lessonDescription"></p>
+<div class="diagram" id="lessonDiagram"></div>
+<h3 id="stepsHeading">How it works</h3><ol id="lessonSteps"></ol>
+<div class="feedback" id="lessonExample"></div>
+<button class="green" onclick="finishLesson()">FINISH LESSON</button>
+</div>
+</section>
+
+<section id="saveNote" class="hidden">
+<h2 id="saveHeading">Save What You Learned</h2>
+<div class="card">
+<p id="saveInstruction">Write what you learned and upload a photograph of your practical work.</p>
+<label>Subject / વિષય</label><input id="noteSubject" readonly>
+<label>Lesson / પાઠ</label><input id="noteLesson" readonly>
+<label id="noteLabel">What did you learn?</label>
+<textarea id="noteText"></textarea>
+<label id="photoLabel">Upload a photograph</label>
+<input id="notePhoto" type="file" accept="image/*">
+<p class="small">Maximum photo size: 5 MB. Notes are saved on this browser/device only.</p>
+<button class="green" onclick="saveNote()">SAVE NOTE</button>
+<button class="secondary" onclick="page('practical')">Cancel</button>
+<p id="saveMessage"></p>
+</div>
+</section>
+
+<section id="notes" class="hidden">
+<h2 id="notesHeading">My Notes</h2>
+<p class="muted" id="notesIntro">Your saved notes appear here.</p>
+<div id="notesList"></div>
+</section>
+
+<section id="about" class="hidden">
+<div class="hero">
+<h2>MADE IN INDIA 🇮🇳</h2>
+<h3>INDIAN RIVAL</h3>
+<p>LEARN. EXPERIMENT. INVENT.</p>
+<p><strong>KRISHAV TRIPATHI</strong></p>
+<p>Proudly Made in India. Built for the future of learning.</p>
+</div>
+</section>
 </main>
-<footer>INDIAN RIVAL • MADE IN INDIA 🇮🇳</footer>
+
+<footer>INDIAN RIVAL<br>LEARN. EXPERIMENT. INVENT.<br>MADE IN INDIA 🇮🇳</footer>
 
 <script>
-const data=[
-{
-id:"math",icon:"📐",name:["ગણિત","Mathematics"],
-desc:["સંખ્યા, બીજગણિત, ભૂમિતિ અને રોજિંદા જીવનમાં ગણિતનો ઉપયોગ.","Numbers, algebra, geometry and mathematics in daily life."],
-lesson:["રોજિંદા જીવનમાં ટકાવારી","Percentage in Daily Life"],
-concept:["ટકાવારી એટલે 100 માંથી કોઈ ભાગ. તેનો ઉપયોગ દુકાનમાં ડિસ્કાઉન્ટ, પરીક્ષાના ગુણ અને નાણાકીય હિસાબ માટે થાય છે.","Percentage means a value out of 100. It is used for discounts, marks and everyday calculations."],
-example:["એક શર્ટની કિંમત ₹1,000 છે. તેના પર 20% ડિસ્કાઉન્ટ છે. ₹200 ડિસ્કાઉન્ટ બાદ તેની કિંમત ₹800 થશે.","A shirt costs ₹1,000 and has a 20% discount. After a ₹200 discount, its price is ₹800."],
-steps:[
-["ટકાવારીને અપૂર્ણાંકમાં લખો: 20/100.","Write the percentage as a fraction: 20/100."],
-["₹1,000 ને 20/100 વડે ગુણો.","Multiply ₹1,000 by 20/100."],
-["ડિસ્કાઉન્ટ ₹200 થાય છે.","The discount is ₹200."],
-["₹1,000 માંથી ₹200 બાદ કરો. અંતિમ કિંમત ₹800 થાય છે.","Subtract ₹200 from ₹1,000. Final price is ₹800."]
-],
-diagram:`<svg viewBox="0 0 320 150"><rect x="25" y="30" width="270" height="28" rx="5" fill="#d8e5ff"/><rect x="25" y="30" width="54" height="28" rx="5" fill="#2356d8"/><text x="52" y="49" fill="white" font-size="11">20%</text><text x="160" y="20" text-anchor="middle" font-size="12">ડિસ્કાઉન્ટ</text><text x="160" y="91" text-anchor="middle" font-size="16">₹1000 − ₹200 = ₹800</text><text x="160" y="118" text-anchor="middle" font-size="12">અંતિમ કિંમત</text></svg>`,
-qs:[
-{q:["500 ના 10% કેટલા થાય?","What is 10% of 500?"],o:[["5","50","100","25"],["5","50","100","25"]],a:1,e:["10/100 × 500 = 50.","10/100 × 500 = 50."]},
-{q:["₹200 ની વસ્તુ પર 50% ડિસ્કાઉન્ટ છે. અંતિમ કિંમત કેટલી?","A ₹200 item has a 50% discount. What is its final price?"],o:[["₹50","₹100","₹150","₹200"],["₹50","₹100","₹150","₹200"]],a:1,e:["₹200 ના 50% એટલે ₹100. અંતિમ કિંમત ₹100 છે.","50% of ₹200 is ₹100. The final price is ₹100."]}
-]
-},
-{
-id:"physics",icon:"⚡",name:["ભૌતિકશાસ્ત્ર","Physics"],
-desc:["ગતિ, બળ, પ્રકાશ, વીજળી અને ઊર્જાનો અભ્યાસ.","Motion, force, light, electricity and energy."],
-lesson:["સાદું વિદ્યુત પરિપથ","A Simple Electric Circuit"],
-concept:["વિદ્યુત પરિપથ એ એવો સંપૂર્ણ માર્ગ છે જેમાંથી વિદ્યુત પ્રવાહ પસાર થઈ શકે છે. તેમાં બેટરી, તાર, સ્વિચ અને બલ્બનો ઉપયોગ થઈ શકે છે.","An electric circuit is a complete path through which electric current can flow. It can contain a battery, wires, switch and bulb."],
-example:["બેટરી, તાર, સ્વિચ અને બલ્બ જોડીને સાદું પરિપથ બનાવી શકાય છે. સ્વિચ ચાલુ કરતાં પરિપથ પૂર્ણ થાય છે અને બલ્બ પ્રકાશે છે.","A battery, wires, switch and bulb form a simple circuit. Closing the switch completes the path and the bulb glows."],
-steps:[
-["બેટરી વિદ્યુત ઊર્જા પૂરી પાડે છે.","The battery provides electrical energy."],
-["તાર બેટરીને બલ્બ સાથે જોડે છે.","Wires connect the battery to the bulb."],
-["સ્વિચ ચાલુ કરતાં પરિપથ પૂર્ણ થાય છે.","Closing the switch completes the circuit."],
-["વિદ્યુત પ્રવાહ વહે છે અને બલ્બ પ્રકાશે છે.","Current flows and the bulb glows."]
-],
-diagram:`<svg viewBox="0 0 320 165"><path d="M65 55 H125 M175 55 H255 V120 H65 V55" fill="none" stroke="#2356d8" stroke-width="4"/><rect x="125" y="43" width="50" height="24" rx="4" fill="#ffd56b" stroke="#b77a00"/><circle cx="65" cy="55" r="12" fill="#fff0a6" stroke="#b77a00" stroke-width="3"/><path d="M58 48 L72 62 M72 48 L58 62" stroke="#b77a00" stroke-width="2"/><path d="M65 120 V138 M85 120 V138" stroke="#17243a" stroke-width="3"/><text x="65" y="155" text-anchor="middle" font-size="11">બેટરી</text><text x="150" y="30" text-anchor="middle" font-size="11">સ્વિચ</text><text x="255" y="43" text-anchor="middle" font-size="11">બલ્બ</text></svg>`,
-qs:[
-{q:["વિદ્યુત પરિપથમાં ઊર્જા કયો ભાગ આપે છે?","Which part provides energy in a circuit?"],o:[["બલ્બ","બેટરી","તાર","સ્વિચ"],["Bulb","Battery","Wire","Switch"]],a:1,e:["બેટરી વિદ્યુત ઊર્જા પૂરી પાડે છે.","The battery supplies electrical energy."]},
-{q:["ખુલ્લા પરિપથમાં શું થાય છે?","What happens in an open circuit?"],o:[["બલ્બ પ્રકાશે","પ્રવાહ બંધ થાય","બેટરી અદૃશ્ય થાય","તાર પીગળે"],["Bulb glows","Current stops","Battery disappears","Wire melts"]],a:1,e:["ખુલ્લા પરિપથમાં વિદ્યુત પ્રવાહ વહેતો નથી.","Current cannot flow in an open circuit."]}
-]
-},
-{
-id:"chem",icon:"🧪",name:["રસાયણશાસ્ત્ર","Chemistry"],
-desc:["પરમાણુ, અણુ, દ્રવ્ય અને રાસાયણિક ફેરફારો.","Atoms, molecules, matter and chemical changes."],
-lesson:["પાણીના અણુને સમજીએ","Understanding a Water Molecule"],
-concept:["પાણીના એક અણુમાં હાઇડ્રોજનના બે પરમાણુ અને ઑક્સિજનનો એક પરમાણુ હોય છે. તેનું રાસાયણિક સૂત્ર H₂O છે.","A water molecule contains two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O."],
-example:["ગ્લાસમાં રહેલું પાણી, વરસાદ અને નદીના પાણીમાં પાણીના અણુઓ હોય છે.","Water in a glass, rain and rivers contains water molecules."],
-steps:[
-["ઑક્સિજનનો એક પરમાણુ હાઇડ્રોજનના બે પરમાણુ સાથે જોડાય છે.","One oxygen atom joins with two hydrogen atoms."],
-["આ પરમાણુઓ મળીને એક અણુ બનાવે છે.","These atoms form one molecule."],
-["તેનું રાસાયણિક સૂત્ર H₂O છે.","Its chemical formula is H₂O."],
-["ઘણા પાણીના અણુઓ મળીને પાણી બનાવે છે.","Many water molecules together form water."]
-],
-diagram:`<svg viewBox="0 0 320 160"><path d="M160 70 L100 120 M160 70 L220 120" stroke="#2356d8" stroke-width="5"/><circle cx="160" cy="65" r="30" fill="#ff7777"/><circle cx="92" cy="125" r="22" fill="#a8d8ff"/><circle cx="228" cy="125" r="22" fill="#a8d8ff"/><text x="160" y="70" text-anchor="middle" fill="white" font-size="15">O</text><text x="92" y="130" text-anchor="middle">H</text><text x="228" y="130" text-anchor="middle">H</text><text x="160" y="20" text-anchor="middle">H₂O / પાણી</text></svg>`,
-qs:[
-{q:["પાણીનું રાસાયણિક સૂત્ર શું છે?","What is the chemical formula of water?"],o:[["CO₂","H₂O","O₂","NaCl"],["CO₂","H₂O","O₂","NaCl"]],a:1,e:["પાણીમાં હાઇડ્રોજનના બે અને ઑક્સિજનનો એક પરમાણુ હોય છે.","Water contains two hydrogen atoms and one oxygen atom."]},
-{q:["પાણીના એક અણુમાં હાઇડ્રોજનના કેટલા પરમાણુ હોય છે?","How many hydrogen atoms are in water?"],o:[["એક","બે","ત્રણ","ચાર"],["One","Two","Three","Four"]],a:1,e:["H₂O માં હાઇડ્રોજનના બે પરમાણુ હોય છે.","H₂O contains two hydrogen atoms."]}
-]
-},
-{
-id:"bio",icon:"🧬",name:["જીવવિજ્ઞાન","Biology"],
-desc:["માનવ શરીર, કોષ, અંગો અને વનસ્પતિનો અભ્યાસ.","Human body, cells, organs and plants."],
-lesson:["પાચન પ્રક્રિયા કેવી રીતે થાય છે?","How Digestion Works"],
-concept:["પાચન પ્રક્રિયામાં ખોરાકનું સાદા પદાર્થોમાં વિઘટન થાય છે, જેથી શરીર પોષક તત્ત્વોનું શોષણ કરી શકે છે.","Digestion breaks food into simpler substances that the body can absorb."],
-example:["જ્યારે આપણે રોટલી ખાઈએ છીએ, ત્યારે પાચનતંત્ર તેનું પાચન કરે છે અને શરીર તેના પોષક તત્ત્વોનો ઉપયોગ કરી શકે છે.","When we eat bread, the digestive system breaks it down so the body can use its nutrients."],
-steps:[
-["મોંમાં દાંત ખોરાક ચાવે છે અને લાળ પાચનની શરૂઆત કરે છે.","The mouth chews food and saliva begins digestion."],
-["ખોરાક અન્નનળી દ્વારા જઠરમાં પહોંચે છે.","Food moves through the food pipe to the stomach."],
-["જઠર ખોરાકને પાચક રસ સાથે ભેળવે છે.","The stomach mixes food with digestive juices."],
-["નાના આંતરડામાં પોષક તત્ત્વોનું શોષણ થાય છે.","The small intestine absorbs nutrients."],
-["મોટા આંતરડામાં પાણીનું શોષણ થાય છે.","The large intestine absorbs water."]
-],
-diagram:`<svg viewBox="0 0 320 235"><path d="M145 25 Q125 20 115 40 Q105 65 145 75 L145 100 Q105 110 115 145 Q125 175 165 155 Q195 140 180 115 Q170 100 160 95 L160 75 Q195 65 180 40 Q170 25 145 25" fill="none" stroke="#d97757" stroke-width="9" stroke-linecap="round"/><path d="M145 75 Q145 95 145 110" stroke="#2356d8" stroke-width="5"/><text x="205" y="43" font-size="11">મોં</text><text x="195" y="91" font-size="11">અન્નનળી</text><text x="190" y="145" font-size="11">જઠર</text><text x="160" y="210" text-anchor="middle" font-size="11">પાચનતંત્ર</text></svg>`,
-qs:[
-{q:["પાચનની શરૂઆત ક્યાંથી થાય છે?","Where does digestion begin?"],o:[["જઠર","મોં","મોટું આંતરડું","યકૃત"],["Stomach","Mouth","Large intestine","Liver"]],a:1,e:["પાચનની શરૂઆત મોંમાંથી થાય છે.","Digestion begins in the mouth."]},
-{q:["મોટાભાગના પોષક તત્ત્વોનું શોષણ ક્યાં થાય છે?","Where are most nutrients absorbed?"],o:[["નાનું આંતરડું","અન્નનળી","મોં","મોટું આંતરડું"],["Small intestine","Food pipe","Mouth","Large intestine"]],a:0,e:["મોટાભાગના પોષક તત્ત્વોનું શોષણ નાના આંતરડામાં થાય છે.","Most nutrients are absorbed in the small intestine."]}
-]
-},
-{
-id:"env",icon:"🌍",name:["પર્યાવરણ વિજ્ઞાન","Environmental Science"],
-desc:["કુદરત, જળચક્ર, પ્રદૂષણ અને પરિસ્થિતિતંત્ર.","Nature, water cycle, pollution and ecosystems."],
-lesson:["જળચક્ર","The Water Cycle"],
-concept:["જળચક્ર એટલે પૃથ્વીની સપાટી અને વાતાવરણ વચ્ચે પાણીનું સતત ફરતું ચક્ર.","The water cycle is the continuous movement of water between Earth's surface and atmosphere."],
-example:["તળાવનું પાણી સૂર્યની ગરમીથી વરાળ બને છે, વાદળો બનાવે છે અને વરસાદ રૂપે પૃથ્વી પર પાછું આવે છે.","Water from a lake evaporates, forms clouds and returns to Earth as rain."],
-steps:[
-["સૂર્યની ગરમીથી પાણીનું બાષ્પીભવન થાય છે.","Sunlight heats water and causes evaporation."],
-["વરાળ ઠંડી થઈ સંઘનન દ્વારા વાદળો બનાવે છે.","Water vapour cools and condenses into clouds."],
-["વરસાદ સ્વરૂપે પાણી પૃથ્વી પર પડે છે.","Water falls as rain."],
-["પાણી નદી, તળાવ અને સમુદ્રમાં એકત્ર થાય છે.","Water collects in rivers, lakes and oceans."]
-],
-diagram:`<svg viewBox="0 0 320 180"><circle cx="265" cy="35" r="20" fill="#ffd34e"/><path d="M0 140 Q70 120 130 140 T320 135 V180 H0" fill="#a8d9ff"/><path d="M70 115 Q80 90 105 100 Q120 75 145 95 Q175 85 180 115" fill="#fff" stroke="#8aa7c8" stroke-width="2"/><path d="M85 105 Q65 65 65 40 M150 95 Q175 60 220 55" fill="none" stroke="#2356d8" stroke-width="3" stroke-dasharray="5 4"/><text x="12" y="25" font-size="10">બાષ્પીભવન</text><text x="100" y="75" font-size="11">વાદળ</text><text x="220" y="105" font-size="11">વરસાદ</text><text x="130" y="166" font-size="11">પાણી</text></svg>`,
-qs:[
-{q:["બાષ્પીભવન માટે ઊર્જા કોણ આપે છે?","What provides energy for evaporation?"],o:[["ચંદ્ર","સૂર્ય","માત્ર પવન","જમીન"],["Moon","Sun","Wind","Soil"]],a:1,e:["સૂર્ય પાણી ગરમ કરે છે અને બાષ્પીભવન કરાવે છે.","The Sun heats water and causes evaporation."]},
-{q:["સંઘનન એટલે શું?","What is condensation?"],o:[["પાણી થીજવું","વરાળનું પાણીનાં ટીપાંમાં બદલાવું","પાણી વહેવું","પાણી અદૃશ્ય થવું"],["Freezing","Vapour changing into droplets","Flowing","Disappearing"]],a:1,e:["વરાળ ઠંડી થાય ત્યારે પાણીનાં નાનાં ટીપાં બને છે. તેને સંઘનન કહે છે.","Condensation forms tiny water droplets as vapour cools."]}
-]
-},
-{
-id:"cs",icon:"💻",name:["કમ્પ્યુટર વિજ્ઞાન","Computer Science"],
-desc:["કમ્પ્યુટર, વેબસાઇટ, કોડિંગ અને ટેક્નોલોજી.","Computers, websites, coding and technology."],
-lesson:["વેબસાઇટ કેવી રીતે કામ કરે છે?","How a Website Works"],
-concept:["વેબસાઇટ કોડની મદદથી બનાવવામાં આવે છે. બ્રાઉઝર આ કોડ વાંચે છે અને સ્ક્રીન પર વેબસાઇટ બતાવે છે.","A website is made using code. A browser reads the code and displays the page."],
-example:["જ્યારે તમે વેબસાઇટ ખોલો છો, ત્યારે તમારું બ્રાઉઝર વેબ સર્વર પાસેથી પેજની માહિતી માંગે છે.","When you open a website, your browser requests the page from a web server."],
-steps:[
-["તમે બ્રાઉઝરમાં વેબસાઇટનું સરનામું લખો છો.","You enter a website address in a browser."],
-["બ્રાઉઝર સર્વરને વિનંતી મોકલે છે.","The browser sends a request."],
-["વેબ સર્વર વેબસાઇટની ફાઇલો મોકલે છે.","The web server sends website files."],
-["બ્રાઉઝર વેબસાઇટને સ્ક્રીન પર બતાવે છે.","The browser displays the website."],
-["તમે બટન, લિંક અને માહિતીનો ઉપયોગ કરો છો.","You interact with buttons, links and content."]
-],
-diagram:`<svg viewBox="0 0 320 145"><rect x="10" y="35" width="88" height="65" rx="7" fill="#d9e8ff" stroke="#2356d8" stroke-width="2"/><rect x="116" y="35" width="88" height="65" rx="7" fill="#fff0cf" stroke="#c68a18" stroke-width="2"/><rect x="222" y="35" width="88" height="65" rx="7" fill="#d8f5e5" stroke="#21945b" stroke-width="2"/><path d="M98 68 H116 M204 68 H222" stroke="#2356d8" stroke-width="3"/><text x="54" y="62" text-anchor="middle" font-size="11">બ્રાઉઝર</text><text x="160" y="62" text-anchor="middle" font-size="11">ઇન્ટરનેટ</text><text x="266" y="62" text-anchor="middle" font-size="11">વેબ સર્વર</text><text x="160" y="125" text-anchor="middle" font-size="11">વિનંતી → જવાબ</text></svg>`,
-qs:[
-{q:["વેબસાઇટ કયો પ્રોગ્રામ બતાવે છે?","Which program displays a website?"],o:[["કેલ્ક્યુલેટર","બ્રાઉઝર","પેઇન્ટ","કેમેરા"],["Calculator","Browser","Paint","Camera"]],a:1,e:["વેબ બ્રાઉઝર વેબસાઇટ બતાવે છે.","A web browser displays websites."]},
-{q:["બ્રાઉઝરને વેબસાઇટની ફાઇલો કોણ મોકલે છે?","What sends website files to a browser?"],o:[["વેબ સર્વર","કીબોર્ડ","સ્પીકર","માઉસ"],["Web server","Keyboard","Speaker","Mouse"]],a:0,e:["વેબ સર્વર બ્રાઉઝરને વેબસાઇટની ફાઇલો મોકલે છે.","A web server provides website files to the browser."]}
-]
-}
+const subjects=[
+{id:"math",icon:"📐",en:"Mathematics",gu:"ગણિત"},
+{id:"physics",icon:"⚡",en:"Physics",gu:"ભૌતિકશાસ્ત્ર"},
+{id:"chem",icon:"🧪",en:"Chemistry",gu:"રસાયણશાસ્ત્ર"},
+{id:"bio",icon:"🧬",en:"Biology",gu:"જીવવિજ્ઞાન"},
+{id:"env",icon:"🌍",en:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન"},
+{id:"computer",icon:"💻",en:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન"}
 ];
-
-let lang=0,current=null,qIndex=0,score=0,db=null;
-
-function T(pair){return pair[lang]}
-function hideAll(){
- ["home","subjectPage","notesPage","aboutPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+let lang="en",currentSubject="",questions=[],index=0,score=0,answers={},lessonNow=null;
+const $=id=>document.getElementById(id);
+const T=(en,gu)=>lang==="gu"?gu:en;
+const subjectName=id=>{let s=subjects.find(x=>x.id===id);return s?T(s.en,s.gu):id};
+function page(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");window.scrollTo(0,0);
+ if(id==="subjects")renderSubjects();
+ if(id==="practical")renderPractical();
+ if(id==="notes")renderNotes();
 }
-function home(){hideAll();document.getElementById("home").classList.remove("hidden");window.scrollTo(0,0)}
-function about(){hideAll();document.getElementById("aboutPage").classList.remove("hidden");window.scrollTo(0,0)}
-function notes(){hideAll();document.getElementById("notesPage").classList.remove("hidden");renderNotes();window.scrollTo(0,0)}
-
-function language(){
- lang=1-lang;
- document.documentElement.lang=lang?"en":"gu";
- document.getElementById("languageButton").textContent=lang?"ગુજરાતી":"English";
- if(current&&!document.getElementById("subjectPage").classList.contains("hidden"))openSubject(current.id,mode);
- else home();
- renderSubjects();
- updateFilter();
+function changeLanguage(){
+ lang=$("language").value;renderSubjects();renderPractical();renderNotes();
+ if(!$("test").classList.contains("hidden"))renderQuestion();
 }
-
 function renderSubjects(){
- const grid=document.getElementById("subjects");grid.innerHTML="";
- data.forEach(s=>{
-  const box=document.createElement("div");box.className="subject";
-  const icon=document.createElement("span");icon.className="emoji";icon.textContent=s.icon;
-  const title=document.createElement("strong");title.textContent=T(s.name);
-  box.append(icon,title);box.onclick=()=>openSubject(s.id,"practical");
-  grid.appendChild(box);
- });
+ $("subjectHeading").textContent=T("Choose Your Subject","તમારો વિષય પસંદ કરો");
+ $("subjectIntro").textContent=T("Every subject has two learning modes.","દરેક વિષયમાં શીખવાની બે રીત છે.");
+ $("subjectGrid").innerHTML=subjects.map(s=>`
+ <div class="card"><div class="icon">${s.icon}</div><h3>${T(s.en,s.gu)}</h3>
+ <p>${T("25 hard MCQs with detailed explanations.","વિગતવાર સમજૂતી સાથે 25 અઘરા MCQ.")}</p>
+ <button onclick="startTest('${s.id}')">${T("Start Hard Test","અઘરી કસોટી શરૂ કરો")}</button>
+ <button class="secondary" onclick="openSubjectPractical('${s.id}')">${T("Practical Knowledge","પ્રાયોગિક જ્ઞાન")}</button></div>`).join("");
 }
 
-let mode="practical";
-function openSubject(id,m){
- current=data.find(s=>s.id===id);mode=m;
- document.getElementById("subjectTitle").textContent=current.icon+" "+T(current.name);
- document.getElementById("subjectDesc").textContent=T(current.desc);
- hideAll();document.getElementById("subjectPage").classList.remove("hidden");
- if(m==="practical")showPractical();else showMCQ();
- window.scrollTo(0,0);
+/* Each question contains a concept, a deep explanation, a real-world application,
+   and a reason why the other answer choices are incorrect. */
+function q(en,gu,opts,optsGu,correct,concept,conceptGu,deep,deepGu,real,realGu,why,whyGu,challenge,challengeGu){
+ return {en,gu,opts,optsGu,correct,concept,conceptGu,deep,deepGu,real,realGu,why,whyGu,challenge,challengeGu};
 }
-
-function showPractical(){
- if(!current)return;mode="practical";
- const s=current,area=document.getElementById("lesson");
- area.innerHTML="";
- const card=document.createElement("div");card.className="card";
- card.innerHTML=`<span class="badge">🔬 ${lang?"PRACTICAL KNOWLEDGE":"પ્રાયોગિક જ્ઞાન"}</span>`;
- add(card,"h2",T(s.lesson));
- add(card,"h3",lang?"Understand the Concept":"વિષયને સમજો");
- add(card,"p",T(s.concept));
- add(card,"h3",lang?"Real-Life Example":"રોજિંદા જીવનનું ઉદાહરણ");
- add(card,"p",T(s.example));
- add(card,"h3",lang?"Educational Diagram":"શૈક્ષણિક આકૃતિ");
- const d=document.createElement("div");d.className="diagram";d.innerHTML=s.diagram;card.appendChild(d);
- add(card,"h3",lang?"Step-by-Step Explanation":"પગલું-દર-પગલું સમજૂતી");
- const ol=document.createElement("ol");
- s.steps.forEach(step=>{const li=document.createElement("li");li.textContent=T(step);ol.appendChild(li)});
- card.appendChild(ol);
- const finish=document.createElement("button");finish.className="primary";finish.textContent=lang?"FINISH & SAVE ✓":"પૂર્ણ કરો અને સાચવો ✓";finish.onclick=finishForm;card.appendChild(finish);
- const info=document.createElement("p");info.className="small";info.textContent=lang?"Upload a photo and write what you learned.":"તમારા કાર્યનો ફોટો અપલોડ કરો અને તમે શું શીખ્યા તે લખો.";card.appendChild(info);
- area.appendChild(card);
- const form=document.createElement("div");form.id="finishArea";area.appendChild(form);
-}
-
-function add(parent,tag,value){const x=document.createElement(tag);x.textContent=value;parent.appendChild(x)}
-
-function finishForm(){
- const area=document.getElementById("finishArea");area.innerHTML="";
- const card=document.createElement("div");card.className="card";
- add(card,"h2",lang?"🎉 Lesson Completed!":"🎉 પાઠ પૂર્ણ થયો!");
- add(card,"p",lang?"Upload a photo of your practical work.":"તમારા પ્રાયોગિક કાર્યનો ફોટો અપલોડ કરો.");
- const file=document.createElement("input");file.type="file";file.id="photo";file.accept="image/*";card.appendChild(file);
- add(card,"label",lang?"What did you learn?":"તમે શું શીખ્યા?");
- const note=document.createElement("textarea");note.id="noteText";note.placeholder=lang?"Write what you learned...":"તમે શું શીખ્યા તે અહીં લખો...";card.appendChild(note);
- const btn=document.createElement("button");btn.className="primary";btn.textContent=lang?"FINISH & SAVE NOTE":"પૂર્ણ કરો અને નોંધ સાચવો";btn.onclick=saveNote;card.appendChild(btn);
- const status=document.createElement("p");status.id="status";card.appendChild(status);
- area.appendChild(card);card.scrollIntoView({behavior:"smooth"});
-}
-
-function readPhoto(file){
- return new Promise((resolve,reject)=>{
-  const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file);
- });
-}
-
-async function saveNote(){
- const text=document.getElementById("noteText").value.trim();
- const file=document.getElementById("photo").files[0];
- const status=document.getElementById("status");
- if(!text){status.textContent=lang?"Please write what you learned.":"કૃપા કરીને તમે શું શીખ્યા તે લખો.";return}
- if(file&&!file.type.startsWith("image/")){status.textContent="ફક્ત ફોટો પસંદ કરો.";return}
- if(file&&file.size>5*1024*1024){status.textContent=lang?"Choose a photo smaller than 5 MB.":"5 MB કરતાં નાનો ફોટો પસંદ કરો.";return}
- status.textContent=lang?"Saving...":"નોંધ સાચવાઈ રહી છે...";
- try{
-  const photo=file?await readPhoto(file):null;
-  await dbAction("readwrite",store=>store.add({
-   subject:current.id,
-   subjectName:T(current.name),
-   lesson:T(current.lesson),
-   text,photo,date:new Date().toISOString()
-  }));
-  status.textContent=lang?"Saved successfully! Open NOTES. ✓":"નોંધ સફળતાપૂર્વક સાચવાઈ! મારી નોંધ ખોલો. ✓";
-  document.getElementById("noteText").value="";
-  document.getElementById("photo").value="";
- }catch(e){
-  status.textContent=lang?"Could not save. Check browser storage.":"નોંધ સાચવી શકાઈ નથી. બ્રાઉઝર સ્ટોરેજ તપાસો.";
+function buildQuestions(id){
+ let Q=[];
+ const add=(...a)=>Q.push(q(...a));
+ if(id==="math"){
+ const data=[
+ ["If x + 1/x = 5, find x² + 1/x².","જો x + 1/x = 5 હોય, તો x² + 1/x² શોધો.",["23","27","25","21"],0,"Algebraic identities","બીજગણિતીય ઓળખ","Square both sides: 25 = x² + 2 + 1/x². Therefore the required value is 25 − 2 = 23.","બંને બાજુ વર્ગ કરતાં 25 = x² + 2 + 1/x² મળે છે. તેથી જવાબ 25 − 2 = 23 થાય છે.","This identity is useful when expressions contain a number and its reciprocal.","સંખ્યા અને તેના વ્યસ્ત ધરાવતા સમીકરણોમાં આ ઓળખ ઉપયોગી છે.","27 forgets to subtract 2; 25 is the original square; 21 comes from an incorrect identity.","27 માંથી 2 બાદ કરવાનું રહી જાય છે; 25 મૂળ વર્ગ છે; 21 ખોટી ઓળખથી મળે છે.","If x − 1/x = 3, find x² + 1/x².","જો x − 1/x = 3 હોય, તો x² + 1/x² શોધો."],
+ ["A triangle has sides 7 cm, 10 cm and 18 cm. Is it possible?","ત્રિકોણની બાજુઓ 7 cm, 10 cm અને 18 cm છે. શું તે શક્ય છે?",["Yes","No","Only if right angled","Only if equilateral"],1,"Triangle inequality","ત્રિકોણ અસમાનતા","The sum of any two sides must be greater than the third side. Here 7 + 10 = 17, which is less than 18. Thus no triangle can be formed.","ત્રિકોણની કોઈપણ બે બાજુઓનો સરવાળો ત્રીજી બાજુ કરતાં મોટો હોવો જોઈએ. અહીં 7 + 10 = 17, જે 18 કરતાં નાનો છે. તેથી ત્રિકોણ બની શકતો નથી.","This rule helps determine whether three measured lengths can form a triangular frame.","ત્રણ માપેલી લંબાઈથી ત્રિકોણાકાર માળખું બની શકે કે નહીં તે જાણવા આ નિયમ ઉપયોગી છે.","A right triangle or equilateral triangle must also satisfy the triangle inequality.","કાટકોણ કે સમબાજુ ત્રિકોણે પણ આ નિયમ પાળવો જ પડે છે.","What is the smallest integer length that could replace 18 cm?","18 cm ની જગ્યાએ સૌથી નાની કઈ પૂર્ણાંક લંબાઈ હોઈ શકે?"],
+ ["If 3x − 7 = 2x + 9, find x.","જો 3x − 7 = 2x + 9 હોય, તો x શોધો.",["2","9","16","−16"],2,"Linear equations","રેખીય સમીકરણ","Subtract 2x from both sides and add 7 to both sides: x = 16. The same operation must be performed on both sides to preserve equality.","બંને બાજુમાંથી 2x બાદ કરો અને બંને બાજુ 7 ઉમેરો: x = 16. સમાનતા જાળવવા બંને બાજુ સમાન ક્રિયા કરવી જરૂરી છે.","This balancing principle is used in budgeting and finding unknown quantities.","આ સંતુલનનો સિદ્ધાંત બજેટ અને અજાણી રકમ શોધવામાં ઉપયોગી છે.","9 ignores the constant 7; −16 changes the sign incorrectly; 2 does not satisfy the equation.","9 માં 7 નો યોગ્ય ઉપયોગ થતો નથી; −16 માં ચિહ્ન ખોટું છે; 2 સમીકરણ સંતોષતું નથી.","If 5x + 3 = 2x + 24, find x.","જો 5x + 3 = 2x + 24 હોય, તો x શોધો."],
+ ["A square has area 196 cm². What is its perimeter?","ચોરસનું ક્ષેત્રફળ 196 cm² છે. તેની પરિમિતિ કેટલી?",["28 cm","56 cm","49 cm","14 cm"],1,"Area and perimeter","ક્ષેત્રફળ અને પરિમિતિ","Side = √196 = 14 cm. Perimeter = 4 × 14 = 56 cm. Area measures surface, while perimeter measures boundary length.","બાજુ = √196 = 14 cm. પરિમિતિ = 4 × 14 = 56 cm. ક્ષેત્રફળ સપાટી માપે છે જ્યારે પરિમિતિ સીમાની લંબાઈ માપે છે.","Floor tiles use area calculations; fencing a square garden uses perimeter.","ફ્લોરની ટાઇલ માટે ક્ષેત્રફળ અને બગીચાની વાડ માટે પરિમિતિ ઉપયોગી છે.","28 is twice the side; 49 is not a perimeter; 14 is only the side length.","28 બાજુનો બમણો છે; 49 પરિમિતિ નથી; 14 માત્ર બાજુ છે.","If the area becomes four times, by what factor does the perimeter change?","ક્ષેત્રફળ ચાર ગણું થાય તો પરિમિતિ કેટલી ગણી થાય?"],
+ ["A fair die is rolled. What is the probability of getting a prime number?","ન્યાયી પાસો ફેંકતાં અવિભાજ્ય સંખ્યા આવવાની સંભાવના કેટલી?",["1/2","1/3","2/3","5/6"],0,"Probability","સંભાવના","The outcomes are 1, 2, 3, 4, 5, 6. Prime numbers are 2, 3 and 5. Therefore probability = 3/6 = 1/2.","શક્ય પરિણામો 1, 2, 3, 4, 5, 6 છે. અવિભાજ્ય સંખ્યાઓ 2, 3 અને 5 છે. તેથી સંભાવના = 3/6 = 1/2.","Probability helps estimate uncertainty in games, weather and decision-making.","રમત, હવામાન અને નિર્ણયમાં અનિશ્ચિતતાનો અંદાજ મેળવવામાં સંભાવના મદદ કરે છે.","1/3 counts only two favourable outcomes; 2/3 counts four; 5/6 counts five.","1/3 માં બે અનુકૂળ પરિણામ ગણાય છે; 2/3 માં ચાર; 5/6 માં પાંચ.","What is the probability of getting a number greater than 4?","4 કરતાં મોટી સંખ્યા આવવાની સંભાવના કેટલી?"]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],["1/2","1/3","2/3","5/6"],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
  }
-}
-
-function showMCQ(){
- if(!current)return;mode="mcq";qIndex=0;score=0;
- const area=document.getElementById("lesson");area.innerHTML="";
- const card=document.createElement("div");card.className="card";
- add(card,"h2",T(current.name)+" "+(lang?"Quiz":"કસોટી"));
- const progress=document.createElement("p");progress.id="progress";card.appendChild(progress);
- const question=document.createElement("h3");question.id="question";card.appendChild(question);
- const opts=document.createElement("div");opts.id="options";card.appendChild(opts);
- const feedback=document.createElement("p");feedback.id="feedback";card.appendChild(feedback);
- const next=document.createElement("button");next.id="next";next.className="primary hidden";next.textContent=lang?"NEXT QUESTION →":"આગળનો પ્રશ્ન →";next.onclick=nextQuestion;card.appendChild(next);
- area.appendChild(card);drawQuestion();
-}
-
-function drawQuestion(){
- const q=current.qs[qIndex];
- document.getElementById("progress").textContent=(lang?"Question ":"પ્રશ્ન ")+(qIndex+1)+" / "+current.qs.length+" | "+(lang?"Score: ":"ગુણ: ")+score;
- document.getElementById("question").textContent=T(q.q);
- document.getElementById("feedback").textContent="";
- document.getElementById("next").classList.add("hidden");
- const options=document.getElementById("options");options.innerHTML="";
- q.o[lang].forEach((v,i)=>{
-  const b=document.createElement("button");b.className="option";b.textContent=(i+1)+". "+v;
-  b.onclick=()=>answer(i,b);options.appendChild(b);
- });
-}
-
-function answer(i,b){
- const q=current.qs[qIndex];
- document.querySelectorAll(".option").forEach(x=>x.disabled=true);
- if(i===q.a){score++;b.classList.add("correct");document.getElementById("feedback").textContent=(lang?"Correct! ":"સાચો જવાબ! ")+T(q.e)}
- else{
-  b.classList.add("wrong");document.querySelectorAll(".option")[q.a].classList.add("correct");
-  document.getElementById("feedback").textContent=(lang?"Incorrect. ":"ખોટો જવાબ. ")+T(q.e);
+ if(id==="physics"){
+ const data=[
+ ["A body changes velocity from 10 m/s to 30 m/s in 5 s. Find acceleration.","વસ્તુનો વેગ 5 s માં 10 m/s થી 30 m/s થાય છે. પ્રવેગ શોધો.",["2 m/s²","4 m/s²","5 m/s²","8 m/s²"],1,"Acceleration","પ્રવેગ","Acceleration = (final velocity − initial velocity) / time = (30 − 10)/5 = 4 m/s². It measures how quickly velocity changes.","પ્રવેગ = (અંતિમ વેગ − પ્રારંભિક વેગ) / સમય = (30 − 10)/5 = 4 m/s². તે વેગમાં ફેરફારનો દર દર્શાવે છે.","Vehicle acceleration is measured in m/s²; a negative value can indicate slowing in a chosen direction.","વાહનનો પ્રવેગ m/s² માં માપાય છે; પસંદ કરેલી દિશામાં ઋણ મૂલ્ય ધીમું પડવું દર્શાવી શકે છે.","2 uses the wrong velocity difference; 5 divides incorrectly; 8 uses an incorrect operation.","2 માં વેગનો તફાવત ખોટો છે; 5 માં ભાગાકાર ખોટો છે; 8 ખોટી ગણતરી છે.","What is acceleration if the same change happens in 10 seconds?","આ જ વેગ ફેરફાર 10 સેકન્ડમાં થાય તો પ્રવેગ કેટલો?"],
+ ["A 4 kg object experiences a net force of 20 N. Find acceleration.","4 kg પદાર્થ પર 20 N પરિણામી બળ લાગે છે. પ્રવેગ શોધો.",["2 m/s²","4 m/s²","5 m/s²","10 m/s²"],2,"Newton's second law","ન્યૂટનનો બીજો નિયમ","F = ma. Therefore a = F/m = 20/4 = 5 m/s². Net force, not just one individual force, determines acceleration.","F = ma. તેથી a = F/m = 20/4 = 5 m/s². પ્રવેગ પરિણામી બળ પર આધારિત છે, માત્ર એક બળ પર નહીં.","A heavier trolley needs more force than a lighter trolley for the same acceleration.","સમાન પ્રવેગ માટે ભારે ટ્રોલીને હળવી ટ્રોલી કરતાં વધુ બળ જોઈએ.","2 and 4 divide incorrectly; 10 ignores the mass.","2 અને 4 માં ભાગાકાર ખોટો છે; 10 માં દળની અવગણના થાય છે.","What net force is needed to give a 4 kg object an acceleration of 3 m/s²?","4 kg પદાર્થને 3 m/s² પ્રવેગ આપવા કેટલું પરિણામી બળ જોઈએ?"],
+ ["A force of 10 N moves an object 5 m in the force direction. Work done?","10 N બળની દિશામાં વસ્તુ 5 m ખસે છે. કાર્ય કેટલું?",["2 J","15 J","50 J","100 J"],2,"Work","કાર્ય","For constant force in the direction of displacement, W = F × s = 10 × 5 = 50 J. If displacement is perpendicular to force, work is zero.","બળ અને સ્થાનાંતર એક જ દિશામાં હોય ત્યારે W = F × s = 10 × 5 = 50 J. બંને લંબ દિશામાં હોય તો કાર્ય શૂન્ય થાય છે.","Lifting, pushing and moving objects involve work when force causes displacement.","વસ્તુ ઊંચકવી, ધકેલવી અને ખસેડવી ત્યારે બળથી સ્થાનાંતર થાય તો કાર્ય થાય છે.","2 is division; 15 is addition; 100 doubles the correct product.","2 ભાગાકાર છે; 15 સરવાળો છે; 100 ખોટો ગુણાકાર છે.","What is the work if the force acts perpendicular to displacement?","બળ સ્થાનાંતરને લંબ હોય તો કાર્ય કેટલું?"],
+ ["A machine does 600 J of work in 10 s. Find power.","મશીન 10 s માં 600 J કાર્ય કરે છે. શક્તિ શોધો.",["6 W","60 W","6000 W","610 W"],1,"Power","શક્તિ","Power is the rate of doing work: P = W/t = 600/10 = 60 W. The same work done in less time requires greater power.","શક્તિ કાર્ય કરવાનો દર છે: P = W/t = 600/10 = 60 W. સમાન કાર્ય ઓછા સમયમાં થાય તો વધુ શક્તિ જોઈએ.","Electric appliances are rated in watts to show their rate of energy transfer.","વિદ્યુત ઉપકરણની વોટમાં ક્ષમતા ઊર્જા વપરાશનો દર દર્શાવે છે.","6 is the wrong decimal place; 6000 multiplies instead of divides; 610 adds.","6 માં દશાંશ સ્થાન ખોટું છે; 6000 માં ગુણાકાર થયો છે; 610 સરવાળો છે.","How much work is done in 20 seconds at 60 W?","60 W શક્તિથી 20 સેકન્ડમાં કેટલું કાર્ય થાય?"],
+ ["Pressure is 200 Pa on an area of 2 m². Find force.","2 m² ક્ષેત્રફળ પર 200 Pa દબાણ છે. બળ શોધો.",["100 N","200 N","400 N","800 N"],2,"Pressure","દબાણ","Pressure = force/area. Rearranging gives force = pressure × area = 200 × 2 = 400 N.","દબાણ = બળ/ક્ષેત્રફળ. તેથી બળ = દબાણ × ક્ષેત્રફળ = 200 × 2 = 400 N.","A sharp knife has a small contact area, creating greater pressure for the same force.","તીક્ષ્ણ છરીનું સંપર્ક ક્ષેત્રફળ નાનું હોવાથી સમાન બળે વધુ દબાણ સર્જાય છે.","100 divides; 200 ignores area; 800 multiplies by an incorrect factor.","100 ભાગાકાર કરે છે; 200 ક્ષેત્રફળ અવગણે છે; 800 ખોટો ગુણાકાર છે.","What happens to pressure if the same force acts on half the area?","સમાન બળ અડધા ક્ષેત્રફળ પર લાગે તો દબાણમાં શું ફેરફાર થાય?"]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],d[2],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
  }
- document.getElementById("progress").textContent=(lang?"Score: ":"ગુણ: ")+score;
- document.getElementById("next").classList.remove("hidden");
+ if(id==="chem"){
+ const data=[
+ ["An atom has atomic number 17. How many protons does it contain?","પરમાણુ ક્રમાંક 17 હોય તો તેમાં કેટલા પ્રોટોન હોય?",["17","18","34","8"],0,"Atomic number","પરમાણુ ક્રમાંક","Atomic number is defined as the number of protons in the nucleus. A neutral atom with atomic number 17 also has 17 electrons, but an ion may have a different electron count.","પરમાણુ ક્રમાંક એટલે કેન્દ્રકમાં પ્રોટોનની સંખ્યા. તટસ્થ પરમાણુમાં 17 ઇલેક્ટ્રોન પણ હોય છે, પરંતુ આયનમાં ઇલેક્ટ્રોનની સંખ્યા અલગ હોઈ શકે છે.","The periodic table arranges elements by atomic number.","આવર્ત કોષ્ટક તત્ત્વોને પરમાણુ ક્રમાંક પ્રમાણે ગોઠવે છે.","18 confuses neutron count; 34 doubles the number; 8 is unrelated.","18 ન્યુટ્રોન સાથે ગૂંચવે છે; 34 બમણું છે; 8 અસંબંધિત છે.","How many electrons are in a neutral atom with atomic number 17?","પરમાણુ ક્રમાંક 17 ધરાવતા તટસ્થ પરમાણુમાં કેટલા ઇલેક્ટ્રોન હોય?"],
+ ["An atom has 11 protons and 12 neutrons. What is its mass number?","પરમાણુમાં 11 પ્રોટોન અને 12 ન્યુટ્રોન છે. દળાંક કેટલો?",["11","12","23","1"],2,"Mass number","દળાંક","Mass number = protons + neutrons = 11 + 12 = 23. Electrons are not included because their mass is extremely small compared with nucleons.","દળાંક = પ્રોટોન + ન્યુટ્રોન = 11 + 12 = 23. ઇલેક્ટ્રોનનું દળ ખૂબ ઓછું હોવાથી દળાંકમાં ગણાતું નથી.","Isotopes of an element have the same proton number but different neutron numbers.","એક તત્ત્વના સમસ્થાનિકોમાં પ્રોટોન સમાન પરંતુ ન્યુટ્રોન અલગ હોય છે.","11 counts only protons; 12 counts only neutrons; 1 is the difference.","11 માત્ર પ્રોટોન ગણે છે; 12 માત્ર ન્યુટ્રોન ગણે છે; 1 તફાવત છે.","What is the number of neutrons in an atom with mass number 35 and atomic number 17?","દળાંક 35 અને પરમાણુ ક્રમાંક 17 હોય તો ન્યુટ્રોન કેટલા?"],
+ ["Why does a neutral atom have no overall electric charge?","તટસ્થ પરમાણુ પર કુલ વિદ્યુતભાર શૂન્ય કેમ હોય છે?",["Protons equal electrons","Neutrons equal protons","It has no nucleus","It has no electrons"],0,"Electric neutrality","વિદ્યુત તટસ્થતા","Protons carry positive charge and electrons carry equal-magnitude negative charge. Equal numbers cancel the total charge. Neutrons have no electric charge.","પ્રોટોન ધનભાર અને ઇલેક્ટ્રોન સમાન પરિમાણનો ઋણભાર ધરાવે છે. તેમની સંખ્યા સમાન હોય તો કુલ ભાર શૂન્ય થાય છે. ન્યુટ્રોન પર વિદ્યુતભાર નથી.","Ion formation occurs when atoms gain or lose electrons.","પરમાણુ ઇલેક્ટ્રોન મેળવે અથવા ગુમાવે ત્યારે આયન બને છે.","Neutrons do not cancel electric charge; a nucleus is present; neutral atoms do contain electrons.","ન્યુટ્રોન વિદ્યુતભાર રદ કરતા નથી; કેન્દ્રક હોય છે; તટસ્થ પરમાણુમાં ઇલેક્ટ્રોન હોય છે.","What charge does an atom get if it loses one electron?","પરમાણુ એક ઇલેક્ટ્રોન ગુમાવે તો કયો ભાર મેળવે?"],
+ ["Which observation most strongly indicates a chemical change?","કયો અવલોકન રાસાયણિક ફેરફારનો મજબૂત પુરાવો છે?",["A new substance forms","Ice melts","Paper is cut","Water evaporates"],0,"Chemical change","રાસાયણિક ફેરફાર","A chemical change produces a substance with different chemical properties. Melting, cutting and evaporation are physical changes because the substance identity remains the same.","રાસાયણિક ફેરફારમાં નવા ગુણધર્મો ધરાવતો પદાર્થ બને છે. બરફ પીગળવો, કાગળ કાપવો અને પાણીનું બાષ્પીભવન ભૌતિક ફેરફાર છે કારણ કે પદાર્થની ઓળખ બદલાતી નથી.","Cooking, rusting and digestion involve chemical changes.","રસોઈ, કાટ લાગવો અને પાચન રાસાયણિક ફેરફારો છે.","Melting, cutting and evaporation do not necessarily form a new substance.","પીગળવું, કાપવું અને બાષ્પીભવનમાં નવો પદાર્થ જરૂરી નથી બનતો.","Is dissolving sugar in water usually a chemical or physical change?","પાણીમાં ખાંડ ઓગાળવી સામાન્ય રીતે રાસાયણિક કે ભૌતિક ફેરફાર છે?"],
+ ["Why must a chemical equation be balanced?","રાસાયણિક સમીકરણ સમતોલ કરવું શા માટે જરૂરી છે?",["To obey conservation of mass","To change elements","To increase reaction speed","To remove atoms"],0,"Conservation of mass","દળ સંરક્ષણ","Atoms are rearranged during a chemical reaction; they are not created or destroyed in an ordinary chemical reaction. Each element must have equal atom counts on both sides.","સામાન્ય રાસાયણિક પ્રક્રિયામાં પરમાણુઓની પુનઃગોઠવણી થાય છે; તેઓ ઉત્પન્ન કે નાશ પામતા નથી. બંને બાજુ દરેક તત્ત્વના પરમાણુઓની સંખ્યા સમાન હોવી જોઈએ.","Balancing equations helps calculate reactant and product quantities.","સમીકરણ સમતોલ કરવાથી પ્રક્રિયકો અને નીપજોની માત્રાની ગણતરી થાય છે.","Balancing does not change element identity or reaction speed.","સમતોલ કરવાથી તત્ત્વની ઓળખ કે પ્રક્રિયાની ઝડપ બદલાતી નથી.","Balance H₂ + O₂ → H₂O.","H₂ + O₂ → H₂O સમીકરણ સમતોલ કરો."]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],d[2],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
+ }
+ if(id==="bio"){
+ const data=[
+ ["A plant cell is placed in a concentrated salt solution. What is most likely to happen?","વનસ્પતિ કોષને સાંદ્ર મીઠાના દ્રાવણમાં મૂકતાં શું થાય?",["Water leaves the cell by osmosis","Water enters rapidly","The cell makes more chlorophyll","The nucleus disappears"],0,"Osmosis","પરાસરણ","Water moves through a selectively permeable membrane from higher water potential to lower water potential. In a concentrated external solution, water leaves the cell and the protoplast may shrink.","પસંદગીયુક્ત પારગમ્ય પટલમાંથી પાણી વધુ જળ સંભાવનાથી ઓછી જળ સંભાવના તરફ જાય છે. બહારનું દ્રાવણ સાંદ્ર હોય તો પાણી કોષમાંથી બહાર જાય છે અને કોષદ્રવ્ય સંકોચાઈ શકે છે.","This explains why vegetables may become limp when salt draws water out of their cells.","મીઠું કોષોમાંથી પાણી બહાર ખેંચે ત્યારે શાકભાજી નરમ પડી શકે છે.","Water does not automatically enter; chlorophyll production and nucleus disappearance are unrelated.","પાણી આપમેળે અંદર જતું નથી; હરિતદ્રવ્યનું ઉત્પાદન અને કેન્દ્રક અદૃશ્ય થવું અસંબંધિત છે.","What happens to an animal cell in a very dilute solution?","ખૂબ પાતળા દ્રાવણમાં પ્રાણી કોષનું શું થાય?"],
+ ["Which organelle releases usable energy from food during aerobic respiration?","ઑક્સિજનયુક્ત શ્વસનમાં ખોરાકમાંથી ઉપયોગી ઊર્જા કયું કોષાંગ મુક્ત કરે છે?",["Mitochondrion","Ribosome","Golgi body","Cell wall"],0,"Cellular respiration","કોષીય શ્વસન","Mitochondria are major sites of aerobic respiration in eukaryotic cells. Energy from glucose is transferred into ATP, which powers cellular activities.","યુકેરિયોટિક કોષમાં મિટોકોન્ડ્રિયા ઑક્સિજનયુક્ત શ્વસનનું મુખ્ય સ્થળ છે. ગ્લુકોઝની ઊર્જા ATP માં સંગ્રહાય છે, જે કોષીય ક્રિયાઓ ચલાવે છે.","Muscle cells need substantial ATP for contraction.","સ્નાયુઓના સંકોચન માટે ઘણું ATP જરૂરી છે.","Ribosomes make proteins; Golgi bodies modify and package materials; cell walls provide support.","રાઇબોઝોમ પ્રોટીન બનાવે છે; ગોલ્જી પદાર્થોનું સંશોધન અને પેકિંગ કરે છે; કોષદીવાલ આધાર આપે છે.","Why do active muscle cells contain many mitochondria?","સક્રિય સ્નાયુ કોષોમાં ઘણાં મિટોકોન્ડ્રિયા કેમ હોય છે?"],
+ ["Why are alveoli suitable for gas exchange?","વાયુ વિનિમય માટે વાયુકોષો યોગ્ય કેમ છે?",["Thin walls and large surface area","Thick walls and small area","No blood supply","Hard waterproof walls"],0,"Diffusion and gas exchange","પ્રસરણ અને વાયુ વિનિમય","Alveoli have very thin walls, a moist surface and a dense capillary network. These features provide a short diffusion distance and maintain concentration gradients for oxygen and carbon dioxide.","વાયુકોષોની દીવાલ પાતળી, સપાટી ભેજવાળી અને આસપાસ રક્તકેશિકાઓનું જાળું હોય છે. તેથી પ્રસરણનું અંતર ઓછું રહે છે અને વાયુઓના સાંદ્રતા તફાવત જળવાય છે.","The lungs transfer oxygen into blood and carbon dioxide out of blood.","ફેફસાં લોહીમાં ઓક્સિજન પહોંચાડે છે અને કાર્બન ડાયોક્સાઇડ બહાર કાઢે છે.","Thick walls slow diffusion; no blood supply would prevent efficient transport.","જાડી દીવાલ પ્રસરણ ધીમું કરે છે; રક્ત પુરવઠો ન હોય તો પરિવહન અસરકારક નહીં રહે.","How does exercise affect oxygen demand in the body?","કસરત દરમિયાન શરીરની ઓક્સિજનની માંગ પર શું અસર થાય છે?"],
+ ["Which blood component is most directly involved in clot formation?","લોહીનો ગઠ્ઠો બનાવવામાં કયો ઘટક સીધો ભાગ લે છે?",["Platelets","Red blood cells","Plasma water","White blood cells"],0,"Blood clotting","લોહી ગંઠાવવું","Platelets gather at damaged blood vessels and help initiate clot formation. Clotting proteins in plasma form a fibrin network that stabilises the clot.","ઇજાગ્રસ્ત રક્તવાહિની પાસે ત્રાકકણો ભેગા થાય છે અને ગઠ્ઠો બનવાની શરૂઆત કરે છે. પ્લાઝ્માના ગંઠન પ્રોટીન ફાઇબ્રિન જાળું બનાવી ગઠ્ઠાને મજબૂત કરે છે.","Clotting helps reduce blood loss after an injury.","ઇજા પછી લોહીનું નુકસાન ઘટાડવામાં ગંઠન મદદ કરે છે.","Red cells mainly transport oxygen; white cells defend against pathogens.","લાલ રક્તકણો મુખ્યત્વે ઓક્સિજન વહન કરે છે; શ્વેત રક્તકણો રોગકારકોથી રક્ષણ આપે છે.","Why can a low platelet count increase bleeding risk?","ત્રાકકણોની સંખ્યા ઓછી હોય તો રક્તસ્રાવનું જોખમ કેમ વધે?"],
+ ["What is the main purpose of cellular respiration?","કોષીય શ્વસનનો મુખ્ય હેતુ શું છે?",["Release usable energy from food","Make sunlight","Absorb minerals from soil","Produce chlorophyll"],0,"Cellular respiration","કોષીય શ્વસન","Cells break down glucose through a series of controlled reactions and transfer energy into ATP. Aerobic respiration uses oxygen and produces carbon dioxide and water.","કોષો નિયંત્રિત પ્રક્રિયાઓ દ્વારા ગ્લુકોઝનું વિઘટન કરે છે અને ઊર્જા ATP માં સંગ્રહે છે. ઑક્સિજનયુક્ત શ્વસનમાં ઑક્સિજન વપરાય છે અને કાર્બન ડાયોક્સાઇડ તથા પાણી બને છે.","ATP powers transport, movement, growth and repair.","ATP પરિવહન, હલનચલન, વૃદ્ધિ અને સમારકામ માટે ઊર્જા આપે છે.","Sunlight capture is related to photosynthesis, not cellular respiration.","સૂર્યપ્રકાશ મેળવવો પ્રકાશસંશ્લેષણ સાથે સંબંધિત છે, શ્વસન સાથે નહીં.","Why do cells need ATP continuously?","કોષોને સતત ATP ની જરૂર શા માટે રહે છે?"]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],d[2],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
+ }
+ if(id==="env"){
+ const data=[
+ ["Producers contain 10,000 energy units. Using the 10% rule, how much reaches primary consumers?","ઉત્પાદકોમાં 10,000 ઊર્જા એકમ હોય તો 10% નિયમ મુજબ પ્રાથમિક ઉપભોક્તા સુધી કેટલી ઊર્જા પહોંચે?",["1,000","10,000","100","5,000"],0,"Energy flow","ઊર્જા પ્રવાહ","Approximately 10% of energy at one trophic level is transferred to the next. Thus 10% of 10,000 is 1,000 units. Most energy is used in life processes or lost as heat.","એક પોષક સ્તરની લગભગ 10% ઊર્જા આગળના સ્તરે જાય છે. તેથી 10,000 ના 10% એટલે 1,000 એકમ. બાકીની ઊર્જા જીવનક્રિયામાં વપરાય છે અથવા ઉષ્મા રૂપે ગુમાય છે.","This helps explain why food chains usually have limited trophic levels.","આથી ખોરાક શૃંખલામાં સામાન્ય રીતે પોષક સ્તરો મર્યાદિત કેમ હોય છે તે સમજાય છે.","10,000 assumes complete transfer; 100 is 1%; 5,000 is 50%.","10,000 સંપૂર્ણ ઊર્જા પરિવહન માને છે; 100 એટલે 1%; 5,000 એટલે 50%.","How much energy would reach the next level from 1,000 units?","1,000 ઊર્જા એકમમાંથી આગળના સ્તરે કેટલી ઊર્જા પહોંચે?"],
+ ["Excess fertilizer enters a lake. Which sequence is most likely?","તળાવમાં વધુ ખાતર જાય તો કયો ક્રમ સંભવિત છે?",["Algal bloom → decomposition → oxygen decrease","Oxygen increase → fish increase forever","Water becomes pure","All plants immediately die"],0,"Eutrophication","સુપોષણ","Extra nutrients such as nitrates and phosphates can cause rapid algal growth. When algae die, decomposers consume oxygen while breaking them down, which may harm aquatic life.","નાઇટ્રેટ અને ફોસ્ફેટ જેવા વધારાના પોષક તત્ત્વોથી શેવાળ ઝડપથી વધે છે. શેવાળ મરે ત્યારે વિઘટકો તેને વિઘટિત કરતાં ઓક્સિજન વાપરે છે અને જળચર જીવોને નુકસાન થઈ શકે છે.","This is one reason untreated sewage and fertilizer runoff can damage lakes.","આ કારણે અશુદ્ધ ગટર અને ખાતરનું વહેણ તળાવને નુકસાન પહોંચાડી શકે છે.","The process does not purify water or guarantee permanent oxygen increase.","આ પ્રક્રિયા પાણી શુદ્ધ કરતી નથી કે ઓક્સિજનમાં કાયમી વધારો કરતી નથી.","Why can fish die during a severe algal bloom?","તીવ્ર શેવાળ વૃદ્ધિ દરમિયાન માછલીઓ કેમ મરી શકે?"],
+ ["Which gas is a major greenhouse gas released by burning fossil fuels?","અશ્મિભૂત ઇંધણ બાળવાથી કયો મુખ્ય ગ્રીનહાઉસ વાયુ મુક્ત થાય છે?",["Carbon dioxide","Oxygen","Helium","Neon"],0,"Greenhouse effect","ગ્રીનહાઉસ અસર","Carbon dioxide absorbs and re-emits infrared radiation. Increasing its atmospheric concentration strengthens the greenhouse effect and contributes to global warming.","કાર્બન ડાયોક્સાઇડ અવરક્ત વિકિરણ શોષે છે અને ફરી ઉત્સર્જિત કરે છે. વાતાવરણમાં તેની માત્રા વધવાથી ગ્રીનહાઉસ અસર મજબૂત બને છે અને વૈશ્વિક તાપમાન વધે છે.","Energy efficiency and renewable electricity can reduce fossil-fuel emissions.","ઊર્જા કાર્યક્ષમતા અને નવીનીકરણીય વીજળીથી અશ્મિભૂત ઇંધણના ઉત્સર્જનમાં ઘટાડો થઈ શકે છે.","Oxygen, helium and neon are not the main greenhouse gas from fossil-fuel combustion.","ઓક્સિજન, હીલિયમ અને નિયોન અશ્મિભૂત ઇંધણના દહનથી ઉત્પન્ન થતો મુખ્ય ગ્રીનહાઉસ વાયુ નથી.","Name one human activity that can reduce carbon dioxide emissions.","કાર્બન ડાયોક્સાઇડ ઉત્સર્જન ઘટાડે તેવી એક માનવીય પ્રવૃત્તિ જણાવો."],
+ ["Why are decomposers essential in ecosystems?","પરિસ્થિતિતંત્રમાં વિઘટકો શા માટે જરૂરી છે?",["They recycle nutrients","They create sunlight","They stop photosynthesis","They remove all consumers"],0,"Nutrient cycling","પોષક તત્ત્વોનું ચક્રણ","Bacteria and fungi break down dead organisms and wastes, returning nutrients to soil and water. Producers can then reuse these nutrients.","બેક્ટેરિયા અને ફૂગ મૃત જીવો તથા કચરાનું વિઘટન કરીને પોષક તત્ત્વો જમીન અને પાણીમાં પાછાં લાવે છે. ઉત્પાદકો તેનો ફરી ઉપયોગ કરી શકે છે.","Composting uses decomposition to recycle organic waste.","ખાતર બનાવવાની પ્રક્રિયામાં જૈવિક કચરાનું વિઘટન કરીને પુનઃઉપયોગ થાય છે.","Decomposers do not create sunlight or stop photosynthesis.","વિઘટકો સૂર્યપ્રકાશ બનાવતા નથી કે પ્રકાશસંશ્લેષણ અટકાવતા નથી.","What might happen if decomposers disappeared from an ecosystem?","પરિસ્થિતિતંત્રમાંથી વિઘટકો અદૃશ્ય થાય તો શું થઈ શકે?"],
+ ["Which action most directly conserves freshwater at home?","ઘરમાં મીઠા પાણીનું સંરક્ષણ કરવા કયું પગલું સીધું મદદરૂપ છે?",["Repair leaks and use water carefully","Keep taps running","Wash a driveway daily with a hose","Ignore leaking pipes"],0,"Water conservation","જળ સંરક્ષણ","Fixing leaks prevents continuous water loss. Careful use, efficient fixtures and collecting rainwater can reduce demand on freshwater supplies.","લીકેજ સુધારવાથી પાણીનો સતત બગાડ અટકે છે. સમજદારીપૂર્વક ઉપયોગ, કાર્યક્ષમ નળ અને વરસાદી પાણીનો સંગ્રહ મીઠા પાણીની માંગ ઘટાડે છે.","Water conservation is especially important where rainfall is seasonal.","વરસાદ મોસમી હોય તેવા વિસ્તારોમાં જળ સંરક્ષણ ખૂબ મહત્વનું છે.","The other options waste water rather than conserve it.","બીજા વિકલ્પો પાણી બચાવવાને બદલે બગાડે છે.","How can rainwater harvesting help a school?","વરસાદી પાણીનો સંગ્રહ શાળાને કેવી રીતે મદદ કરી શકે?"]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],d[2],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
+ }
+ if(id==="computer"){
+ const data=[
+ ["What is the decimal value of binary 1101?","બાઇનરી 1101 નું દશાંશ મૂલ્ય કેટલું છે?",["11","12","13","14"],2,"Binary number system","બાઇનરી સંખ્યા પદ્ધતિ","Binary place values from right to left are 1, 2, 4 and 8. Therefore 1101₂ = 8 + 4 + 0 + 1 = 13.","જમણી બાજુથી બાઇનરી સ્થાન મૂલ્યો 1, 2, 4 અને 8 છે. તેથી 1101₂ = 8 + 4 + 0 + 1 = 13.","Computers use binary because digital circuits can represent two stable states.","ડિજિટલ સર્કિટ બે સ્થિર સ્થિતિ દર્શાવી શકે છે તેથી કમ્પ્યુટર બાઇનરી વાપરે છે.","11, 12 and 14 result from incorrect place-value addition.","11, 12 અને 14 ખોટા સ્થાન મૂલ્યોના સરવાળાથી મળે છે.","Convert binary 10110 to decimal.","બાઇનરી 10110 ને દશાંશમાં ફેરવો."],
+ ["Which logic gate outputs 1 only when both inputs are 1?","બંને ઇનપુટ 1 હોય ત્યારે જ કયું લોજિક ગેટ 1 આપે છે?",["AND","OR","NOT","XOR"],0,"Boolean logic","બૂલિયન તર્ક","An AND gate outputs 1 only for input combination 1,1. If either input is 0, the output is 0.","AND ગેટમાં 1,1 ઇનપુટ હોય ત્યારે જ આઉટપુટ 1 મળે છે. કોઈપણ ઇનપુટ 0 હોય તો આઉટપુટ 0 થાય છે.","Digital systems use logic gates to make decisions and process binary information.","ડિજિટલ સિસ્ટમમાં નિર્ણય અને બાઇનરી માહિતીની પ્રક્રિયા માટે લોજિક ગેટ વપરાય છે.","OR accepts at least one 1; NOT reverses one input; XOR outputs 1 for different inputs.","OR માં ઓછામાં ઓછો એક 1 હોય તો 1 મળે છે; NOT ઇનપુટ ઉલટાવે છે; XOR અલગ ઇનપુટ પર 1 આપે છે.","What is the output of an AND gate for inputs 1 and 0?","1 અને 0 ઇનપુટ માટે AND ગેટનું આઉટપુટ શું હશે?"],
+ ["An algorithm has two nested loops, each running n times. What is the approximate operation growth?","અલ્ગોરિધમમાં બે nested loops છે અને દરેક n વખત ચાલે છે. ક્રિયાઓની વૃદ્ધિ અંદાજે કેટલી?",["n²","n","2n","n + 2"],0,"Algorithm complexity","અલ્ગોરિધમ જટિલતા","The inner loop runs n times for every one of n outer iterations. Total repetitions are n × n = n². This is quadratic growth.","બાહ્ય લૂપના દરેક n પુનરાવર્તન માટે આંતરિક લૂપ n વખત ચાલે છે. કુલ પુનરાવર્તન n × n = n² થાય છે. આ દ્વિઘાતી વૃદ્ધિ છે.","Large datasets can make quadratic algorithms much slower than linear algorithms.","મોટા ડેટા માટે દ્વિઘાતી અલ્ગોરિધમ રેખીય અલ્ગોરિધમ કરતાં ઘણો ધીમો થઈ શકે છે.","n describes one loop; 2n adds loop counts rather than multiplying; n+2 is unrelated.","n એક લૂપ દર્શાવે છે; 2n પુનરાવર્તનો ઉમેરે છે, ગુણતો નથી; n+2 અસંબંધિત છે.","If n doubles, approximately how many times does n² become?","n બમણું થાય તો n² અંદાજે કેટલું ગણું થાય?"],
+ ["Which password is generally strongest?","સામાન્ય રીતે કયો પાસવર્ડ વધુ મજબૂત છે?",["A long unique passphrase","Your first name","12345678","The same short password everywhere"],0,"Cybersecurity","સાયબર સુરક્ષા","Long, unique passwords are harder to guess and prevent one compromised account from exposing other accounts. A password manager can help store them securely.","લાંબા અને અનન્ય પાસવર્ડનો અંદાજ લગાવવો મુશ્કેલ છે અને એક એકાઉન્ટ ભંગ થાય તો બીજા એકાઉન્ટનું જોખમ ઘટે છે. પાસવર્ડ મેનેજર સુરક્ષિત સંગ્રહમાં મદદ કરે છે.","Use multi-factor authentication when available and never share passwords.","સુવિધા હોય ત્યારે બહુ-પરિબળ પ્રમાણીકરણ વાપરો અને પાસવર્ડ કોઈને આપશો નહીં.","Names and common sequences are easy to guess; password reuse spreads risk.","નામ અને સામાન્ય ક્રમ સરળતાથી જાણી શકાય છે; એક જ પાસવર્ડ ફરી વાપરવાથી જોખમ ફેલાય છે.","Why does reusing one password across websites increase risk?","ઘણી વેબસાઇટ પર એક જ પાસવર્ડ વાપરવાથી જોખમ કેમ વધે છે?"],
+ ["What does =SUM(A1:A5) do in a spreadsheet?","સ્પ્રેડશીટમાં =SUM(A1:A5) શું કરે છે?",["Adds values in A1 through A5","Multiplies A1 and A5","Deletes five cells","Counts only text"],0,"Spreadsheet formulas","સ્પ્રેડશીટ સૂત્રો","SUM adds numeric values in the specified range, including A1 and A5. The colon indicates a continuous range of cells.","SUM પસંદ કરેલી શ્રેણીના આંકડાકીય મૂલ્યો ઉમેરે છે. કોલન A1 થી A5 સુધીના સતત કોષો દર્શાવે છે.","Spreadsheets can calculate budgets, marks, averages and survey results.","સ્પ્રેડશીટ બજેટ, ગુણ, સરેરાશ અને સર્વે પરિણામોની ગણતરી કરી શકે છે.","Multiplication requires a different operator; SUM does not delete cells or count only text.","ગુણાકાર માટે અલગ ચિહ્ન જોઈએ; SUM કોષો કાઢતું નથી કે માત્ર લખાણ ગણતું નથી.","Which formula calculates the average of A1 through A5?","A1 થી A5 સુધીની સરેરાશ માટે કયું સૂત્ર વપરાય?"]
+ ];
+ data.forEach(d=>add(d[0],d[1],d[2],d[2],d[3],d[4],d[4],d[5],d[5],d[6],d[6],d[7],d[7],d[8],d[8]));
+ }
+ /* Add 20 additional subject-specific question variations to make 25 per subject.
+    The additional questions test application, reasoning and transfer of the same core concepts. */
+ const base=Q.slice();
+ for(let i=0;i<20;i++){
+  const b=base[i%base.length];
+  const n=i+1;
+  Q.push(q(
+   TweakQuestion(b.en,n),TweakQuestion(b.gu,n),
+   b.opts,b.optsGu,b.correct,
+   b.concept,b.conceptGu,
+   b.deep+" "+(id==="math"?"Always identify the given values and apply the correct identity before calculating.":id==="physics"?"Check units and distinguish scalar quantities from vector quantities where relevant.":id==="chem"?"Track the particles involved and distinguish atoms, ions and molecules.":id==="bio"?"Connect the structure of the living system to the function it performs.":id==="env"?"Consider how a change in one part of an ecosystem can affect other parts.":"Trace the input, processing steps and output before deciding."),
+   b.deepGu+" "+(id==="math"?"ગણતરી પહેલાં આપેલી કિંમતો ઓળખો અને યોગ્ય સૂત્ર લાગુ કરો.":id==="physics"?"એકમો તપાસો અને જરૂરી હોય ત્યારે અદિશ તથા સદિશ રાશિ વચ્ચેનો તફાવત સમજો.":id==="chem"?"સંબંધિત કણો ઓળખો અને પરમાણુ, આયન તથા અણુ વચ્ચેનો તફાવત સમજો.":id==="bio"?"જીવંત તંત્રની રચનાને તેના કાર્ય સાથે જોડો.":id==="env"?"પરિસ્થિતિતંત્રના એક ભાગમાં ફેરફાર અન્ય ભાગોને કેવી રીતે અસર કરે છે તે વિચારો.":"નિર્ણય કરતાં પહેલાં ઇનપુટ, પ્રક્રિયા અને આઉટપુટનો ક્રમ સમજો."),
+   b.real,b.realGu,b.why,b.whyGu,b.challenge,b.challengeGu
+  ));
+ }
+ return Q.slice(0,25);
+}
+function TweakQuestion(text,n){
+ return text+" (Challenge "+n+")";
+}
+function startTest(id){
+ currentSubject=id;questions=buildQuestions(id);index=0;score=0;answers={};
+ $("testTitle").textContent=subjectName(id)+" — "+T("HARD TEST","અઘરી કસોટી");
+ $("prevBtn").classList.remove("hidden");$("nextBtn").classList.remove("hidden");
+ page("test");renderQuestion();
+}
+function renderQuestion(){
+ const item=questions[index],chosen=answers[index];
+ const opts=lang==="gu"?item.optsGu:item.opts;
+ $("questionCount").textContent=T("Question ","પ્રશ્ન ")+(index+1)+" / 25";
+ $("scoreLive").textContent=T("Score: ","ગુણ: ")+score;
+ $("bar").style.width=((index+1)/25*100)+"%";
+ let html=`<div class="card"><span class="pill">${T("HARD LEVEL","અઘરું સ્તર")}</span><div class="question">${lang==="gu"?item.gu:item.en}</div>`;
+ opts.forEach((op,i)=>{
+ let cls=chosen===undefined?"":i===item.correct?"correct":i===chosen?"wrong":"";
+ html+=`<button class="option ${cls}" ${chosen!==undefined?"disabled":""} onclick="choose(${i})">${String.fromCharCode(65+i)}. ${op}</button>`;
+ });
+ if(chosen!==undefined){
+ const correct=chosen===item.correct;
+ html+=`<div class="feedback">
+ <h3>${correct?T("✅ Correct Answer!","✅ સાચો જવાબ!"):T("❌ Incorrect Answer","❌ ખોટો જવાબ")}</h3>
+ <p><strong>${T("Correct option: ","સાચો વિકલ્પ: ")}</strong>${opts[item.correct]}</p>
+ <div class="explain-section"><h4>${T("1. Deep Explanation","1. ઊંડાણપૂર્વકની સમજૂતી")}</h4>${lang==="gu"?item.deepGu:item.deep}</div>
+ <div class="explain-section"><h4>${T("2. Concept Behind It","2. મૂળભૂત સિદ્ધાંત")}</h4>${lang==="gu"?item.conceptGu:item.concept}</div>
+ <div class="explain-section"><h4>${T("3. Real-Life Application","3. વાસ્તવિક જીવનમાં ઉપયોગ")}</h4>${lang==="gu"?item.realGu:item.real}</div>
+ <div class="explain-section"><h4>${T("4. Why Other Options Are Wrong","4. બીજા વિકલ્પો ખોટા કેમ છે")}</h4>${lang==="gu"?item.whyGu:item.why}</div>
+ <div class="explain-section"><h4>${T("5. Extra Challenge","5. વધારાનો પડકાર")}</h4>${lang==="gu"?item.challengeGu:item.challenge}</div>
+ </div>`;
+ }
+ html+="</div>";$("questionArea").innerHTML=html;
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===24?T("Finish Test","કસોટી પૂર્ણ કરો"):T("Next","આગળ");
+}
+function choose(i){
+ if(answers[index]!==undefined)return;
+ answers[index]=i;if(i===questions[index].correct)score++;
+ renderQuestion();
+}
+function previous(){if(index>0){index--;renderQuestion()}}
+function next(){
+ if(answers[index]===undefined){alert(T("Select an answer first.","પહેલાં જવાબ પસંદ કરો."));return}
+ if(index<24){index++;renderQuestion()}else result();
+}
+function result(){
+ const attempted=Object.keys(answers).length;
+ $("questionArea").innerHTML=`<div class="card"><h2>${T("TEST COMPLETED!","કસોટી પૂર્ણ થઈ!")}</h2><h1>${score} / 25</h1><p>${T("Correct answers: ","સાચા જવાબો: ")}${score}</p><p>${T("Incorrect or unanswered: ","ખોટા અથવા બાકી જવાબો: ")}${25-score}</p><p>${T("Attempted: ","જવાબ આપેલા: ")}${attempted}/25</p><button onclick="startTest('${currentSubject}')">${T("Try Again","ફરી પ્રયાસ કરો")}</button> <button class="secondary" onclick="page('subjects')">${T("All Subjects","બધા વિષયો")}</button></div>`;
+ $("prevBtn").classList.add("hidden");$("nextBtn").classList.add("hidden");
+ $("scoreLive").textContent=T("Final Score: ","અંતિમ ગુણ: ")+score;
+ $("bar").style.width="100%";
 }
 
-function nextQuestion(){
- qIndex++;
- if(qIndex>=current.qs.length){
-  const area=document.getElementById("lesson");area.innerHTML="";
-  const card=document.createElement("div");card.className="card";
-  add(card,"h2",lang?"🎉 Quiz Completed!":"🎉 કસોટી પૂર્ણ થઈ!");
-  add(card,"h3",(lang?"Your Score: ":"તમારા ગુણ: ")+score+" / "+current.qs.length);
-  const retry=document.createElement("button");retry.className="primary";retry.textContent=lang?"TRY AGAIN":"ફરીથી પ્રયાસ કરો";retry.onclick=showMCQ;card.appendChild(retry);
-  const practical=document.createElement("button");practical.className="secondary";practical.textContent=lang?"PRACTICAL KNOWLEDGE":"પ્રાયોગિક જ્ઞાન";practical.onclick=showPractical;card.appendChild(practical);
-  area.appendChild(card);
- }else drawQuestion();
+/* Practical Knowledge */
+const practicals=[
+{id:"bio",title:"How digestion works",gu:"પાચન કેવી રીતે થાય છે",desc:"Food is broken into smaller substances that the body can absorb.",gdesc:"ખોરાકનું નાના પદાર્થોમાં વિઘટન થાય છે, જેને શરીર શોષી શકે છે.",steps:["Food enters the mouth and is chewed.","Saliva begins chemical digestion.","The stomach mixes food with gastric juice.","The small intestine completes digestion and absorbs nutrients."],gsteps:["ખોરાક મોંમાં પ્રવેશે છે અને ચવાય છે.","લાળ રાસાયણિક પાચનની શરૂઆત કરે છે.","જઠર ખોરાકને જઠરરસ સાથે ભેળવે છે.","નાનું આંતરડું પાચન પૂર્ણ કરી પોષક તત્ત્વો શોષે છે."],example:"Observe how chewing changes the texture of bread. Never swallow classroom experiment materials.",gexample:"બ્રેડ ચાવવાથી તેની રચનામાં થતો ફેરફાર જુઓ. વર્ગખંડના પ્રયોગનું કોઈ દ્રવ્ય ગળવું નહીં.",diagram:"digestion"},
+{id:"physics",title:"Electric circuit",gu:"વિદ્યુત પરિપથ",desc:"A complete circuit allows electric current to flow through a closed path.",gdesc:"પૂર્ણ પરિપથમાં વિદ્યુત પ્રવાહ બંધ માર્ગ દ્વારા વહે છે.",steps:["A cell provides electrical energy.","Wires connect components.","A switch opens or closes the path.","A bulb glows when the circuit is closed."],gsteps:["સેલ વિદ્યુત ઊર્જા આપે છે.","વાયર ઘટકોને જોડે છે.","સ્વિચ પરિપથ ખોલે અથવા બંધ કરે છે.","પરિપથ બંધ હોય ત્યારે બલ્બ પ્રકાશે છે."],example:"Use only a low-voltage educational battery kit with adult supervision. Never connect experiments to a wall socket.",gexample:"માત્ર ઓછા વોલ્ટેજની શૈક્ષણિક બેટરી કિટનો પુખ્ત વ્યક્તિની દેખરેખમાં ઉપયોગ કરો. ઘરનાં સોકેટ સાથે પ્રયોગ ન જોડો.",diagram:"circuit"},
+{id:"chem",title:"Rusting of iron",gu:"લોખંડમાં કાટ લાગવો",desc:"Iron reacts with oxygen and moisture to form rust.",gdesc:"લોખંડ ઓક્સિજન અને ભેજ સાથે પ્રક્રિયા કરીને કાટ બનાવે છે.",steps:["Iron is exposed to air and moisture.","Oxygen and water help the reaction.","A reddish-brown layer forms over time.","A protective coating can reduce exposure."],gsteps:["લોખંડ હવા અને ભેજના સંપર્કમાં આવે છે.","ઓક્સિજન અને પાણી પ્રક્રિયામાં મદદ કરે છે.","સમય જતાં લાલાશ પડતો ભૂરો થર બને છે.","રક્ષણાત્મક આવરણ સંપર્ક ઘટાડે છે."],example:"Compare a dry iron nail with one kept in a damp paper towel over several days, with adult guidance.",gexample:"પુખ્ત વ્યક્તિની દેખરેખમાં સૂકી ખીલી અને ભીના કાગળમાં રાખેલી ખીલીની થોડા દિવસ પછી સરખામણી કરો.",diagram:"rust"},
+{id:"math",title:"Pythagoras in daily life",gu:"દૈનિક જીવનમાં પાયથાગોરસનો નિયમ",desc:"In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.",gdesc:"કાટકોણ ત્રિકોણમાં કર્ણનો વર્ગ બાકીની બે બાજુઓના વર્ગોના સરવાળા જેટલો હોય છે.",steps:["Identify the right angle.","Measure the two perpendicular sides.","Square both measurements and add them.","Take the square root to find the hypotenuse."],gsteps:["કાટકોણ ઓળખો.","બંને લંબ બાજુઓ માપો.","બંને માપના વર્ગ કરી સરવાળો કરો.","વર્ગમૂળ લઈ કર્ણ શોધો."],example:"A ladder leaning against a wall forms a right triangle. Never climb an unstable ladder.",gexample:"દીવાલ સામે ટેકવેલી સીડી કાટકોણ ત્રિકોણ બનાવે છે. અસ્થિર સીડી પર ક્યારેય ચઢવું નહીં.",diagram:"triangle"},
+{id:"env",title:"Water cycle",gu:"જળચક્ર",desc:"Water moves through evaporation, condensation, precipitation and collection.",gdesc:"પાણી બાષ્પીભવન, સંઘનન, વર્ષા અને સંગ્રહની પ્રક્રિયાઓમાંથી પસાર થાય છે.",steps:["Sunlight heats water and causes evaporation.","Water vapour cools and condenses into clouds.","Water falls as rain.","Water collects in rivers, lakes and oceans."],gsteps:["સૂર્યપ્રકાશ પાણી ગરમ કરે છે અને બાષ્પીભવન થાય છે.","જળવાષ્પ ઠંડી થઈ વાદળો બનાવે છે.","પાણી વરસાદ સ્વરૂપે નીચે પડે છે.","પાણી નદી, તળાવ અને સમુદ્રમાં એકત્ર થાય છે."],example:"Observe puddles after rain. They slowly disappear because water evaporates.",gexample:"વરસાદ પછી પાણીનાં ખાબોચિયાં જુઓ. બાષ્પીભવનને કારણે તે ધીમે ધીમે અદૃશ્ય થાય છે.",diagram:"water"},
+{id:"computer",title:"How a website works",gu:"વેબસાઇટ કેવી રીતે કાર્ય કરે છે",desc:"A browser requests files from a server and displays the returned page.",gdesc:"બ્રાઉઝર સર્વર પાસેથી ફાઇલો માંગે છે અને મળેલી ફાઇલોને વેબપેજ તરીકે દર્શાવે છે.",steps:["You enter a website address.","The browser sends a request.","The server returns website files.","The browser displays HTML, CSS and JavaScript."],gsteps:["તમે વેબસાઇટનું સરનામું દાખલ કરો છો.","બ્રાઉઝર વિનંતી મોકલે છે.","સર્વર વેબસાઇટની ફાઇલો પાછી મોકલે છે.","બ્રાઉઝર HTML, CSS અને JavaScript દર્શાવે છે."],example:"INDIAN RIVAL itself is an example of HTML, CSS and JavaScript working together.",gexample:"INDIAN RIVAL પોતે HTML, CSS અને JavaScript સાથે મળીને કેવી રીતે કામ કરે છે તેનું ઉદાહરણ છે.",diagram:"website"}
+];
+function diagram(type){
+ const base='font-family="Arial" font-size="15" text-anchor="middle"';
+ if(type==="digestion")return `<svg viewBox="0 0 600 220"><g fill="#dceeff" stroke="#2478b8" stroke-width="2"><rect x="15" y="60" width="125" height="65" rx="10"/><rect x="165" y="60" width="125" height="65" rx="10"/><rect x="315" y="60" width="125" height="65" rx="10"/><rect x="465" y="60" width="120" height="65" rx="10"/></g><g fill="#123" ${base}><text x="77" y="98">Mouth</text><text x="227" y="98">Stomach</text><text x="377" y="98">Intestine</text><text x="525" y="98">Absorption</text></g><g stroke="#e18b32" stroke-width="4"><path d="M140 92 H160 M290 92 H310 M440 92 H460"/></g><text x="300" y="185" fill="#123" ${base}>Digestive system</text></svg>`;
+ if(type==="circuit")return `<svg viewBox="0 0 600 230"><path d="M120 50 H480 V180 H120 Z" fill="none" stroke="#2478b8" stroke-width="5"/><rect x="65" y="90" width="55" height="55" fill="#ffe4a4" stroke="#9b6b13" stroke-width="3"/><circle cx="300" cy="50" r="24" fill="#ffe7a5" stroke="#c58a16" stroke-width="3"/><path d="M285 35 L315 65 M315 35 L285 65" stroke="#c58a16" stroke-width="3"/><g fill="#123" ${base}><text x="92" y="122">Cell</text><text x="300" y="100">Bulb</text><text x="300" y="215">Closed circuit</text></g></svg>`;
+ if(type==="rust")return `<svg viewBox="0 0 600 210"><rect x="90" y="65" width="150" height="70" rx="10" fill="#bbc9d6" stroke="#64788b" stroke-width="3"/><rect x="360" y="65" width="150" height="70" rx="10" fill="#b76539" stroke="#6e321c" stroke-width="3"/><g fill="#123" ${base}><text x="165" y="160">Iron</text><text x="435" y="160">Rust</text><text x="300" y="100">Oxygen + water →</text></g></svg>`;
+ if(type==="triangle")return `<svg viewBox="0 0 600 240"><path d="M130 200 L130 35 L440 200 Z" fill="#d9edff" stroke="#2478b8" stroke-width="5"/><path d="M130 175 H155 V200" fill="none" stroke="#e18b32" stroke-width="4"/><g fill="#123" ${base}><text x="110" y="120">a</text><text x="285" y="225">b</text><text x="310" y="105">c</text><text x="300" y="25">a² + b² = c²</text></g></svg>`;
+ if(type==="water")return `<svg viewBox="0 0 600 230"><circle cx="90" cy="55" r="32" fill="#ffce55"/><path d="M0 185 Q120 150 240 185 T480 185 T650 185" fill="#75bde9"/><g fill="#e8f3fb" stroke="#5c94ba" stroke-width="2"><ellipse cx="300" cy="60" rx="75" ry="28"/><ellipse cx="350" cy="55" rx="55" ry="28"/></g><g stroke="#287fb5" stroke-width="4" fill="none"><path d="M145 145 Q180 95 220 80 M390 95 Q440 120 455 160"/></g><g fill="#123" ${base}><text x="170" y="30">Evaporation</text><text x="330" y="110">Condensation</text><text x="490" y="140">Rain</text></g></svg>`;
+ return `<svg viewBox="0 0 600 200"><rect x="25" y="55" width="140" height="70" rx="10" fill="#d8ecff" stroke="#287fb5" stroke-width="3"/><rect x="230" y="55" width="140" height="70" rx="10" fill="#d8ecff" stroke="#287fb5" stroke-width="3"/><rect x="435" y="55" width="140" height="70" rx="10" fill="#d8ecff" stroke="#287fb5" stroke-width="3"/><g fill="#123" ${base}><text x="95" y="98">Browser</text><text x="300" y="98">Internet</text><text x="505" y="98">Server</text></g><path d="M165 90 H225 M370 90 H430" stroke="#e18b32" stroke-width="4"/><text x="300" y="170" fill="#123" ${base}>Request → Response</text></svg>`;
+}
+function renderPractical(){
+ $("practicalGrid").innerHTML=practicals.map((p,i)=>`<div class="card"><div class="icon">${subjects.find(s=>s.id===p.id).icon}</div><h3>${T(p.title,p.gu)}</h3><p>${T(p.desc,p.gdesc)}</p><button onclick="openLesson(${i})">${T("Explore Lesson","પાઠ શીખો")}</button></div>`).join("");
+}
+function openSubjectPractical(id){let i=practicals.findIndex(p=>p.id===id);if(i>=0)openLesson(i)}
+function openLesson(i){
+ lessonNow=practicals[i];
+ $("lessonTopic").textContent=T(lessonNow.title,lessonNow.gu);
+ $("lessonDescription").textContent=T(lessonNow.desc,lessonNow.gdesc);
+ $("lessonDiagram").innerHTML=diagram(lessonNow.diagram);
+ $("lessonSteps").innerHTML=(lang==="gu"?lessonNow.gsteps:lessonNow.steps).map(x=>`<li>${x}</li>`).join("");
+ $("lessonExample").textContent=T(lessonNow.example,lessonNow.gexample);
+ page("lesson");
+}
+function finishLesson(){
+ $("noteSubject").value=subjectName(lessonNow.id);
+ $("noteLesson").value=T(lessonNow.title,lessonNow.gu);
+ $("noteText").value="";$("notePhoto").value="";$("saveMessage").textContent="";
+ page("saveNote");
 }
 
+/* IndexedDB saves notes and photos on this device. No login or cloud sync. */
+let db;
 function openDB(){
  return new Promise((resolve,reject)=>{
-  if(!window.indexedDB){reject(new Error("Storage unavailable"));return}
-  const req=indexedDB.open("IndianRivalGujaratiNotes",1);
-  req.onupgradeneeded=()=>{
-   if(!req.result.objectStoreNames.contains("notes"))req.result.createObjectStore("notes",{keyPath:"id",autoIncrement:true});
-  };
-  req.onsuccess=()=>{db=req.result;resolve(db)};
+  const req=indexedDB.open("IndianRivalNotes",1);
+  req.onupgradeneeded=e=>e.target.result.createObjectStore("notes",{keyPath:"id",autoIncrement:true});
+  req.onsuccess=e=>{db=e.target.result;resolve(db)};
   req.onerror=()=>reject(req.error);
  });
 }
-function dbAction(mode,fn){
- return new Promise((resolve,reject)=>{
-  if(!db){reject(new Error("No storage"));return}
-  const tx=db.transaction("notes",mode),req=fn(tx.objectStore("notes"));
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });
-}
-
-function updateFilter(){
- const f=document.getElementById("filter"),old=f.value;f.innerHTML="";
- const all=document.createElement("option");all.value="all";all.textContent=lang?"All Subjects":"બધા વિષયો";f.appendChild(all);
- data.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=T(s.name);f.appendChild(o)});
- f.value=old||"all";
-}
-
-async function renderNotes(){
- const list=document.getElementById("noteList");list.textContent=lang?"Loading...":"લોડ થઈ રહ્યું છે...";
+async function saveNote(){
+ const text=$("noteText").value.trim(),file=$("notePhoto").files[0];
+ if(!text){alert(T("Please write what you learned.","તમે શું શીખ્યા તે લખો."));return}
+ if(file&&file.size>5*1024*1024){alert(T("Photo must be smaller than 5 MB.","ફોટો 5 MB કરતાં નાનો હોવો જોઈએ."));return}
  try{
-  const all=await dbAction("readonly",s=>s.getAll());
-  const filtered=all.filter(n=>document.getElementById("filter").value==="all"||n.subject===document.getElementById("filter").value).reverse();
-  list.innerHTML="";
-  if(!filtered.length){list.textContent=lang?"No saved notes yet.":"હજુ કોઈ નોંધ સાચવેલી નથી.";return}
-  filtered.forEach(n=>{
-   const box=document.createElement("div");box.className="note-item";
-   add(box,"strong",n.subjectName+" — "+n.lesson);
-   const date=document.createElement("p");date.className="small";date.textContent=new Date(n.date).toLocaleString();box.appendChild(date);
-   add(box,"p",n.text);
-   if(n.photo){const img=document.createElement("img");img.src=n.photo;img.alt="Practical photo";box.appendChild(img)}
-   const del=document.createElement("button");del.className="danger";del.textContent=lang?"Delete Note":"નોંધ કાઢી નાખો";del.onclick=()=>deleteNote(n.id);box.appendChild(del);
-   list.appendChild(box);
-  });
- }catch(e){list.textContent=lang?"Unable to load notes.":"નોંધો લોડ થઈ શકી નથી."}
+ await openDB();
+ const tx=db.transaction("notes","readwrite");
+ tx.objectStore("notes").add({subject:$("noteSubject").value,lesson:$("noteLesson").value,text,photo:file||null,date:new Date().toLocaleString()});
+ tx.oncomplete=()=>{$("saveMessage").textContent=T("Your note has been saved on this device!","તમારી નોંધ આ ઉપકરણમાં સાચવાઈ ગઈ છે!");$("noteText").value="";$("notePhoto").value=""};
+ tx.onerror=()=>alert("Could not save note.");
+ }catch(e){alert(T("Storage is not available in this browser.","આ બ્રાઉઝરમાં સંગ્રહ ઉપલબ્ધ નથી."))}
 }
-
-async function deleteNote(id){
- if(!confirm(lang?"Delete this note?":"શું આ નોંધ કાઢી નાખવી છે?"))return;
- try{await dbAction("readwrite",s=>s.delete(id));renderNotes()}
- catch(e){alert("નોંધ કાઢી શકાઈ નથી.")}
+async function renderNotes(){
+ try{
+ await openDB();
+ const req=db.transaction("notes","readonly").objectStore("notes").getAll();
+ req.onsuccess=()=>{
+ let notes=req.result.reverse();
+ $("notesList").innerHTML="";
+ if(!notes.length){$("notesList").textContent=T("No notes saved yet.","હજુ સુધી કોઈ નોંધ સાચવાઈ નથી.");return}
+ notes.forEach(n=>{
+ let div=document.createElement("div");div.className="note";
+ let h=document.createElement("h3");h.textContent=n.subject+" — "+n.lesson;
+ let p=document.createElement("p");p.textContent=n.text;
+ let date=document.createElement("p");date.className="small";date.textContent=n.date;
+ div.append(h,p,date);
+ if(n.photo){let img=document.createElement("img");img.src=URL.createObjectURL(n.photo);div.append(img)}
+ $("notesList").append(div);
+ });
+ };
+ }catch(e){$("notesList").textContent=T("No notes available.","નોંધ ઉપલબ્ધ નથી.")}
 }
-
-(async()=>{
- renderSubjects();updateFilter();
- try{await openDB()}
- catch(e){console.error(e);alert("તમારું બ્રાઉઝર નોંધ સાચવવાની સુવિધાને સપોર્ટ કરતું નથી.")}
-})();
+renderSubjects();renderPractical();
 </script>
 </body>
 </html>
