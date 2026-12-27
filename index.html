@@ -4,99 +4,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INDIAN RIVAL | Learn. Experiment. Invent.</title>
+<title>INDIAN RIVAL</title>
 <style>
-:root{
-  --bg:#f4f7fc;--card:#fff;--text:#17243a;--muted:#68758a;
-  --primary:#2356d8;--accent:#ff9d27;--border:#e3e9f2;
-}
+:root{--blue:#2356d8;--dark:#10234c;--bg:#f4f7fc;--text:#17243a;--muted:#68758a;--border:#e3e9f2}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;font-size:14px;
-}
-header{
-  background:linear-gradient(120deg,#10234c,#2356d8);
-  color:white;padding:22px 5%;display:flex;
-  justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
-.tagline{font-size:12px;opacity:.9;margin-top:5px}
-.header-buttons{display:flex;gap:8px;flex-wrap:wrap}
-button{
-  border:0;border-radius:8px;padding:10px 14px;
-  cursor:pointer;font-size:13px;font-weight:600;
-}
-.header-buttons button{background:white;color:#17366f}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:14px}
+header{background:linear-gradient(120deg,var(--dark),var(--blue));color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.tagline{font-size:12px;margin-top:5px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+nav button{background:white;color:var(--dark)}
 main{max-width:1100px;margin:25px auto;padding:0 16px}
-h1{font-size:22px;margin:10px 0}
-h2{font-size:18px}
-h3{font-size:15px}
-p{line-height:1.65}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
+p,li{line-height:1.65}
 .small{font-size:12px;color:var(--muted)}
-.hero{
-  background:var(--card);border:1px solid var(--border);
-  padding:22px;border-radius:14px;margin-bottom:20px;
-}
-.hero h1{font-size:23px}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:13px;margin:18px 0;
-}
-.subject{
-  background:var(--card);border:1px solid var(--border);
-  padding:17px 12px;border-radius:12px;text-align:center;
-  cursor:pointer;transition:.2s;
-}
-.subject:hover{transform:translateY(-3px);border-color:var(--primary)}
-.subject .emoji{font-size:30px;display:block;margin-bottom:9px}
-.subject strong{font-size:14px}
-.card{
-  background:var(--card);border:1px solid var(--border);
-  padding:20px;border-radius:13px;margin:15px 0;
-}
-.primary{background:var(--primary);color:white}
-.secondary{background:#eaf0ff;color:#1c48a8}
-.orange{background:#fff0d9;color:#9b5700}
-.danger{background:#ffe9e9;color:#b42318}
+.hero,.card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:18px 0}
+.subject{background:white;border:1px solid var(--border);border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer}
+.subject:hover{border-color:var(--blue);transform:translateY(-2px)}
+.emoji{display:block;font-size:30px;margin-bottom:9px}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf0ff;color:#234da5}
+.orange{background:#fff0d9;color:#925500}
+.danger{background:#ffe9e9;color:#a51d1d}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.actions button{margin:2px 0}
 .hidden{display:none!important}
-.diagram{
-  background:#f0f5ff;border:1px solid #d9e5ff;
-  padding:15px;border-radius:12px;margin:15px 0;
-  text-align:center;overflow:auto;
-}
+.badge{display:inline-block;background:#eaf0ff;color:#234da5;padding:5px 9px;border-radius:20px;font-size:11px}
+.diagram{background:#f0f5ff;border:1px solid #d9e5ff;border-radius:12px;padding:15px;margin:15px 0;text-align:center;overflow:auto}
 .diagram svg{max-width:100%;height:auto}
-.lesson-points li{margin:9px 0;line-height:1.55}
-.note-item{
-  border:1px solid var(--border);border-radius:10px;
-  padding:14px;margin:12px 0;background:#fff;
-}
-.note-item img{max-width:180px;max-height:150px;display:block;
-  object-fit:cover;border-radius:8px;margin:10px 0}
-textarea,input,select{
-  width:100%;padding:11px;border:1px solid #ccd5e2;
-  border-radius:8px;font:inherit;margin:7px 0 12px;
-}
+textarea,input,select{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:8px;font:inherit;margin:7px 0 12px}
 textarea{min-height:110px;resize:vertical}
-.option{
-  display:block;width:100%;text-align:left;
-  background:#f1f4fa;margin:8px 0;color:#17243a;
-}
-.option:hover{background:#e0eaff}
+.option{display:block;width:100%;text-align:left;background:#f1f4fa;margin:8px 0;color:#17243a}
 .correct{background:#d8f6e3!important;color:#12632e}
 .wrong{background:#ffe0e0!important;color:#a51d1d}
+.note-item{border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;background:white}
+.note-item img{max-width:180px;max-height:150px;display:block;object-fit:cover;border-radius:8px;margin:10px 0}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-#status{font-size:13px;margin-top:8px}
-.badge{display:inline-block;background:#eaf0ff;color:#234da5;
-  padding:5px 9px;border-radius:20px;font-size:11px}
-@media(max-width:600px){
- header{padding:17px}
- .logo{font-size:20px}
- .hero{padding:16px}
- .card{padding:15px}
-}
+@media(max-width:600px){header{padding:16px}.logo{font-size:20px}.card,.hero{padding:15px}}
 </style>
 </head>
 <body>
@@ -106,73 +51,61 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   <div class="logo">🇮🇳 INDIAN RIVAL</div>
   <div class="tagline">LEARN. EXPERIMENT. INVENT.</div>
  </div>
- <div class="header-buttons">
-  <button onclick="showHome()">HOME</button>
-  <button onclick="showNotes()">📒 NOTES</button>
-  <button onclick="showAbout()">ABOUT</button>
+ <nav>
+  <button onclick="showHome()" id="homeBtn">HOME</button>
+  <button onclick="showNotes()" id="notesBtn">📒 NOTES</button>
+  <button onclick="showAbout()" id="aboutBtn">ABOUT</button>
   <button onclick="toggleLanguage()" id="langBtn">ગુજરાતી</button>
- </div>
+ </nav>
 </header>
 
 <main>
 <section id="home">
  <div class="hero">
-  <span class="badge">CLASS 9 • GSEB + CBSE</span>
-  <h1 id="welcome">Welcome to INDIAN RIVAL!</h1>
-  <p id="intro">Learn school subjects through MCQs, practical examples, diagrams and activities. Understand concepts, not just memorise them.</p>
-  <p class="small">Choose a subject to begin your learning journey.</p>
+  <span class="badge" id="boardBadge">CLASS 9 • GSEB + CBSE</span>
+  <h1 id="welcome"></h1>
+  <p id="intro"></p>
+  <p class="small" id="chooseText"></p>
  </div>
- <h2 id="subjectHeading">Choose Your Subject</h2>
  <div class="grid" id="subjectGrid"></div>
 </section>
 
 <section id="subjectPage" class="hidden">
- <button class="secondary" onclick="showHome()">← Back to Subjects</button>
+ <button class="secondary" onclick="showHome()" id="backSubjects"></button>
  <div class="card">
   <h1 id="subjectTitle"></h1>
   <p id="subjectDescription" class="small"></p>
   <div class="actions">
-   <button class="primary" onclick="showMode('mcq')">📝 MCQ Learning</button>
-   <button class="orange" onclick="showMode('practical')">🔬 Practical Knowledge</button>
+   <button class="primary" onclick="showMode('mcq')" id="mcqBtn"></button>
+   <button class="orange" onclick="showMode('practical')" id="practicalBtn"></button>
   </div>
  </div>
  <div id="modeArea"></div>
 </section>
 
 <section id="notesPage" class="hidden">
- <button class="secondary" onclick="showHome()">← Back to Home</button>
+ <button class="secondary" onclick="showHome()" id="backNotes"></button>
  <div class="card">
-  <h1>📒 MY NOTES</h1>
-  <p class="small">Your saved practical photos and learning notes, organised by subject.</p>
-  <select id="noteFilter" onchange="renderNotes()">
-   <option value="all">All Subjects</option>
-  </select>
-  <div id="notesList">Loading your notes...</div>
+  <h1 id="notesHeading">📒 MY NOTES</h1>
+  <p class="small" id="notesIntro"></p>
+  <select id="noteFilter" onchange="renderNotes()"></select>
+  <div id="notesList"></div>
  </div>
 </section>
 
 <section id="aboutPage" class="hidden">
- <button class="secondary" onclick="showHome()">← Back to Home</button>
+ <button class="secondary" onclick="showHome()" id="backAbout"></button>
  <div class="card">
   <h1>ABOUT INDIAN RIVAL 🇮🇳</h1>
-  <p>INDIAN RIVAL is an educational platform designed for Class 9 students following GSEB and CBSE boards.</p>
-  <p>Our mission is to make learning simple, practical, interactive and interesting.</p>
-  <h3>WHAT WE OFFER</h3>
-  <ul>
-   <li>Mathematics and Science learning.</li>
-   <li>MCQ-based learning with instant answers.</li>
-   <li>Practical Knowledge with real-life examples.</li>
-   <li>Educational diagrams and step-by-step explanations.</li>
-   <li>English and Gujarati language support.</li>
-   <li>Upload practical photos and write personal learning notes.</li>
-   <li>Save and revisit notes in the same browser.</li>
-  </ul>
-  <h3>OUR VISION</h3>
-  <p>Students should not only read and memorise but also understand, experiment and create.</p>
-  <h3>CREATED BY</h3>
+  <p id="aboutText"></p>
+  <h3 id="offerHeading"></h3>
+  <ul id="offerList"></ul>
+  <h3 id="visionHeading"></h3>
+  <p id="visionText"></p>
+  <h3 id="creatorHeading"></h3>
   <p>KRISHAV TRIPATHI</p>
   <p><strong>MADE IN INDIA 🇮🇳</strong></p>
-  <p class="small">Proudly Made in India. Built for the future of learning.</p>
+  <p class="small" id="madeText"></p>
   <p><strong>LEARN. EXPERIMENT. INVENT.</strong></p>
  </div>
 </section>
@@ -182,76 +115,388 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 <script>
 const subjects=[
- {id:"math",name:"Mathematics",emoji:"📐",description:"Numbers, geometry, algebra and mathematics in daily life.",
-  lesson:"Mathematics in Daily Life",
-  concept:"Percentages help us calculate discounts, marks, profits and many everyday values.",
-  example:"If a shirt costs ₹1,000 and has a 20% discount, the discount is ₹200. You pay ₹800.",
-  steps:["Convert the percentage into a fraction: 20/100.","Multiply 1,000 by 20/100.","The discount is ₹200.","Subtract ₹200 from ₹1,000. Final price = ₹800."],
-  diagram:`<svg viewBox="0 0 320 150"><rect x="25" y="25" width="270" height="28" rx="5" fill="#d8e5ff"/><rect x="25" y="25" width="54" height="28" rx="5" fill="#2356d8"/><text x="160" y="18" text-anchor="middle" font-size="12">20% DISCOUNT</text><text x="52" y="43" fill="white" font-size="11">20%</text><text x="160" y="83" text-anchor="middle" font-size="16" fill="#17243a">₹1,000 − ₹200 = ₹800</text><text x="160" y="112" text-anchor="middle" font-size="12" fill="#2356d8">Final price</text></svg>`,
-  qs:[["What is 10% of 500?",["5","50","100","25"],1,"10/100 × 500 = 50."],["A ₹200 item has a 50% discount. What is its price?",["₹50","₹100","₹150","₹200"],1,"50% of ₹200 is ₹100, so the final price is ₹100."]]
+{
+ id:"math",emoji:"📐",
+ name:{en:"Mathematics",gu:"ગણિત"},
+ desc:{en:"Numbers, geometry, algebra and mathematics in daily life.",gu:"સંખ્યા, ભૂમિતિ, બીજગણિત અને રોજિંદા જીવનમાં ગણિતનો ઉપયોગ."},
+ lesson:{en:"Percentage in Daily Life",gu:"રોજિંદા જીવનમાં ટકાવારી"},
+ concept:{en:"Percentage means a value out of 100. We use it to calculate discounts, marks and many everyday values.",gu:"ટકાવારી એટલે 100માંથી કોઈ ભાગ. તેનો ઉપયોગ ડિસ્કાઉન્ટ, પરીક્ષાના ગુણ અને રોજિંદા હિસાબ માટે થાય છે."},
+ example:{en:"A shirt costs ₹1,000 and has a 20% discount. The discount is ₹200, so you pay ₹800.",gu:"એક શર્ટની કિંમત ₹1,000 છે અને તેના પર 20% ડિસ્કાઉન્ટ છે. ડિસ્કાઉન્ટ ₹200 થાય છે, એટલે તમારે ₹800 ચૂકવવાના રહેશે."},
+ steps:{
+ en:["Write the percentage as a fraction: 20/100.","Multiply ₹1,000 by 20/100.","The discount is ₹200.","Subtract ₹200 from ₹1,000. Final price = ₹800."],
+ gu:["ટકાવારીને અપૂર્ણાંકમાં લખો: 20/100.","₹1,000 ને 20/100 વડે ગુણો.","ડિસ્કાઉન્ટ ₹200 થાય છે.","₹1,000 માંથી ₹200 બાદ કરો. અંતિમ કિંમત ₹800 થાય છે."]
  },
- {id:"physics",name:"Physics",emoji:"⚡",description:"Motion, force, light, electricity and energy.",
-  lesson:"A Simple Electric Circuit",
-  concept:"An electric circuit is a complete path through which electric current can flow.",
-  example:"A battery, wires and a bulb form a simple circuit. When the switch closes the path, the bulb glows.",
-  steps:["The battery provides electrical energy.","Wires connect the battery to the bulb.","A closed switch completes the circuit.","Current flows and the bulb glows."],
-  diagram:`<svg viewBox="0 0 320 175"><path d="M65 55 H125 M175 55 H255 V130 H65 V55" fill="none" stroke="#2356d8" stroke-width="4"/><rect x="125" y="43" width="50" height="24" rx="4" fill="#ffd56b" stroke="#b77a00"/><path d="M145 43 L155 30 L165 43" stroke="#b77a00" fill="none" stroke-width="2"/><circle cx="65" cy="55" r="12" fill="#fff0a6" stroke="#b77a00" stroke-width="3"/><path d="M58 48 L72 62 M72 48 L58 62" stroke="#b77a00" stroke-width="2"/><path d="M65 130 V145 M85 130 V145" stroke="#17243a" stroke-width="3"/><text x="65" y="165" text-anchor="middle" font-size="11">Battery</text><text x="150" y="25" text-anchor="middle" font-size="11">Switch</text><text x="255" y="45" text-anchor="middle" font-size="11">Bulb</text></svg>`,
-  qs:[["Which part provides energy in a simple circuit?",["Bulb","Battery","Wire","Switch"],1,"The battery supplies electrical energy."],["What happens when a circuit is open?",["Bulb glows","Current stops","Battery disappears","Wire melts"],1,"An open circuit breaks the path, so current cannot flow."]]
+ diagram:`<svg viewBox="0 0 320 145"><rect x="25" y="30" width="270" height="28" rx="5" fill="#d8e5ff"/><rect x="25" y="30" width="54" height="28" rx="5" fill="#2356d8"/><text x="52" y="49" fill="white" font-size="11">20%</text><text x="160" y="20" text-anchor="middle" font-size="12">DISCOUNT / ડિસ્કાઉન્ટ</text><text x="160" y="91" text-anchor="middle" font-size="16">₹1,000 − ₹200 = ₹800</text><text x="160" y="118" text-anchor="middle" font-size="12">Final Price / અંતિમ કિંમત</text></svg>`,
+ qs:[
+  {q:{en:"What is 10% of 500?",gu:"500 ના 10% કેટલા થાય?"},
+   o:{en:["5","50","100","25"],gu:["5","50","100","25"]},a:1,
+   e:{en:"10/100 × 500 = 50.",gu:"10/100 × 500 = 50."}},
+  {q:{en:"A ₹200 item has a 50% discount. What is its final price?",gu:"₹200 ની વસ્તુ પર 50% ડિસ્કાઉન્ટ છે. તેની અંતિમ કિંમત કેટલી?"},
+   o:{en:["₹50","₹100","₹150","₹200"],gu:["₹50","₹100","₹150","₹200"]},a:1,
+   e:{en:"50% of ₹200 is ₹100. The final price is ₹100.",gu:"₹200 ના 50% એટલે ₹100. અંતિમ કિંમત ₹100 છે."}}
+ ]
+},
+{
+ id:"physics",emoji:"⚡",
+ name:{en:"Physics",gu:"ભૌતિકશાસ્ત્ર"},
+ desc:{en:"Motion, force, light, electricity and energy.",gu:"ગતિ, બળ, પ્રકાશ, વીજળી અને ઊર્જાનો અભ્યાસ."},
+ lesson:{en:"A Simple Electric Circuit",gu:"સાદું વિદ્યુત પરિપથ"},
+ concept:{en:"An electric circuit is a complete path through which electric current can flow.",gu:"વિદ્યુત પરિપથ એ એવો સંપૂર્ણ માર્ગ છે જેમાંથી વિદ્યુત પ્રવાહ પસાર થઈ શકે છે."},
+ example:{en:"A battery, wires, switch and bulb form a simple circuit. When the switch closes the path, the bulb glows.",gu:"બેટરી, તાર, સ્વિચ અને બલ્બ મળીને સાદું વિદ્યુત પરિપથ બનાવે છે. સ્વિચ ચાલુ કરતાં પરિપથ પૂર્ણ થાય છે અને બલ્બ પ્રકાશે છે."},
+ steps:{
+ en:["The battery provides electrical energy.","Wires connect the battery to the bulb.","A closed switch completes the circuit.","Current flows and the bulb glows."],
+ gu:["બેટરી વિદ્યુત ઊર્જા પૂરી પાડે છે.","તાર બેટરીને બલ્બ સાથે જોડે છે.","સ્વિચ ચાલુ કરતાં પરિપથ પૂર્ણ થાય છે.","વિદ્યુત પ્રવાહ વહે છે અને બલ્બ પ્રકાશે છે."]
  },
- {id:"chem",name:"Chemistry",emoji:"🧪",description:"Atoms, molecules, matter and chemical changes.",
-  lesson:"Understanding a Water Molecule",
-  concept:"A water molecule contains two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O.",
-  example:"Water in a glass, rain and rivers all contain water molecules.",
-  steps:["One oxygen atom joins with two hydrogen atoms.","The atoms form a molecule.","The chemical formula is H₂O.","Many water molecules together make the water we see."],
-  diagram:`<svg viewBox="0 0 320 160"><path d="M160 75 L100 120 M160 75 L220 120" stroke="#2356d8" stroke-width="5"/><circle cx="160" cy="65" r="30" fill="#ff7777"/><circle cx="92" cy="125" r="22" fill="#a8d8ff"/><circle cx="228" cy="125" r="22" fill="#a8d8ff"/><text x="160" y="70" text-anchor="middle" fill="white" font-size="15">O</text><text x="92" y="130" text-anchor="middle" font-size="14">H</text><text x="228" y="130" text-anchor="middle" font-size="14">H</text><text x="160" y="20" text-anchor="middle" font-size="13">H₂O</text></svg>`,
-  qs:[["What is the chemical formula of water?",["CO₂","H₂O","O₂","NaCl"],1,"Water contains two hydrogen atoms and one oxygen atom."],["How many hydrogen atoms are in one water molecule?",["One","Two","Three","Four"],1,"H₂O has two hydrogen atoms."]]
+ diagram:`<svg viewBox="0 0 320 160"><path d="M65 55 H125 M175 55 H255 V120 H65 V55" fill="none" stroke="#2356d8" stroke-width="4"/><rect x="125" y="43" width="50" height="24" rx="4" fill="#ffd56b" stroke="#b77a00"/><circle cx="65" cy="55" r="12" fill="#fff0a6" stroke="#b77a00" stroke-width="3"/><path d="M58 48 L72 62 M72 48 L58 62" stroke="#b77a00" stroke-width="2"/><path d="M65 120 V138 M85 120 V138" stroke="#17243a" stroke-width="3"/><text x="65" y="155" text-anchor="middle" font-size="11">Battery / બેટરી</text><text x="150" y="30" text-anchor="middle" font-size="11">Switch / સ્વિચ</text><text x="255" y="43" text-anchor="middle" font-size="11">Bulb / બલ્બ</text></svg>`,
+ qs:[
+  {q:{en:"Which part provides energy in a simple circuit?",gu:"સાદા વિદ્યુત પરિપથમાં ઊર્જા કયો ભાગ આપે છે?"},
+   o:{en:["Bulb","Battery","Wire","Switch"],gu:["બલ્બ","બેટરી","તાર","સ્વિચ"]},a:1,
+   e:{en:"The battery supplies electrical energy.",gu:"બેટરી વિદ્યુત ઊર્જા પૂરી પાડે છે."}},
+  {q:{en:"What happens when a circuit is open?",gu:"વિદ્યુત પરિપથ ખુલ્લો હોય ત્યારે શું થાય છે?"},
+   o:{en:["Bulb glows","Current stops","Battery disappears","Wire melts"],gu:["બલ્બ પ્રકાશે છે","પ્રવાહ બંધ થાય છે","બેટરી અદૃશ્ય થાય છે","તાર પીગળી જાય છે"]},a:1,
+   e:{en:"An open circuit breaks the path, so current cannot flow.",gu:"ખુલ્લા પરિપથમાં માર્ગ તૂટી જાય છે, તેથી વિદ્યુત પ્રવાહ વહેતો નથી."}}
+ ]
+},
+{
+ id:"chem",emoji:"🧪",
+ name:{en:"Chemistry",gu:"રસાયણશાસ્ત્ર"},
+ desc:{en:"Atoms, molecules, matter and chemical changes.",gu:"પરમાણુ, અણુ, દ્રવ્ય અને રાસાયણિક ફેરફારો."},
+ lesson:{en:"Understanding a Water Molecule",gu:"પાણીના અણુને સમજીએ"},
+ concept:{en:"A water molecule contains two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O.",gu:"પાણીના એક અણુમાં હાઇડ્રોજનના બે પરમાણુ અને ઑક્સિજનનો એક પરમાણુ હોય છે. તેનું રાસાયણિક સૂત્ર H₂O છે."},
+ example:{en:"Water in a glass, rain and rivers contains water molecules.",gu:"ગ્લાસમાં રહેલું પાણી, વરસાદનું પાણી અને નદીનું પાણી પાણીના અણુઓથી બનેલું છે."},
+ steps:{
+ en:["One oxygen atom joins with two hydrogen atoms.","These atoms form a molecule.","The chemical formula is H₂O.","Many water molecules together make the water we see."],
+ gu:["ઑક્સિજનનો એક પરમાણુ હાઇડ્રોજનના બે પરમાણુ સાથે જોડાય છે.","આ પરમાણુઓ મળીને એક અણુ બનાવે છે.","તેનું રાસાયણિક સૂત્ર H₂O છે.","ઘણા પાણીના અણુઓ મળીને આપણને દેખાતું પાણી બનાવે છે."]
  },
- {id:"bio",name:"Biology",emoji:"🧬",description:"Cells, organs, plants and the human body.",
-  lesson:"How Digestion Works",
-  concept:"Digestion is the process of breaking food into simpler substances that the body can absorb and use.",
-  example:"When you eat bread, your digestive system breaks down its food components so your body can use them.",
-  steps:["The mouth chews food and saliva begins digestion.","Food moves through the food pipe to the stomach.","The stomach mixes food with digestive juices.","The small intestine absorbs nutrients.","The large intestine absorbs water and forms waste."],
-  diagram:`<svg viewBox="0 0 320 260"><path d="M145 30 Q125 20 115 40 Q105 65 145 75 L145 105 Q105 115 115 150 Q125 180 165 160 Q195 145 180 120 Q170 105 160 100 L160 75 Q195 65 180 40 Q170 25 145 30" fill="none" stroke="#d97757" stroke-width="9" stroke-linecap="round"/><path d="M145 75 Q145 95 145 115" stroke="#2356d8" stroke-width="5"/><text x="205" y="45" font-size="12">Mouth</text><text x="205" y="100" font-size="12">Food pipe</text><text x="205" y="150" font-size="12">Stomach</text><text x="160" y="225" text-anchor="middle" font-size="12">Digestive system (simplified)</text><path d="M180 42 H200 M160 100 H200 M175 150 H200" stroke="#68758a" stroke-width="1.5"/></svg>`,
-  qs:[["Where does digestion begin?",["Stomach","Mouth","Large intestine","Liver"],1,"Digestion begins in the mouth."],["Where are most nutrients absorbed?",["Small intestine","Food pipe","Mouth","Large intestine"],0,"Most nutrient absorption takes place in the small intestine."]]
+ diagram:`<svg viewBox="0 0 320 160"><path d="M160 70 L100 120 M160 70 L220 120" stroke="#2356d8" stroke-width="5"/><circle cx="160" cy="65" r="30" fill="#ff7777"/><circle cx="92" cy="125" r="22" fill="#a8d8ff"/><circle cx="228" cy="125" r="22" fill="#a8d8ff"/><text x="160" y="70" text-anchor="middle" fill="white" font-size="15">O</text><text x="92" y="130" text-anchor="middle" font-size="14">H</text><text x="228" y="130" text-anchor="middle" font-size="14">H</text><text x="160" y="20" text-anchor="middle" font-size="13">H₂O / પાણી</text></svg>`,
+ qs:[
+  {q:{en:"What is the chemical formula of water?",gu:"પાણીનું રાસાયણિક સૂત્ર શું છે?"},
+   o:{en:["CO₂","H₂O","O₂","NaCl"],gu:["CO₂","H₂O","O₂","NaCl"]},a:1,
+   e:{en:"Water contains two hydrogen atoms and one oxygen atom.",gu:"પાણીમાં હાઇડ્રોજનના બે અને ઑક્સિજનનો એક પરમાણુ હોય છે."}},
+  {q:{en:"How many hydrogen atoms are in one water molecule?",gu:"પાણીના એક અણુમાં હાઇડ્રોજનના કેટલા પરમાણુ હોય છે?"},
+   o:{en:["One","Two","Three","Four"],gu:["એક","બે","ત્રણ","ચાર"]},a:1,
+   e:{en:"H₂O has two hydrogen atoms.",gu:"H₂O માં હાઇડ્રોજનના બે પરમાણુ હોય છે."}}
+ ]
+},
+{
+ id:"bio",emoji:"🧬",
+ name:{en:"Biology",gu:"જીવવિજ્ઞાન"},
+ desc:{en:"Cells, organs, plants and the human body.",gu:"કોષો, અંગો, વનસ્પતિ અને માનવ શરીરનો અભ્યાસ."},
+ lesson:{en:"How Digestion Works",gu:"પાચન પ્રક્રિયા કેવી રીતે થાય છે?"},
+ concept:{en:"Digestion breaks food into simpler substances that the body can absorb and use.",gu:"પાચન પ્રક્રિયામાં ખોરાકનું સાદા પદાર્થોમાં વિઘટન થાય છે, જેથી શરીર તેને શોષી શકે અને ઉપયોગ કરી શકે."},
+ example:{en:"When you eat bread, your digestive system breaks it down so your body can use its nutrients.",gu:"જ્યારે તમે રોટલી ખાઓ છો, ત્યારે પાચનતંત્ર તેનું પાચન કરે છે અને શરીર તેના પોષક તત્ત્વોનો ઉપયોગ કરી શકે છે."},
+ steps:{
+ en:["The mouth chews food and saliva begins digestion.","Food moves through the food pipe to the stomach.","The stomach mixes food with digestive juices.","The small intestine absorbs nutrients.","The large intestine absorbs water and forms waste."],
+ gu:["મોંમાં દાંત ખોરાક ચાવે છે અને લાળ પાચનની શરૂઆત કરે છે.","ખોરાક અન્નનળી દ્વારા જઠરમાં પહોંચે છે.","જઠર ખોરાકને પાચક રસ સાથે ભેળવે છે.","નાના આંતરડામાં પોષક તત્ત્વોનું શોષણ થાય છે.","મોટા આંતરડામાં પાણીનું શોષણ થાય છે અને મળ બને છે."]
  },
- {id:"env",name:"Environmental Science",emoji:"🌍",description:"Nature, ecosystems, water and pollution.",
-  lesson:"The Water Cycle",
-  concept:"The water cycle is the continuous movement of water between Earth's surface and the atmosphere.",
-  example:"Water from lakes evaporates, forms clouds and returns as rain.",
-  steps:["Sunlight heats water and causes evaporation.","Water vapour cools and condenses into clouds.","Water falls as precipitation such as rain.","Water collects in rivers, lakes and oceans."],
-  diagram:`<svg viewBox="0 0 320 190"><circle cx="265" cy="35" r="20" fill="#ffd34e"/><path d="M0 145 Q70 125 130 145 T320 140 V190 H0" fill="#a8d9ff"/><path d="M70 120 Q80 95 105 105 Q120 80 145 100 Q175 90 180 120" fill="#fff" stroke="#8aa7c8" stroke-width="2"/><path d="M85 110 Q65 70 65 45 M150 100 Q175 65 220 55" fill="none" stroke="#2356d8" stroke-width="3" stroke-dasharray="5 4"/><path d="M215 75 L220 55 L200 60" fill="none" stroke="#2356d8" stroke-width="3"/><text x="35" y="30" font-size="11">Evaporation</text><text x="100" y="82" font-size="11">Clouds</text><text x="220" y="105" font-size="11">Rain</text><text x="130" y="175" font-size="11">Water collection</text></svg>`,
-  qs:[["What provides energy for evaporation?",["Moon","Sun","Wind only","Soil"],1,"The Sun heats water and causes evaporation."],["What is condensation?",["Water freezing","Vapour changing into tiny water droplets","Water flowing","Water disappearing"],1,"Condensation forms clouds as water vapour cools."]]
+ diagram:`<svg viewBox="0 0 320 230"><path d="M145 25 Q125 20 115 40 Q105 65 145 75 L145 100 Q105 110 115 145 Q125 175 165 155 Q195 140 180 115 Q170 100 160 95 L160 75 Q195 65 180 40 Q170 25 145 25" fill="none" stroke="#d97757" stroke-width="9" stroke-linecap="round"/><path d="M145 75 Q145 95 145 110" stroke="#2356d8" stroke-width="5"/><text x="205" y="43" font-size="11">Mouth / મોં</text><text x="195" y="91" font-size="11">Food pipe / અન્નનળી</text><text x="190" y="145" font-size="11">Stomach / જઠર</text><text x="160" y="210" text-anchor="middle" font-size="11">Digestive System / પાચનતંત્ર</text><path d="M180 40 H198 M160 95 H190 M175 140 H185" stroke="#68758a"/></svg>`,
+ qs:[
+  {q:{en:"Where does digestion begin?",gu:"પાચનની શરૂઆત ક્યાંથી થાય છે?"},
+   o:{en:["Stomach","Mouth","Large intestine","Liver"],gu:["જઠર","મોં","મોટું આંતરડું","યકૃત"]},a:1,
+   e:{en:"Digestion begins in the mouth.",gu:"પાચનની શરૂઆત મોંમાંથી થાય છે."}},
+  {q:{en:"Where are most nutrients absorbed?",gu:"મોટાભાગના પોષક તત્ત્વોનું શોષણ ક્યાં થાય છે?"},
+   o:{en:["Small intestine","Food pipe","Mouth","Large intestine"],gu:["નાનું આંતરડું","અન્નનળી","મોં","મોટું આંતરડું"]},a:0,
+   e:{en:"Most nutrient absorption takes place in the small intestine.",gu:"મોટાભાગના પોષક તત્ત્વોનું શોષણ નાના આંતરડામાં થાય છે."}}
+ ]
+},
+{
+ id:"env",emoji:"🌍",
+ name:{en:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન"},
+ desc:{en:"Nature, ecosystems, water and pollution.",gu:"કુદરત, પરિસ્થિતિતંત્ર, પાણી અને પ્રદૂષણ."},
+ lesson:{en:"The Water Cycle",gu:"જળચક્ર"},
+ concept:{en:"The water cycle is the continuous movement of water between Earth's surface and the atmosphere.",gu:"જળચક્ર એટલે પૃથ્વીની સપાટી અને વાતાવરણ વચ્ચે પાણીનું સતત ફરતું ચક્ર."},
+ example:{en:"Water from lakes evaporates, forms clouds and returns to Earth as rain.",gu:"તળાવનું પાણી બાષ્પીભવન થઈ વરાળ બને છે, વાદળો બનાવે છે અને વરસાદ રૂપે પૃથ્વી પર પાછું આવે છે."},
+ steps:{
+ en:["Sunlight heats water and causes evaporation.","Water vapour cools and condenses into clouds.","Water falls as precipitation such as rain.","Water collects in rivers, lakes and oceans."],
+ gu:["સૂર્યની ગરમીથી પાણીનું બાષ્પીભવન થાય છે.","પાણીની વરાળ ઠંડી થઈ સંઘનન દ્વારા વાદળો બનાવે છે.","વરસાદ સ્વરૂપે પાણી પૃથ્વી પર પડે છે.","પાણી નદી, તળાવ અને સમુદ્રમાં એકત્ર થાય છે."]
  },
- {id:"cs",name:"Computer Science",emoji:"💻",description:"Computers, websites, coding and algorithms.",
-  lesson:"How a Website Works",
-  concept:"A website is made using code. A browser reads the code and displays the page on your screen.",
-  example:"When you open a website, your browser requests the page from a web server.",
-  steps:["You enter a website address in a browser.","The browser sends a request.","A web server sends website files.","The browser displays the website.","You interact with buttons, links and content."],
-  diagram:`<svg viewBox="0 0 320 165"><rect x="15" y="45" width="85" height="65" rx="7" fill="#d9e8ff" stroke="#2356d8" stroke-width="2"/><rect x="125" y="45" width="75" height="65" rx="7" fill="#fff0cf" stroke="#c68a18" stroke-width="2"/><rect x="225" y="45" width="80" height="65" rx="7" fill="#d8f5e5" stroke="#21945b" stroke-width="2"/><path d="M100 78 H125 M200 78 H225" stroke="#2356d8" stroke-width="3"/><path d="M118 72 L125 78 L118 84 M218 72 L225 78 L218 84" fill="none" stroke="#2356d8" stroke-width="2"/><text x="57" y="73" text-anchor="middle" font-size="11">Browser</text><text x="57" y="88" text-anchor="middle" font-size="10">You</text><text x="162" y="73" text-anchor="middle" font-size="11">Internet</text><text x="265" y="73" text-anchor="middle" font-size="11">Web Server</text><text x="160" y="140" text-anchor="middle" font-size="12">Request → Response → Website</text></svg>`,
-  qs:[["Which program displays a website?",["Calculator","Browser","Paint","Camera"],1,"A web browser displays websites."],["What sends website files to a browser?",["Web server","Keyboard","Speaker","Mouse"],0,"A web server provides the website files."]]
- }
+ diagram:`<svg viewBox="0 0 320 180"><circle cx="265" cy="35" r="20" fill="#ffd34e"/><path d="M0 140 Q70 120 130 140 T320 135 V180 H0" fill="#a8d9ff"/><path d="M70 115 Q80 90 105 100 Q120 75 145 95 Q175 85 180 115" fill="#fff" stroke="#8aa7c8" stroke-width="2"/><path d="M85 105 Q65 65 65 40 M150 95 Q175 60 220 55" fill="none" stroke="#2356d8" stroke-width="3" stroke-dasharray="5 4"/><path d="M215 75 L220 55 L200 60" fill="none" stroke="#2356d8" stroke-width="3"/><text x="12" y="25" font-size="10">Evaporation / બાષ્પીભવન</text><text x="100" y="75" font-size="11">Clouds / વાદળ</text><text x="220" y="105" font-size="11">Rain / વરસાદ</text><text x="130" y="166" font-size="11">Water / પાણી</text></svg>`,
+ qs:[
+  {q:{en:"What provides energy for evaporation?",gu:"બાષ્પીભવન માટે ઊર્જા કોણ આપે છે?"},
+   o:{en:["Moon","Sun","Wind only","Soil"],gu:["ચંદ્ર","સૂર્ય","માત્ર પવન","જમીન"]},a:1,
+   e:{en:"The Sun heats water and causes evaporation.",gu:"સૂર્ય પાણી ગરમ કરે છે અને બાષ્પીભવન કરાવે છે."}},
+  {q:{en:"What is condensation?",gu:"સંઘનન એટલે શું?"},
+   o:{en:["Water freezing","Vapour changing into tiny water droplets","Water flowing","Water disappearing"],gu:["પાણી થીજી જવું","વરાળનું પાણીનાં નાનાં ટીપાંમાં બદલાવું","પાણી વહેવું","પાણી અદૃશ્ય થવું"]},a:1,
+   e:{en:"Condensation forms tiny water droplets and clouds as vapour cools.",gu:"વરાળ ઠંડી થાય ત્યારે પાણીનાં નાનાં ટીપાં બને છે. આ પ્રક્રિયાને સંઘનન કહે છે."}}
+ ]
+},
+{
+ id:"cs",emoji:"💻",
+ name:{en:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન"},
+ desc:{en:"Computers, websites, coding and algorithms.",gu:"કમ્પ્યુટર, વેબસાઇટ, કોડિંગ અને અલ્ગોરિધમ."},
+ lesson:{en:"How a Website Works",gu:"વેબસાઇટ કેવી રીતે કામ કરે છે?"},
+ concept:{en:"A website is made using code. A browser reads the code and displays the page on your screen.",gu:"વેબસાઇટ કોડની મદદથી બનાવવામાં આવે છે. બ્રાઉઝર આ કોડ વાંચે છે અને સ્ક્રીન પર વેબસાઇટ બતાવે છે."},
+ example:{en:"When you open a website, your browser requests the page from a web server.",gu:"જ્યારે તમે વેબસાઇટ ખોલો છો, ત્યારે તમારું બ્રાઉઝર વેબ સર્વર પાસેથી પેજની માહિતી માંગે છે."},
+ steps:{
+ en:["You enter a website address in a browser.","The browser sends a request.","A web server sends website files.","The browser displays the website.","You interact with buttons, links and content."],
+ gu:["તમે બ્રાઉઝરમાં વેબસાઇટનું સરનામું લખો છો.","બ્રાઉઝર સર્વરને વિનંતી મોકલે છે.","વેબ સર્વર વેબસાઇટની ફાઇલો મોકલે છે.","બ્રાઉઝર વેબસાઇટને સ્ક્રીન પર બતાવે છે.","તમે બટન, લિંક અને માહિતીનો ઉપયોગ કરો છો."]
+ },
+ diagram:`<svg viewBox="0 0 320 145"><rect x="10" y="35" width="88" height="65" rx="7" fill="#d9e8ff" stroke="#2356d8" stroke-width="2"/><rect x="116" y="35" width="88" height="65" rx="7" fill="#fff0cf" stroke="#c68a18" stroke-width="2"/><rect x="222" y="35" width="88" height="65" rx="7" fill="#d8f5e5" stroke="#21945b" stroke-width="2"/><path d="M98 68 H116 M204 68 H222" stroke="#2356d8" stroke-width="3"/><path d="M109 62 L116 68 L109 74 M215 62 L222 68 L215 74" fill="none" stroke="#2356d8" stroke-width="2"/><text x="54" y="62" text-anchor="middle" font-size="11">Browser</text><text x="54" y="77" text-anchor="middle" font-size="10">બ્રાઉઝર</text><text x="160" y="62" text-anchor="middle" font-size="11">Internet</text><text x="160" y="77" text-anchor="middle" font-size="10">ઇન્ટરનેટ</text><text x="266" y="62" text-anchor="middle" font-size="11">Web Server</text><text x="266" y="77" text-anchor="middle" font-size="10">વેબ સર્વર</text><text x="160" y="125" text-anchor="middle" font-size="11">Request → Response</text></svg>`,
+ qs:[
+  {q:{en:"Which program displays a website?",gu:"વેબસાઇટ કયો પ્રોગ્રામ બતાવે છે?"},
+   o:{en:["Calculator","Browser","Paint","Camera"],gu:["કેલ્ક્યુલેટર","બ્રાઉઝર","પેઇન્ટ","કેમેરા"]},a:1,
+   e:{en:"A web browser displays websites.",gu:"વેબ બ્રાઉઝર વેબસાઇટ બતાવે છે."}},
+  {q:{en:"What sends website files to a browser?",gu:"બ્રાઉઝરને વેબસાઇટની ફાઇલો કોણ મોકલે છે?"},
+   o:{en:["Web server","Keyboard","Speaker","Mouse"],gu:["વેબ સર્વર","કીબોર્ડ","સ્પીકર","માઉસ"]},a:0,
+   e:{en:"A web server provides website files to the browser.",gu:"વેબ સર્વર બ્રાઉઝરને વેબસાઇટની ફાઇલો મોકલે છે."}}
+ ]
+}
 ];
 
-let currentSubject=null;
-let currentMode="practical";
-let currentQuestion=0;
-let score=0;
-let lang="en";
-let db=null;
-
-const translations={
- en:{welcome:"Welcome to INDIAN RIVAL!",intro:"Learn school subjects through MCQs, practical examples, diagrams and activities. Understand concepts, not just memorise them.",choose:"Choose Your Subject"},
- gu:{welcome:"INDIAN RIVAL માં આપનું સ્વાગત છે!",intro:"MCQ, પ્રાયોગિક ઉદાહરણો, આકૃતિઓ અને પ્રવૃત્તિઓ દ્વારા શીખો. માત્ર યાદ નહીં, પરંતુ સમજો.",choose:"તમારો વિષય પસંદ કરો"}
+const ui={
+ en:{
+  welcome:"Welcome to INDIAN RIVAL!",
+  intro:"Learn school subjects through MCQs, practical examples, diagrams and activities. Understand concepts, not just memorise them.",
+  choose:"Choose Your Subject",
+  home:"HOME",notes:"📒 NOTES",about:"ABOUT",back:"← Back to Home",
+  backSubjects:"← Back to Subjects",mcq:"📝 MCQ Learning",
+  practical:"🔬 Practical Knowledge",concept:"Understand the Concept",
+  example:"Real-Life Example",diagram:"Educational Diagram",
+  steps:"Step-by-Step Explanation",finish:"FINISH & SAVE ✓",
+  finishTitle:"🎉 Practical Lesson Completed!",
+  photo:"Upload a photo of your practical work or activity.",
+  choosePhoto:"Choose Photo",learned:"What did you learn?",
+  placeholder:"Write what you learned in this practical lesson...",
+  save:"FINISH & SAVE NOTE",notesIntro:"Your saved practical photos and learning notes, organised by subject.",
+  all:"All Subjects",empty:"No saved notes yet. Complete a practical lesson and save your first note!",
+  delete:"Delete Note",confirm:"Are you sure you want to delete this note?",
+  quiz:"Quiz",question:"Question",score:"Score",next:"NEXT QUESTION →",
+  correct:"Correct! ✓",incorrect:"Not quite.",complete:"🎉 Quiz Completed!",
+  retry:"TRY AGAIN",aboutText:"INDIAN RIVAL is an educational platform designed for Class 9 students following GSEB and CBSE boards. Our mission is to make learning simple, practical, interactive and interesting.",
+  offer:"WHAT WE OFFER",vision:"OUR VISION",
+  visionText:"Students should not only read and memorise but also understand, experiment and create.",
+  creator:"CREATED BY",made:"Proudly Made in India. Built for the future of learning.",
+  offerItems:["Mathematics and Science learning.","MCQ-based learning with instant answers.","Practical Knowledge with real-life examples.","Educational diagrams and step-by-step explanations.","English and Gujarati language support.","Upload practical photos and write personal learning notes.","Save and revisit notes in the same browser."],
+  noteTitle:"MY NOTES",filter:"Choose a subject"
+ },
+ gu:{
+  welcome:"INDIAN RIVAL માં આપનું સ્વાગત છે!",
+  intro:"MCQ, પ્રાયોગિક ઉદાહરણો, આકૃતિઓ અને પ્રવૃત્તિઓ દ્વારા શીખો. માત્ર યાદ નહીં, પરંતુ સમજો.",
+  choose:"તમારો વિષય પસંદ કરો",
+  home:"હોમ",notes:"📒 મારી નોંધ",about:"અમારા વિશે",back:"← હોમ પર પાછા જાઓ",
+  backSubjects:"← વિષયો પર પાછા જાઓ",mcq:"📝 MCQ અભ્યાસ",
+  practical:"🔬 પ્રાયોગિક જ્ઞાન",concept:"વિષયને સમજો",
+  example:"રોજિંદા જીવનનું ઉદાહરણ",diagram:"શૈક્ષણિક આકૃતિ",
+  steps:"પગલું-દર-પગલું સમજૂતી",finish:"પૂર્ણ કરો અને સાચવો ✓",
+  finishTitle:"🎉 પ્રાયોગિક પાઠ પૂર્ણ થયો!",
+  photo:"તમારા પ્રાયોગિક કાર્ય અથવા પ્રવૃત્તિનો ફોટો અપલોડ કરો.",
+  choosePhoto:"ફોટો પસંદ કરો",learned:"તમે શું શીખ્યા?",
+  placeholder:"આ પ્રાયોગિક પાઠમાં તમે શું શીખ્યા તે લખો...",
+  save:"પૂર્ણ કરો અને નોંધ સાચવો",notesIntro:"તમારા સાચવેલા ફોટા અને અભ્યાસની નોંધો અહીં વિષય પ્રમાણે મળશે.",
+  all:"બધા વિષયો",empty:"હજુ કોઈ નોંધ સાચવેલી નથી. પ્રાયોગિક પાઠ પૂર્ણ કરીને તમારી પહેલી નોંધ સાચવો!",
+  delete:"નોંધ કાઢી નાખો",confirm:"શું તમે ખરેખર આ નોંધ કાઢી નાખવા માંગો છો?",
+  quiz:"કસોટી",question:"પ્રશ્ન",score:"ગુણ",next:"આગળનો પ્રશ્ન →",
+  correct:"સાચો જવાબ! ✓",incorrect:"જવાબ સાચો નથી.",complete:"🎉 કસોટી પૂર્ણ થઈ!",
+  retry:"ફરીથી પ્રયાસ કરો",aboutText:"INDIAN RIVAL એ GSEB અને CBSE બોર્ડના ધોરણ 9 ના વિદ્યાર્થીઓ માટે બનાવેલું શૈક્ષણિક પ્લેટફોર્મ છે. અમારો હેતુ અભ્યાસને સરળ, પ્રાયોગિક અને રસપ્રદ બનાવવાનો છે.",
+  offer:"અમારી વિશેષતાઓ",vision:"અમારું ધ્યેય",
+  visionText:"વિદ્યાર્થીઓએ માત્ર વાંચવું અને યાદ રાખવું નહીં, પરંતુ સમજવું, પ્રયોગ કરવો અને સર્જન કરવું જોઈએ.",
+  creator:"નિર્માતા",made:"ભારતમાં ગર્વથી બનાવેલું. ભવિષ્યના શિક્ષણ માટે તૈયાર.",
+  offerItems:["ગણિત અને વિજ્ઞાનનો અભ્યાસ.","તરત જવાબ આપતી MCQ કસોટી.","રોજિંદા જીવનનાં ઉદાહરણો સાથે પ્રાયોગિક જ્ઞાન.","શૈક્ષણિક આકૃતિઓ અને પગલું-દર-પગલું સમજૂતી.","અંગ્રેજી અને ગુજરાતી ભાષાનો વિકલ્પ.","પ્રાયોગિક કાર્યના ફોટા અપલોડ કરો અને નોંધ લખો.","એક જ બ્રાઉઝરમાં નોંધો સાચવો અને ફરીથી જુઓ."],
+  noteTitle:"મારી નોંધો",filter:"વિષય પસંદ કરો"
+ }
 };
+
+let lang="en",currentSubject=null,currentQuestion=0,score=0,db=null;
+
+function t(key){return ui[lang][key]}
+function textValue(obj){return obj[lang]}
+function el(id){return document.getElementById(id)}
+
+function showOnly(id){
+ ["home","subjectPage","notesPage","aboutPage"].forEach(x=>el(x).classList.toggle("hidden",x!==id));
+ window.scrollTo(0,0);
+}
+function showHome(){showOnly("home")}
+function showNotes(){showOnly("notesPage");renderNotes()}
+function showAbout(){showOnly("aboutPage")}
+
+function toggleLanguage(){
+ lang=lang==="en"?"gu":"en";
+ updateLanguage();
+ if(currentSubject&&!el("subjectPage").classList.contains("hidden"))showMode(currentMode);
+ if(!el("notesPage").classList.contains("hidden"))renderNotes();
+}
+
+function updateLanguage(){
+ el("langBtn").textContent=lang==="en"?"ગુજરાતી":"English";
+ el("homeBtn").textContent=t("home");
+ el("notesBtn").textContent=t("notes");
+ el("aboutBtn").textContent=t("about");
+ el("welcome").textContent=t("welcome");
+ el("intro").textContent=t("intro");
+ el("chooseText").textContent=t("choose");
+ el("backSubjects").textContent=t("backSubjects");
+ el("backNotes").textContent=t("back");
+ el("backAbout").textContent=t("back");
+ el("mcqBtn").textContent=t("mcq");
+ el("practicalBtn").textContent=t("practical");
+ el("notesHeading").textContent="📒 "+t("noteTitle");
+ el("notesIntro").textContent=t("notesIntro");
+ el("aboutText").textContent=t("aboutText");
+ el("offerHeading").textContent=t("offer");
+ el("visionHeading").textContent=t("vision");
+ el("visionText").textContent=t("visionText");
+ el("creatorHeading").textContent=t("creator");
+ el("madeText").textContent=t("made");
+ el("offerList").innerHTML="";
+ t("offerItems").forEach(item=>{
+  const li=document.createElement("li");li.textContent=item;el("offerList").appendChild(li);
+ });
+ renderSubjects();
+ updateFilter();
+}
+
+function renderSubjects(){
+ const grid=el("subjectGrid");grid.innerHTML="";
+ subjects.forEach(s=>{
+  const box=document.createElement("div");box.className="subject";
+  const icon=document.createElement("span");icon.className="emoji";icon.textContent=s.emoji;
+  const name=document.createElement("strong");name.textContent=textValue(s.name);
+  box.append(icon,name);box.onclick=()=>openSubject(s.id);grid.appendChild(box);
+ });
+}
+
+function updateFilter(){
+ const filter=el("noteFilter"),old=filter.value;
+ filter.innerHTML="";
+ const all=document.createElement("option");all.value="all";all.textContent=t("all");filter.appendChild(all);
+ subjects.forEach(s=>{
+  const op=document.createElement("option");op.value=s.id;op.textContent=textValue(s.name);filter.appendChild(op);
+ });
+ filter.value=old||"all";
+}
+
+function openSubject(id){
+ currentSubject=subjects.find(s=>s.id===id);
+ el("subjectTitle").textContent=currentSubject.emoji+" "+textValue(currentSubject.name);
+ el("subjectDescription").textContent=textValue(currentSubject.desc);
+ showOnly("subjectPage");showMode("practical");
+}
+
+let currentMode="practical";
+function showMode(mode){currentMode=mode;if(mode==="practical")renderPractical();else renderMCQ()}
+
+function renderPractical(){
+ const s=currentSubject;
+ const area=el("modeArea");area.innerHTML="";
+ const card=document.createElement("div");card.className="card";
+ card.innerHTML=`<span class="badge">${t("practical")}</span>`;
+ const h=document.createElement("h2");h.textContent=textValue(s.lesson);
+ card.appendChild(h);
+ addSection(card,"h3",t("concept"));addSection(card,"p",textValue(s.concept));
+ addSection(card,"h3",t("example"));addSection(card,"p",textValue(s.example));
+ addSection(card,"h3",t("diagram"));
+ const diagram=document.createElement("div");diagram.className="diagram";diagram.innerHTML=s.diagram;card.appendChild(diagram);
+ addSection(card,"h3",t("steps"));
+ const ol=document.createElement("ol");
+ s.steps[lang].forEach(step=>{const li=document.createElement("li");li.textContent=step;ol.appendChild(li)});
+ card.appendChild(ol);
+ const btn=document.createElement("button");btn.className="primary";btn.textContent=t("finish");btn.onclick=openFinish;card.appendChild(btn);
+ const help=document.createElement("p");help.className="small";
+ help.textContent=lang==="en"?"Finished your lesson? Upload a photo and write what you learned.":"પાઠ પૂર્ણ થયો? ફોટો અપલોડ કરો અને તમે શું શીખ્યા તે લખો.";
+ card.appendChild(help);area.appendChild(card);
+ const finish=document.createElement("div");finish.id="finishArea";area.appendChild(finish);
+}
+function addSection(parent,tag,txt){const node=document.createElement(tag);node.textContent=txt;parent.appendChild(node)}
+
+function openFinish(){
+ const area=el("finishArea");area.innerHTML="";
+ const card=document.createElement("div");card.className="card";
+ addSection(card,"h2",t("finishTitle"));
+ addSection(card,"p",t("photo"));
+ const file=document.createElement("input");file.type="file";file.id="photoInput";file.accept="image/*";
+ card.appendChild(file);
+ addSection(card,"label",t("learned"));
+ const textarea=document.createElement("textarea");textarea.id="learningNote";textarea.placeholder=t("placeholder");card.appendChild(textarea);
+ const btn=document.createElement("button");btn.className="primary";btn.textContent=t("save");btn.onclick=saveNote;card.appendChild(btn);
+ const status=document.createElement("p");status.id="status";card.appendChild(status);
+ area.appendChild(card);card.scrollIntoView({behavior:"smooth"});
+}
+
+function readPhoto(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);
+ });
+}
+
+async function saveNote(){
+ const note=el("learningNote").value.trim(),file=el("photoInput").files[0],status=el("status");
+ if(!note){status.textContent=lang==="en"?"Please write what you learned.":"કૃપા કરીને તમે શું શીખ્યા તે લખો.";return}
+ if(file&&!file.type.startsWith("image/")){status.textContent="Please select an image.";return}
+ if(file&&file.size>5*1024*1024){status.textContent=lang==="en"?"Please choose a photo smaller than 5 MB.":"કૃપા કરીને 5 MB કરતાં નાનો ફોટો પસંદ કરો.";return}
+ status.textContent=lang==="en"?"Saving...":"સાચવી રહ્યા છીએ...";
+ try{
+  const photo=file?await readPhoto(file):null;
+  await dbRequest("readwrite",store=>store.add({
+   subjectId:currentSubject.id,subject:textValue(currentSubject.name),
+   lesson:textValue(currentSubject.lesson),note,photo,date:new Date().toISOString()
+  }));
+  status.textContent=lang==="en"?"Saved successfully! Open NOTES to see your work. ✓":"નોંધ સફળતાપૂર્વક સાચવાઈ! તમારી નોંધ જોવા NOTES ખોલો. ✓";
+  el("learningNote").value="";el("photoInput").value="";
+ }catch(e){
+  status.textContent=lang==="en"?"Could not save. Check available browser storage.":"નોંધ સાચવી શકાઈ નથી. બ્રાઉઝરની સ્ટોરેજ તપાસો.";
+ }
+}
+
+function renderMCQ(){
+ currentQuestion=0;score=0;
+ const area=el("modeArea");area.innerHTML="";
+ const card=document.createElement("div");card.className="card";
+ const badge=document.createElement("span");badge.className="badge";badge.textContent=t("mcq");card.appendChild(badge);
+ const title=document.createElement("h2");title.textContent=textValue(currentSubject.name)+" "+t("quiz");card.appendChild(title);
+ const progress=document.createElement("p");progress.id="quizProgress";card.appendChild(progress);
+ const question=document.createElement("h3");question.id="questionText";card.appendChild(question);
+ const options=document.createElement("div");options.id="options";card.appendChild(options);
+ const feedback=document.createElement("p");feedback.id="feedback";card.appendChild(feedback);
+ const next=document.createElement("button");next.id="nextQuestion";next.className="primary hidden";next.textContent=t("next");next.onclick=nextMCQ;card.appendChild(next);
+ area.appendChild(card);showQuestion();
+}
+
+function showQuestion(){
+ const q=currentSubject.qs[currentQuestion];
+ el("quizProgress").textContent=t("question")+" "+(currentQuestion+1)+" / "+currentSubject.qs.length+" • "+t("score")+": "+score;
+ el("questionText").textContent=textValue(q.q);
+ el("feedback").textContent="";el("nextQuestion").classList.add("hidden");
+ const options=el("options");options.innerHTML="";
+ q.o[lang].forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="option";b.textContent=(i+1)+". "+answer;
+  b.onclick=()=>checkAnswer(i,b);options.appendChild(b);
+ });
+}
+
+function checkAnswer(index,button){
+ const q=currentSubject.qs[currentQuestion];
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ if(index===q.a){score++;button.classList.add("correct");el("feedback").textContent=t("correct")+" "+textValue(q.e)}
+ else{
+  button.classList.add("wrong");
+  document.querySelectorAll(".option")[q.a].classList.add("correct");
+  el("feedback").textContent=t("incorrect")+" "+textValue(q.e);
+ }
+ el("quizProgress").textContent=t("question")+" "+(currentQuestion+1)+" / "+currentSubject.qs.length+" • "+t("score")+": "+score;
+ el("nextQuestion").classList.remove("hidden");
+}
+
+function nextMCQ(){
+ currentQuestion++;
+ if(currentQuestion>=currentSubject.qs.length){
+  el("modeArea").innerHTML="";
+  const card=document.createElement("div");card.className="card";
+  addSection(card,"h2",t("complete"));
+  addSection(card,"h3",t("score")+": "+score+" / "+currentSubject.qs.length);
+  const retry=document.createElement("button");retry.className="primary";retry.textContent=t("retry");retry.onclick=renderMCQ;card.appendChild(retry);
+  const practical=document.createElement("button");practical.className="secondary";practical.textContent=t("practical");practical.style.marginLeft="8px";practical.onclick=()=>showMode("practical");card.appendChild(practical);
+  el("modeArea").appendChild(card);
+ }else showQuestion();
+}
 
 function openDB(){
  return new Promise((resolve,reject)=>{
-  if(!window.indexedDB){reject(new Error("Browser storage is unavailable."));return;}
+  if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
   const request=indexedDB.open("IndianRivalNotes",1);
   request.onupgradeneeded=()=>{
    const database=request.result;
-   if(!database.objectStoreNames.contains("notes"))
-    database.createObjectStore("notes",{keyPath:"id",autoIncrement:true});
+   if(!database.objectStoreNames.contains("notes"))database.createObjectStore("notes",{keyPath:"id",autoIncrement:true});
   };
   request.onsuccess=()=>{db=request.result;resolve(db)};
   request.onerror=()=>reject(request.error);
@@ -260,259 +505,42 @@ function openDB(){
 
 function dbRequest(mode,operation){
  return new Promise((resolve,reject)=>{
-  if(!db){reject(new Error("Notes storage is not ready."));return;}
-  const tx=db.transaction("notes",mode);
-  const store=tx.objectStore("notes");
-  const req=operation(store);
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
- });
-}
-
-function showOnly(id){
- ["home","subjectPage","notesPage","aboutPage"].forEach(x=>
-  document.getElementById(x).classList.toggle("hidden",x!==id));
- window.scrollTo(0,0);
-}
-function showHome(){showOnly("home")}
-function showNotes(){
- showOnly("notesPage");
- renderNotes();
-}
-function showAbout(){showOnly("aboutPage")}
-
-function toggleLanguage(){
- lang=lang==="en"?"gu":"en";
- document.getElementById("langBtn").textContent=lang==="en"?"ગુજરાતી":"English";
- document.getElementById("welcome").textContent=translations[lang].welcome;
- document.getElementById("intro").textContent=translations[lang].intro;
- document.getElementById("subjectHeading").textContent=translations[lang].choose;
-}
-
-function renderSubjects(){
- const grid=document.getElementById("subjectGrid");
- grid.innerHTML="";
- subjects.forEach(s=>{
-  const el=document.createElement("div");
-  el.className="subject";
-  el.innerHTML=`<span class="emoji">${s.emoji}</span><strong>${s.name}</strong>`;
-  el.onclick=()=>openSubject(s.id);
-  grid.appendChild(el);
- });
- const filter=document.getElementById("noteFilter");
- subjects.forEach(s=>{
-  const op=document.createElement("option");
-  op.value=s.id;op.textContent=s.name;filter.appendChild(op);
- });
-}
-
-function openSubject(id){
- currentSubject=subjects.find(s=>s.id===id);
- document.getElementById("subjectTitle").textContent=currentSubject.emoji+" "+currentSubject.name;
- document.getElementById("subjectDescription").textContent=currentSubject.description;
- showOnly("subjectPage");
- showMode("practical");
-}
-
-function showMode(mode){
- currentMode=mode;
- if(mode==="practical")renderPractical();
- else renderMCQ();
-}
-
-function renderPractical(){
- const s=currentSubject;
- document.getElementById("modeArea").innerHTML=`
-  <div class="card">
-   <span class="badge">PRACTICAL KNOWLEDGE</span>
-   <h2>${s.lesson}</h2>
-   <h3>Understand the Concept</h3>
-   <p>${s.concept}</p>
-   <h3>Real-Life Example</h3>
-   <p>${s.example}</p>
-   <h3>Educational Diagram</h3>
-   <div class="diagram">${s.diagram}</div>
-   <h3>Step-by-Step Explanation</h3>
-   <ol class="lesson-points">${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
-   <div class="actions">
-    <button class="primary" onclick="openFinish()">FINISH & SAVE ✓</button>
-   </div>
-   <p class="small">Finished your lesson? Upload a photo and write what you learned.</p>
-  </div>
-  <div id="finishArea"></div>`;
-}
-
-function openFinish(){
- document.getElementById("finishArea").innerHTML=`
-  <div class="card" id="finishForm">
-   <h2>🎉 Practical Lesson Completed!</h2>
-   <p>Upload a photo of your practical work or activity.</p>
-   <label for="photoInput">Choose Photo</label>
-   <input type="file" id="photoInput" accept="image/*">
-   <label for="learningNote">What did you learn?</label>
-   <textarea id="learningNote" placeholder="Write what you learned in this practical lesson..."></textarea>
-   <button class="primary" onclick="saveNote()">FINISH & SAVE NOTE</button>
-   <p id="status"></p>
-  </div>`;
- document.getElementById("finishForm").scrollIntoView({behavior:"smooth"});
-}
-
-async function saveNote(){
- const note=document.getElementById("learningNote").value.trim();
- const file=document.getElementById("photoInput").files[0];
- const status=document.getElementById("status");
- if(!note){status.textContent="Please write what you learned before saving.";return;}
- if(file && !file.type.startsWith("image/")){status.textContent="Please select an image file.";return;}
- if(file && file.size>8*1024*1024){status.textContent="Please choose a photo smaller than 8 MB.";return;}
- status.textContent="Saving your note...";
- try{
-  let photo=null;
-  if(file)photo=await readPhoto(file);
-  await dbRequest("readwrite",store=>store.add({
-   subjectId:currentSubject.id,
-   subject:currentSubject.name,
-   lesson:currentSubject.lesson,
-   note:note,
-   photo:photo,
-   date:new Date().toISOString()
-  }));
-  status.textContent="Saved successfully! Open NOTES to see your work. ✓";
-  document.getElementById("learningNote").value="";
-  document.getElementById("photoInput").value="";
- }catch(e){
-  status.textContent="Could not save. Please try again or check your browser storage.";
- }
-}
-
-function readPhoto(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(reader.error);
-  reader.readAsDataURL(file);
+  if(!db){reject(new Error("Storage unavailable"));return}
+  const tx=db.transaction("notes",mode),store=tx.objectStore("notes"),req=operation(store);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
 }
 
 async function renderNotes(){
- const list=document.getElementById("notesList");
- const filter=document.getElementById("noteFilter").value;
- list.textContent="Loading...";
+ const list=el("notesList");list.textContent=lang==="en"?"Loading...":"લોડ થઈ રહ્યું છે...";
  try{
   const all=await dbRequest("readonly",store=>store.getAll());
-  const filtered=all.filter(n=>filter==="all"||n.subjectId===filter).reverse();
-  if(!filtered.length){list.innerHTML="<p class='small'>No saved notes yet. Complete a practical lesson and save your first note!</p>";return;}
+  const filter=el("noteFilter").value;
+  const records=all.filter(n=>filter==="all"||n.subjectId===filter).reverse();
   list.innerHTML="";
-  filtered.forEach(n=>{
-   const item=document.createElement("div");
-   item.className="note-item";
-   const date=new Date(n.date).toLocaleString();
-   const heading=document.createElement("strong");
-   heading.textContent=n.subject+" — "+n.lesson;
-   const dateEl=document.createElement("p");
-   dateEl.className="small";
-   dateEl.textContent=date;
-   const textEl=document.createElement("p");
-   textEl.textContent=n.note;
-   item.append(heading,dateEl,textEl);
-   if(n.photo){
-    const img=document.createElement("img");
-    img.src=n.photo;
-    img.alt="Student practical work";
-    item.appendChild(img);
-   }
-   const del=document.createElement("button");
-   del.className="danger";
-   del.textContent="Delete Note";
-   del.onclick=()=>deleteNote(n.id);
-   item.appendChild(del);
+  if(!records.length){list.textContent=t("empty");return}
+  records.forEach(n=>{
+   const item=document.createElement("div");item.className="note-item";
+   const heading=document.createElement("strong");heading.textContent=n.subject+" — "+n.lesson;item.appendChild(heading);
+   const date=document.createElement("p");date.className="small";date.textContent=new Date(n.date).toLocaleString();item.appendChild(date);
+   const text=document.createElement("p");text.textContent=n.note;item.appendChild(text);
+   if(n.photo){const img=document.createElement("img");img.src=n.photo;img.alt="Practical work photo";item.appendChild(img)}
+   const del=document.createElement("button");del.className="danger";del.textContent=t("delete");del.onclick=()=>deleteNote(n.id);item.appendChild(del);
    list.appendChild(item);
   });
- }catch(e){
-  list.textContent="Unable to load notes. Please try refreshing the page.";
- }
+ }catch(e){list.textContent=lang==="en"?"Unable to load notes. Refresh the page.":"નોંધો લોડ થઈ શકી નથી. પેજ ફરીથી ખોલો."}
 }
 
 async function deleteNote(id){
- if(!confirm("Are you sure you want to delete this note?"))return;
- try{
-  await dbRequest("readwrite",store=>store.delete(id));
-  renderNotes();
- }catch(e){alert("Could not delete this note.");}
-}
-
-function renderMCQ(){
- const s=currentSubject;
- currentQuestion=0;score=0;
- document.getElementById("modeArea").innerHTML=`
-  <div class="card">
-   <span class="badge">MCQ LEARNING</span>
-   <h2>${s.name} Quiz</h2>
-   <p id="quizProgress"></p>
-   <h3 id="questionText"></h3>
-   <div id="options"></div>
-   <p id="feedback"></p>
-   <button id="nextQuestion" class="primary hidden" onclick="nextMCQ()">NEXT QUESTION →</button>
-  </div>`;
- showQuestion();
-}
-
-function showQuestion(){
- const q=currentSubject.qs[currentQuestion];
- document.getElementById("quizProgress").textContent=
-  "Question "+(currentQuestion+1)+" of "+currentSubject.qs.length+" • Score: "+score;
- document.getElementById("questionText").textContent=q[0];
- document.getElementById("feedback").textContent="";
- document.getElementById("nextQuestion").classList.add("hidden");
- const options=document.getElementById("options");
- options.innerHTML="";
- q[1].forEach((answer,i)=>{
-  const b=document.createElement("button");
-  b.className="option";
-  b.textContent=(i+1)+". "+answer;
-  b.onclick=()=>checkAnswer(i,b);
-  options.appendChild(b);
- });
-}
-
-function checkAnswer(index,button){
- const q=currentSubject.qs[currentQuestion];
- document.querySelectorAll(".option").forEach(b=>b.disabled=true);
- if(index===q[2]){
-  score++;
-  button.classList.add("correct");
-  document.getElementById("feedback").textContent="Correct! ✓ "+q[3];
- }else{
-  button.classList.add("wrong");
-  document.querySelectorAll(".option")[q[2]].classList.add("correct");
-  document.getElementById("feedback").textContent="Not quite. "+q[3];
- }
- document.getElementById("quizProgress").textContent=
-  "Question "+(currentQuestion+1)+" of "+currentSubject.qs.length+" • Score: "+score;
- document.getElementById("nextQuestion").classList.remove("hidden");
-}
-
-function nextMCQ(){
- currentQuestion++;
- if(currentQuestion>=currentSubject.qs.length){
-  document.getElementById("modeArea").innerHTML=`
-   <div class="card">
-    <h2>🎉 Quiz Completed!</h2>
-    <h3>Your Score: ${score} / ${currentSubject.qs.length}</h3>
-    <button class="primary" onclick="renderMCQ()">TRY AGAIN</button>
-    <button class="secondary" onclick="showMode('practical')">PRACTICAL KNOWLEDGE</button>
-   </div>`;
- }else showQuestion();
+ if(!confirm(t("confirm")))return;
+ try{await dbRequest("readwrite",store=>store.delete(id));renderNotes()}
+ catch(e){alert("Could not delete this note.")}
 }
 
 (async function start(){
- renderSubjects();
- try{
-  await openDB();
- }catch(e){
-  console.error(e);
-  document.getElementById("intro").textContent=
-   "Your browser does not support the notes storage feature. Please use an updated browser.";
- }
+ updateLanguage();
+ try{await openDB()}
+ catch(e){console.error("Browser storage unavailable:",e)}
 })();
 </script>
 </body>
