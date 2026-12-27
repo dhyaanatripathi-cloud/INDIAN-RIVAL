@@ -4,358 +4,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INDIAN RIVAL | Class 9 Learning</title>
+<meta name="description" content="INDIAN RIVAL by KRISHAV TRIPATHI: Interactive Class 9 learning for GSEB and CBSE in English and Gujarati. Learn, experiment and invent. Proudly Made in India.">
+<title>INDIAN RIVAL | Made in India</title>
 <style>
-:root {
-  --bg:#081426;--panel:#11233d;--panel2:#172d4b;
-  --text:#f4f7ff;--muted:#b9c8dd;--gold:#ffc857;
-  --blue:#42a5f5;--green:#4ade80;--border:#29415f;
+:root{
+ --bg:#08111f;--panel:#111e30;--panel2:#17263b;
+ --text:#edf4ff;--muted:#9eb0c9;--blue:#5b9cff;
+ --cyan:#43dfdf;--green:#42d69a;--orange:#ffb65c;
+ --border:#263b56;--red:#ff7777;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial, sans-serif;line-height:1.6}
-header{padding:24px 6%;background:#0c1c32;
-border-bottom:1px solid var(--border)}
-.brand{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.tagline{color:var(--muted);letter-spacing:2px;font-size:12px}
-nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-button,select{font:inherit}
-nav button,.btn{border:1px solid var(--border);background:var(--panel);
-color:white;padding:10px 15px;border-radius:9px;cursor:pointer}
-button:hover,.btn:hover{background:#24466d}
-select{background:var(--panel);color:white;border:1px solid var(--border);
-padding:10px;border-radius:8px}
-main{max-width:1200px;margin:auto;padding:25px 5%}
-.hero{padding:45px 25px;border-radius:20px;
-background:linear-gradient(130deg,#173c67,#10233d 65%,#4c3470);
-text-align:center;margin-bottom:25px}
-.hero h1{font-size:clamp(30px,6vw,55px);margin:0;color:var(--gold)}
-.hero p{color:#e1eaff;font-size:17px}
-h2{color:var(--gold)}
-h3{color:#80c5ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);
-border-radius:14px;padding:19px}
-.subject-card{cursor:pointer;transition:.2s}
-.subject-card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.subject-icon{font-size:35px}
-.small{color:var(--muted);font-size:14px}
-.content{background:var(--panel);padding:23px;border-radius:15px;
-border:1px solid var(--border);margin:15px 0}
-.chapter{display:block;width:100%;text-align:left;margin:8px 0;
-background:var(--panel2);border:1px solid var(--border);
-padding:13px;border-radius:9px;color:white;cursor:pointer}
-.chapter:hover{border-color:var(--gold)}
-.action{background:#1e4770;border:0;color:white;border-radius:8px;
-padding:11px 17px;margin:5px;cursor:pointer}
-.gold{background:#a96e09;color:white}
-.answer{display:block;width:100%;text-align:left;margin:8px 0;
-padding:12px;background:var(--panel2);border:1px solid var(--border);
-color:white;border-radius:8px;cursor:pointer}
-.answer:hover{border-color:var(--gold)}
-.correct{border:2px solid var(--green)!important}
-.wrong{border:2px solid #ff6464!important}
-footer{text-align:center;padding:28px;color:var(--muted);
-border-top:1px solid var(--border);margin-top:40px}
-.about-name{font-size:clamp(35px,8vw,76px);font-weight:1000;
-color:var(--gold);overflow-wrap:anywhere;line-height:1.1}
-.big-title{font-size:clamp(28px,6vw,48px);font-weight:900}
-.hidden{display:none}
-#feedback{font-weight:bold;margin-top:12px}
-input{background:#0a1930;color:white;border:1px solid var(--border);
-padding:10px;border-radius:8px;max-width:100%}
+body{
+ margin:0;background:radial-gradient(circle at top,#142943,var(--bg) 55%);
+ color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ padding:16px 5%;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+ border-bottom:1px solid var(--border);background:#091321ef;
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+ border:1px solid var(--border);background:var(--panel2);color:white;
+ padding:11px 15px;border-radius:10px;font-weight:700;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.primary{background:linear-gradient(120deg,#2878ed,#13b9c8);border:0}
+.green{background:linear-gradient(120deg,#16885c,#25b78a);border:0}
+.orange{background:linear-gradient(120deg,#bb7020,#eaa33e);border:0}
+main{max-width:1200px;margin:auto;padding:28px 18px 60px}
+.hero{
+ padding:38px 25px;border:1px solid var(--border);border-radius:22px;
+ background:linear-gradient(125deg,#172f50,#122238 60%,#103d49);
+ margin-bottom:28px
+}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#c0d1e8;line-height:1.7;max-width:720px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:3px}
+.section-title{font-size:24px;margin:28px 0 14px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.subject-card{
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid var(--border);border-radius:17px;padding:20px;
+ cursor:pointer;transition:.2s;min-height:165px
+}
+.subject-card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.subject-icon{font-size:36px}
+.subject-card h3{margin:12px 0 6px}
+.subject-card p{font-size:13px;color:var(--muted);line-height:1.5}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ font-size:11px;background:#203c59;color:#a9d8ff;margin-top:8px
+}
+.hidden{display:none!important}
+#view{min-height:350px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:22px;margin:14px 0
+}
+.panel h2,.panel h3{margin-top:0}
+.muted{color:var(--muted);line-height:1.65}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mode-card{
+ padding:25px;border:1px solid var(--border);border-radius:18px;
+ background:linear-gradient(145deg,#172b44,#101c2c);cursor:pointer
+}
+.mode-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.mode-card .big{font-size:42px}
+.mode-card h2{margin:12px 0 8px}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lesson-btn{
+ text-align:left;padding:17px;background:var(--panel2);color:white;
+ border:1px solid var(--border);border-radius:12px
+}
+.lesson-btn:hover{border-color:var(--cyan)}
+.lesson-btn small{display:block;color:var(--muted);margin-top:7px}
+.question{font-size:19px;line-height:1.5;font-weight:bold;margin:18px 0}
+.option{
+ display:block;width:100%;text-align:left;padding:14px;margin:9px 0;
+ border:1px solid var(--border);border-radius:11px;
+ background:#17283d;color:white
+}
+.option:hover:not(:disabled){border-color:var(--cyan)}
+.option.correct{background:#124c39;border-color:var(--green)}
+.option.wrong{background:#54252c;border-color:var(--red)}
+.feedback{padding:14px;border-radius:10px;margin-top:15px;line-height:1.5}
+.good{background:#123d32;color:#a9f4d3}
+.bad{background:#48242c;color:#ffc2c2}
+.progress{height:8px;background:#25364b;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--cyan);transition:.3s}
+.diagram-area{
+ background:radial-gradient(ellipse at center,#203c58,#0a1422);
+ border:1px solid #35516d;border-radius:16px;padding:15px;overflow:hidden;text-align:center
+}
+.diagram-stage{
+ height:330px;display:flex;justify-content:center;align-items:center;
+ perspective:850px;overflow:hidden;touch-action:none;cursor:grab
+}
+.diagram-stage:active{cursor:grabbing}
+.model{
+ width:230px;height:230px;position:relative;
+ transform-style:preserve-3d;
+ transform:rotateX(-12deg) rotateY(20deg) scale(1)
+}
+.model-face{
+ position:absolute;inset:0;border:2px solid #9bd9f0;
+ border-radius:35%;background:linear-gradient(135deg,#4b9ec7aa,#133b6aaa);
+ box-shadow:inset 0 0 35px #8de8ff44,0 0 30px #38bde655;
+ display:flex;align-items:center;justify-content:center;
+ font-size:75px;backface-visibility:visible
+}
+.face-front{transform:translateZ(35px)}
+.face-back{transform:rotateY(180deg) translateZ(35px)}
+.face-left{transform:rotateY(-90deg) translateZ(35px)}
+.face-right{transform:rotateY(90deg) translateZ(35px)}
+.face-top{transform:rotateX(90deg) translateZ(35px)}
+.face-bottom{transform:rotateX(-90deg) translateZ(35px)}
+.model-organ .model-face{
+ border-radius:42% 55% 38% 50%;
+ background:linear-gradient(135deg,#ff8b9caa,#9b294d99);
+ border-color:#ffc3d0
+}
+.model-molecule .model-face{
+ border-radius:50%;background:linear-gradient(135deg,#54d9f0aa,#145a9a99)
+}
+.model-network .model-face{
+ border-radius:25%;background:linear-gradient(135deg,#5a8ef0aa,#4b3b9b99)
+}
+.diagram-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.diagram-controls button{padding:9px 13px}
+.legend{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:12px 0}
+.legend span{background:#20354b;padding:7px 10px;border-radius:8px;font-size:12px}
+.step-list{padding-left:22px;line-height:1.8;color:#d7e4f4}
+.callout{border-left:4px solid var(--cyan);padding:12px 15px;background:#142b3e;border-radius:5px;line-height:1.6}
+.activity-box{background:#14263b;padding:17px;border-radius:13px;border:1px solid var(--border)}
+.activity-box input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--border);background:#081624;color:white;margin:9px 0}
+.about{
+ text-align:center;padding:35px 18px;
+ background:linear-gradient(145deg,#192c43,#101d30);
+ border:1px solid var(--border);border-radius:20px
+}
+.flagline{
+ height:8px;max-width:300px;margin:15px auto;
+ background:linear-gradient(to right,#ff9933 0 33.33%,white 33.33% 66.66%,#138808 66.66%)
+}
+.india{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:2px}
+.founder{font-size:clamp(25px,5vw,38px);font-weight:900;color:white}
+.about p{color:var(--muted);line-height:1.8}
+footer{
+ text-align:center;border-top:1px solid var(--border);
+ padding:28px 15px;color:var(--muted);font-size:13px;line-height:1.8
+}
+footer strong{font-size:21px;color:white;letter-spacing:2px}
 @media(max-width:600px){
- header{padding:18px 4%}main{padding:18px 4%}
- .brand{font-size:24px}nav button{font-size:13px;padding:9px}
- .hero{padding:30px 15px}
+ header{position:relative}.logo{font-size:20px}
+ main{padding:18px 12px 40px}.hero{padding:25px 18px}
+ .panel{padding:16px}.diagram-stage{height:270px}
 }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">INDIAN RIVAL</div>
+ <div>
+  <div class="logo">INDIAN <span>RIVAL</span></div>
   <div class="tagline">LEARN. EXPERIMENT. INVENT.</div>
-  <nav>
-    <button onclick="home()">🏠 Home</button>
-    <button onclick="showSubjects()">📚 Subjects</button>
-    <button onclick="showPage('activities')">🔬 Activities</button>
-    <button onclick="showPage('quiz')">🧠 Quiz</button>
-    <button onclick="showPage('about')">ℹ️ About This Website</button>
-    <select id="language" onchange="changeLanguage()">
-      <option value="en">English</option>
-      <option value="gu">ગુજરાતી</option>
-    </select>
-  </nav>
+ </div>
+ <div class="header-actions">
+  <button class="btn" onclick="toggleLanguage()" id="languageButton">ગુજરાતી</button>
+  <button class="btn" onclick="goHome()">⌂ Home</button>
+  <button class="btn orange" onclick="showAbout()">🇮🇳 About</button>
+ </div>
 </header>
 
 <main>
-<div id="app"></div>
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">CLASS 9 • GSEB + CBSE</div>
+  <h1 id="heroTitle">Learn beyond <span>textbooks.</span></h1>
+  <p id="heroText">Explore six subjects through MCQs, practical knowledge, real-life examples, interactive diagrams and experiments. Learn how the world works!</p>
+  <button class="btn primary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})" id="exploreButton">Explore Subjects ↓</button>
+ </div>
+ <h2 class="section-title" id="subjectHeading">Choose Your Subject</h2>
+ <div class="subject-grid" id="subjects"></div>
+ <div class="panel">
+  <div class="eyebrow">OUR MISSION</div>
+  <h2 id="missionTitle">Knowledge is not just memorising. It is understanding.</h2>
+  <p class="muted" id="missionText">Learn a concept, see how it works, try an activity and test your understanding. Always perform experiments safely and with teacher or adult supervision.</p>
+ </div>
+ <div class="about">
+  <div class="india">🇮🇳 MADE IN INDIA</div>
+  <div class="flagline"></div>
+  <h2>INDIAN RIVAL</h2>
+  <p>LEARN. EXPERIMENT. INVENT.</p>
+  <div class="founder">KRISHAV TRIPATHI</div>
+  <b>FOUNDER &amp; CREATOR</b>
+  <p>Proudly Made in India 🇮🇳<br>Built for the future of learning.</p>
+ </div>
+</section>
+<section id="view" class="hidden"></section>
 </main>
 
 <footer>
-  <b>INDIAN RIVAL</b><br>
-  LEARN. EXPERIMENT. INVENT.<br>
-  Class 9 Learning Platform
+ <strong>INDIAN RIVAL</strong><br>
+ LEARN. EXPERIMENT. INVENT.<br>
+ Created by <b style="color:white">KRISHAV TRIPATHI</b><br>
+ FOUNDER &amp; CREATOR<br>
+ 🇮🇳 MADE IN INDIA 🇮🇳<br>
+ Class 9 learning • GSEB + CBSE • English + Gujarati
 </footer>
 
 <script>
-let lang="en";
-let currentSubject=null;
-let currentChapter=null;
-let score=0;
-let questionIndex=0;
-
 const subjects=[
-{
-id:"math",icon:"📐",en:"Mathematics",gu:"ગણિત",
-chapters:[
-["Number Systems","સંખ્યા પદ્ધતિ","Explore rational and irrational numbers. Learn how numbers are represented on the number line.","એક સંખ્યારેખા દોરો અને √2 જેવી અપરિમેય સંખ્યાનું સ્થાન સમજવાનો પ્રયત્ન કરો.","A student measures a square garden with side 1 metre. Its diagonal is √2 metres. This is an irrational number.","રમેશ 1 મીટર બાજુવાળા ચોરસ બગીચાનો કર્ણ માપે છે. તેની લંબાઈ √2 મીટર છે."],
-["Polynomials","બહુપદીઓ","A polynomial is an expression made using variables and coefficients with non-negative integer powers.","વિવિધ x ની કિંમતો મૂકી 2x + 3 નું મૂલ્ય શોધો.","Think of a shop selling x pencils at ₹5 each. Total cost is 5x.","દુકાનમાં x પેન્સિલ ₹5 લેખે હોય તો કુલ કિંમત 5x થશે."],
-["Coordinate Geometry","યામ ભૂમિતિ","Coordinates help us locate points on a plane using x and y values.","કાગળ પર X અને Y અક્ષ દોરી (2,3), (4,1) અને (0,2) દર્શાવો.","A treasure map uses coordinates to show the exact location of hidden treasure.","ખજાનાનો નકશો ચોક્કસ સ્થાન બતાવવા યામનો ઉપયોગ કરે છે."],
-["Linear Equations in Two Variables","બે ચલવાળાં સુરેખ સમીકરણો","An equation like x + y = 5 has many solutions.","x+y=6 માટે ત્રણ અલગ ઉકેલો શોધો.","Two notebooks and one pen cost ₹50. Equations can help find their prices.","બે નોટબુક અને એક પેનની કિંમત ₹50 હોય તો સમીકરણથી કિંમત શોધી શકાય."],
-["Introduction to Euclid's Geometry","યુક્લિડની ભૂમિતિનો પરિચય","Study points, lines, planes and basic geometric ideas.","એક બિંદુ, રેખા અને રેખાખંડ દોરી તફાવત સમજો.","Geometry helps architects plan buildings and roads.","ભૂમિતિથી ઇમારતો અને રસ્તાઓની રચના કરવામાં મદદ મળે છે."],
-["Lines and Angles","રેખાઓ અને ખૂણાઓ","Learn angle pairs, parallel lines and transversals.","બે સમાંતર રેખાઓ દોરી છેદક દોરો અને ખૂણાઓ માપો.","Railway tracks are examples of parallel lines.","રેલવેના પાટા સમાંતર રેખાનું ઉદાહરણ છે."],
-["Triangles","ત્રિકોણ","Explore triangle properties, congruence and angle relationships.","કાગળનો ત્રિકોણ બનાવો અને ત્રણેય ખૂણાઓનો સરવાળો તપાસો.","A ladder against a wall forms a triangle with the ground and wall.","દીવાલ સામે રાખેલી સીડી જમીન સાથે ત્રિકોણ બનાવે છે."],
-["Quadrilaterals","ચતુષ્કોણ","Study parallelograms, rectangles, squares and their properties.","ચોરસ અને લંબચોરસના કર્ણ માપો.","Floor tiles use quadrilateral shapes.","ફ્લોરની ટાઇલોમાં ચતુષ્કોણ આકારો હોય છે."],
-["Circles","વર્તુળો","Learn radius, diameter, chord and circumference.","વિવિધ ગોળ વસ્તુઓનો વ્યાસ અને પરિઘ માપો.","A bicycle wheel is a practical example of a circle.","સાયકલનું પૈડું વર્તુળનું ઉદાહરણ છે."],
-["Heron's Formula","હેરોનનું સૂત્ર","Find triangle area using its three sides.","ત્રણ બાજુ માપીને હેરોનના સૂત્રથી ક્ષેત્રફળ શોધો.","Surveyors use triangle measurements to calculate land areas.","જમીન માપવામાં ત્રિકોણનો ઉપયોગ થાય છે."],
-["Surface Areas and Volumes","પૃષ્ઠફળ અને ઘનફળ","Calculate the surface area and volume of solid shapes.","પાણીની બોટલનું ઘનફળ અંદાજો અને પાણીથી તપાસો.","Packaging designers calculate box volume to reduce waste.","પેકિંગની ડિઝાઇનમાં ડબ્બાનું ઘનફળ મહત્વનું છે."],
-["Statistics","આંકડાશાસ્ત્ર","Collect data and understand mean, median and mode.","તમારા પાંચ મિત્રોનું ઊંચાઈનું માપ લઈને સરેરાશ શોધો.","A cricket team's average score is a use of statistics.","ક્રિકેટ ટીમનો સરેરાશ સ્કોર આંકડાશાસ્ત્રનું ઉદાહરણ છે."],
-["Probability","સંભાવના","Understand the chance of an event occurring.","સિક્કો 20 વાર ઉછાળો અને પરિણામ નોંધો.","Weather forecasts use probability to describe chances of rain.","હવામાનની આગાહીમાં વરસાદની સંભાવના જણાવાય છે."]
-]},
-{
-id:"physics",icon:"⚙️",en:"Physics",gu:"ભૌતિકશાસ્ત્ર",
-chapters:[
-["Motion","ગતિ","Learn distance, displacement, speed, velocity and acceleration.","એક રમકડાની કાર 5 સેકન્ડમાં 10 મીટર જાય તો ઝડપ શોધો.","A cyclist travels along a road. Physics explains the motion.","સાયકલ સવાર રસ્તા પર જાય છે. ભૌતિકશાસ્ત્ર તેની ગતિ સમજાવે છે."],
-["Force and Laws of Motion","બળ અને ગતિના નિયમો","Understand Newton's laws and the relationship between force and motion.","રમકડાની કારને હળવો અને વધુ ધક્કો આપી અંતર સરખાવો.","A football moves when a player kicks it. This demonstrates force.","ખેલાડી ફૂટબોલને લાત મારે ત્યારે બળથી તે ગતિ કરે છે."],
-["Gravitation","ગુરુત્વાકર્ષણ","Study gravity, mass, weight and free fall.","એક જ ઊંચાઈથી કાગળ અને ગોળ કરેલો કાગળ છોડો.","Earth's gravity keeps us on the ground.","પૃથ્વીનું ગુરુત્વાકર્ષણ આપણને જમીન પર રાખે છે."],
-["Work and Energy","કાર્ય અને ઊર્જા","Learn work, kinetic energy and potential energy.","દડો ઊંચે ઉઠાવી અને નીચે મૂકી ઊર્જાનો ફેરફાર સમજો.","A moving bicycle has kinetic energy.","ચાલતી સાયકલમાં ગતિ ઊર્જા હોય છે."],
-["Sound","ધ્વનિ","Explore vibrations, sound waves, frequency and echoes.","રબર બેન્ડ ખેંચીને વગાડો અને કંપન નિહાળો.","A guitar produces sound through vibrating strings.","ગિટારના તારના કંપનથી ધ્વનિ ઉત્પન્ન થાય છે."]
-]},
-{
-id:"chem",icon:"🧪",en:"Chemistry",gu:"રસાયણશાસ્ત્ર",
-chapters:[
-["Matter in Our Surroundings","આપણી આસપાસનો દ્રવ્ય","Understand solids, liquids, gases and change of state.","બરફ પીગળે ત્યારે શું થાય છે તેનું નિરીક્ષણ કરો.","Ice melts into water when it gains heat.","બરફ ગરમી મળતાં પાણીમાં ફેરવાય છે."],
-["Is Matter Around Us Pure?","આપણી આસપાસનું દ્રવ્ય શુદ્ધ છે?","Learn mixtures, solutions, suspensions and separation.","રેતી અને પાણીનું મિશ્રણ ગાળી અલગ કરો.","A water filter separates unwanted particles from water.","વોટર ફિલ્ટર પાણીમાંથી અનિચ્છનીય કણો અલગ કરે છે."],
-["Atoms and Molecules","પરમાણુ અને અણુ","Study atoms, molecules, symbols and chemical formulae.","H₂O ના સૂત્રમાં કેટલા પરમાણુ છે તે ગણો.","Water molecules contain hydrogen and oxygen atoms.","પાણીના અણુમાં હાઇડ્રોજન અને ઓક્સિજનના પરમાણુ હોય છે."],
-["Structure of the Atom","પરમાણુનું બંધારણ","Explore protons, neutrons and electrons.","કાગળ પર પરમાણુનું સરળ મોડેલ દોરો.","The periodic table is organised using atomic number.","આવર્ત કોષ્ટક પરમાણુ ક્રમાંકના આધારે ગોઠવાયેલ છે."]
-]},
-{
-id:"bio",icon:"🧬",en:"Biology",gu:"જીવવિજ્ઞાન",
-chapters:[
-["The Fundamental Unit of Life","જીવનનો મૂળભૂત એકમ","Study cells, cell membrane, nucleus and cytoplasm.","ડુંગળીની છાલનું માઇક્રોસ્કોપથી નિરીક્ષણ કરો, શિક્ષકની મદદથી.","Cells are the basic building blocks of living organisms.","કોષ સજીવોના મૂળભૂત રચનાત્મક એકમ છે."],
-["Tissues","પેશીઓ","Understand plant and animal tissues.","વનસ્પતિ અને પ્રાણી પેશીઓના ચિત્રોની સરખામણી કરો.","Muscle tissue helps your body move.","સ્નાયુ પેશી શરીરને હલનચલન કરવામાં મદદ કરે છે."],
-["Diversity in Living Organisms","સજીવોમાં વિવિધતા","Explore classification of living organisms.","તમારા આસપાસના પાંચ છોડ અને પાંચ પ્રાણીઓની યાદી બનાવો.","Classification helps scientists study biodiversity.","વર્ગીકરણ વૈજ્ઞાનિકોને જૈવવિવિધતાનો અભ્યાસ કરવામાં મદદ કરે છે."],
-["Why Do We Fall Ill?","આપણે બીમાર કેમ પડીએ છીએ?","Learn health, disease, infection and prevention.","હાથ ધોવાની યોગ્ય રીતનું નિદર્શન કરો.","Clean water and hygiene help prevent many diseases.","સ્વચ્છ પાણી અને સ્વચ્છતા અનેક રોગોથી બચવામાં મદદ કરે છે."],
-["Natural Resources","કુદરતી સંસાધનો","Study air, water, soil and environmental balance.","ઘરની આસપાસ પાણીના બગાડના સ્થળો શોધો.","Forests help maintain ecological balance.","જંગલો પર્યાવરણીય સંતુલન જાળવવામાં મદદ કરે છે."],
-["Improvement in Food Resources","ખાદ્ય સંસાધનોમાં સુધારો","Learn crop improvement, animal husbandry and food production.","અલગ પરિસ્થિતિમાં ઉગાડેલા બીજનું નિરીક્ષણ કરો.","Farmers improve crop yield using better practices.","ખેડૂતો સારી પદ્ધતિઓથી પાકનું ઉત્પાદન વધારે છે."]
-]},
-{
-id:"evs",icon:"🌍",en:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન",
-chapters:[
-["Our Environment","આપણું પર્યાવરણ","Understand ecosystems, producers, consumers and decomposers.","નાના બગીચામાં ખોરાકની સાંકળના ઉદાહરણ શોધો.","A pond is an ecosystem with plants, animals and microorganisms.","તળાવમાં છોડ, પ્રાણીઓ અને સૂક્ષ્મજીવો સાથે પરિસ્થિતિતંત્ર બને છે."],
-["Natural Resources and Conservation","કુદરતી સંસાધનો અને સંરક્ષણ","Learn about conservation of water, forests and soil.","એક દિવસમાં પાણી ક્યાં વપરાય છે તેની નોંધ બનાવો.","Rainwater harvesting helps save water.","વરસાદી પાણીનો સંગ્રહ પાણી બચાવે છે."],
-["Pollution and Waste Management","પ્રદૂષણ અને કચરા વ્યવસ્થાપન","Study air, water, soil and noise pollution.","ઘરના કચરાને ભીનો અને સૂકો એમ અલગ કરો.","Recycling reduces the amount of waste sent to landfills.","રિસાયક્લિંગથી કચરો ઓછો થાય છે."],
-["Climate Change and Sustainability","આબોહવા પરિવર્તન અને ટકાઉપણું","Understand climate change and sustainable living.","તમારા પરિવારના વીજળી બચાવવાના ઉપાયો લખો.","Using public transport can reduce emissions.","જાહેર પરિવહનથી પ્રદૂષક ઉત્સર્જન ઘટાડી શકાય છે."]
-]},
-{
-id:"cs",icon:"💻",en:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન",
-chapters:[
-["Introduction to Computers","કમ્પ્યુટરનો પરિચય","Understand hardware, software and basic computer operations.","કમ્પ્યુટરના ઇનપુટ અને આઉટપુટ ઉપકરણોની યાદી બનાવો.","A computer processes information to solve problems.","કમ્પ્યુટર માહિતી પર પ્રક્રિયા કરીને સમસ્યાઓ ઉકેલે છે."],
-["Internet and Digital Safety","ઇન્ટરનેટ અને ડિજિટલ સુરક્ષા","Learn internet basics, privacy and safe browsing.","મજબૂત પાસવર્ડની લાક્ષણિકતાઓની યાદી બનાવો.","Never share passwords or personal information with strangers online.","ઓનલાઇન અજાણ્યા લોકો સાથે પાસવર્ડ કે વ્યક્તિગત માહિતી શેર ન કરો."],
-["Introduction to Programming","પ્રોગ્રામિંગનો પરિચય","Understand algorithms, sequence and simple code.","ચા બનાવવાની પ્રક્રિયાને પગલાંમાં લખો. આ એક અલ્ગોરિધમ છે.","An algorithm is a sequence of steps to solve a problem.","અલ્ગોરિધમ સમસ્યા ઉકેલવા માટેનાં પગલાંનો ક્રમ છે."],
-["HTML and Web Design","HTML અને વેબ ડિઝાઇન","Learn how webpages are structured using HTML.","એક સરળ HTML heading અને paragraph બનાવો.","HTML helps create the structure of websites.","HTML વેબસાઇટનું માળખું બનાવવામાં મદદ કરે છે."],
-["Data and Cyber Awareness","ડેટા અને સાયબર જાગૃતિ","Learn about data, privacy and responsible digital behaviour.","એક ખોટા સંદેશ અને સાચા સંદેશ વચ્ચેનો તફાવત શોધો.","Think before clicking unknown links.","અજાણી લિંક પર ક્લિક કરતાં પહેલાં વિચાર કરો."]
-]}
+ {id:"math",icon:"📐",en:"Mathematics",gu:"ગણિત",desc:"Numbers, algebra, geometry and maths in daily life.",gd:"સંખ્યા, બીજગણિત, ભૂમિતિ અને રોજિંદા જીવનનું ગણિત."},
+ {id:"physics",icon:"⚡",en:"Physics",gu:"ભૌતિકશાસ્ત્ર",desc:"Motion, force, electricity, light and energy.",gd:"ગતિ, બળ, વીજળી, પ્રકાશ અને ઊર્જા."},
+ {id:"chem",icon:"🧪",en:"Chemistry",gu:"રસાયણશાસ્ત્ર",desc:"Atoms, molecules, matter and chemical changes.",gd:"પરમાણુ, અણુ, દ્રવ્ય અને રાસાયણિક ફેરફાર."},
+ {id:"bio",icon:"🫀",en:"Biology",gu:"જીવવિજ્ઞાન",desc:"Cells, organs, the human body and living things.",gd:"કોષો, અંગો, માનવ શરીર અને સજીવો."},
+ {id:"env",icon:"🌍",en:"Environmental Science",gu:"પર્યાવરણ વિજ્ઞાન",desc:"Nature, ecosystems, pollution and conservation.",gd:"પ્રકૃતિ, પરિસ્થિતિતંત્ર, પ્રદૂષણ અને સંરક્ષણ."},
+ {id:"cs",icon:"💻",en:"Computer Science",gu:"કમ્પ્યુટર વિજ્ઞાન",desc:"Coding, websites, algorithms and technology.",gd:"કોડિંગ, વેબસાઇટ, અલ્ગોરિધમ અને ટેક્નોલોજી."}
 ];
 
-function t(en,gu){return lang==="gu"?gu:en}
-function home(){
-document.getElementById("app").innerHTML=`
-<section class="hero">
-<h1>INDIAN RIVAL</h1>
-<p>LEARN. EXPERIMENT. INVENT.</p>
-<h2>${t("WELCOME, FUTURE INNOVATOR!","સ્વાગત છે, ભાવિ સંશોધક!")}</h2>
-<p>${t("Your journey to understand the world starts here.","વિશ્વને સમજવાની તમારી સફર અહીંથી શરૂ થાય છે.")}</p>
-<button class="action gold" onclick="showSubjects()">${t("START LEARNING","શીખવાનું શરૂ કરો")} →</button>
-</section>
-<h2>${t("Explore Your Subjects","તમારા વિષયો જાણો")}</h2>
-<div class="grid">${subjects.map(s=>`
-<div class="card subject-card" onclick="openSubject('${s.id}')">
-<div class="subject-icon">${s.icon}</div>
-<h3>${t(s.en,s.gu)}</h3>
-<p class="small">${s.chapters.length} ${t("chapters to explore","પ્રકરણો શીખવા માટે")}</p>
-</div>`).join("")}</div>
-<div class="content">
-<h2>${t("Our Learning Mission","અમારું શૈક્ષણિક ધ્યેય")}</h2>
-<p>${t("We believe learning should be practical, exciting and creative. Read, experiment, ask questions and discover answers.","અમે માનીએ છીએ કે શિક્ષણ વ્યવહારુ, રસપ્રદ અને સર્જનાત્મક હોવું જોઈએ. વાંચો, પ્રયોગ કરો, પ્રશ્નો પૂછો અને જવાબો શોધો.")}</p>
-</div>`;
-}
-function showSubjects(){home();document.getElementById("app").scrollIntoView()}
-function openSubject(id){
-currentSubject=subjects.find(s=>s.id===id);
-if(!currentSubject)return;
-document.getElementById("app").innerHTML=`
-<button class="action" onclick="home()">← ${t("Home","હોમ")}</button>
-<h2>${currentSubject.icon} ${t(currentSubject.en,currentSubject.gu)}</h2>
-<p class="small">${t("Choose a chapter to begin learning.","શીખવાનું શરૂ કરવા પ્રકરણ પસંદ કરો.")}</p>
-<div class="content">
-${currentSubject.chapters.map((c,i)=>`
-<button class="chapter" onclick="openChapter(${i})">
-${i+1}. ${t(c[0],c[1])} →
-</button>`).join("")}
-</div>`;
-}
-function openChapter(index){
-let c=currentSubject.chapters[index];currentChapter=c;
-document.getElementById("app").innerHTML=`
-<button class="action" onclick="openSubject('${currentSubject.id}')">← ${t("All Chapters","બધાં પ્રકરણો")}</button>
-<div class="content">
-<h2>${t(c[0],c[1])}</h2>
-<h3>📖 ${t("Learn the Concept","વિષય સમજો")}</h3>
-<p>${t(c[2],c[2])}</p>
-<h3>📚 ${t("Real-Life Story","વાસ્તવિક જીવનની વાર્તા")}</h3>
-<p>${t(c[4],c[5])}</p>
-<h3>🔬 ${t("Practical Activity","પ્રાયોગિક પ્રવૃત્તિ")}</h3>
-<p>${t(c[3],c[3])}</p>
-<p class="small">${t("Always do practical activities safely and with adult or teacher supervision where needed.","પ્રયોગો હંમેશાં સલામતીથી કરો અને જ્યાં જરૂરી હોય ત્યાં શિક્ષક કે વડીલની દેખરેખ રાખો.")}</p>
-<button class="action gold" onclick="showPage('quiz')">${t("Test Your Knowledge","તમારું જ્ઞાન તપાસો")} →</button>
-</div>`;
-}
-function showPage(page){
-const app=document.getElementById("app");
-if(page==="about"){
-app.innerHTML=`
-<div class="content" style="text-align:center;padding:35px 18px">
-<div style="font-size:65px">🌟</div>
-<h1 class="big-title">${t("ABOUT THIS WEBSITE","આ વેબસાઇટ વિશે")}</h1>
-<p>${t("Welcome to","સ્વાગત છે")}</p>
-<div class="about-name">KRISHAV TRIPATHI</div>
-<h2>${t("FOUNDER & CREATOR","સ્થાપક અને નિર્માતા")}</h2>
-<div class="content">
-<h2>INDIAN RIVAL</h2>
-<p>${t("A learning platform created to make education interesting, practical and inspiring for Class 9 students.","ધોરણ 9 ના વિદ્યાર્થીઓ માટે શિક્ષણને રસપ્રદ, વ્યવહારુ અને પ્રેરણાદાયક બનાવવા બનાવેલું શૈક્ષણિક મંચ.")}</p>
-<h3>LEARN. EXPERIMENT. INVENT.</h3>
-</div>
-<button class="action" onclick="home()">← ${t("Back to Home","હોમ પર પાછા જાઓ")}</button>
-</div>`;
-}
-if(page==="activities"){
-app.innerHTML=`
-<h2>🔬 ${t("Interactive Activities","ઇન્ટરેક્ટિવ પ્રવૃત્તિઓ")}</h2>
-<div class="content">
-<h3>${t("1. Mathematics: Pythagoras Experiment","1. ગણિત: પાયથાગોરસ પ્રયોગ")}</h3>
-<p>${t("Enter two sides of a right-angled triangle to calculate its hypotenuse.","કાટકોણ ત્રિકોણની બે બાજુ દાખલ કરીને કર્ણ શોધો.")}</p>
-<input id="sideA" type="number" min="0" placeholder="Side A">
-<input id="sideB" type="number" min="0" placeholder="Side B">
-<button class="action" onclick="calculateHyp()">Calculate</button>
-<p id="hypResult"></p>
-</div>
-<div class="content">
-<h3>${t("2. Physics: Speed Calculator","2. ભૌતિકશાસ્ત્ર: ઝડપ કેલ્ક્યુલેટર")}</h3>
-<p>${t("Speed = Distance ÷ Time","ઝડપ = અંતર ÷ સમય")}</p>
-<input id="distance" type="number" min="0" placeholder="Distance (metres)">
-<input id="time" type="number" min="0" placeholder="Time (seconds)">
-<button class="action" onclick="calculateSpeed()">Calculate Speed</button>
-<p id="speedResult"></p>
-</div>
-<div class="content">
-<h3>${t("3. Chemistry: States of Matter","3. રસાયણશાસ્ત્ર: દ્રવ્યની અવસ્થાઓ")}</h3>
-<p>${t("Choose a state of matter:","દ્રવ્યની અવસ્થા પસંદ કરો:")}</p>
-<select id="matter" onchange="showMatter()">
-<option value="solid">Solid / ઘન</option>
-<option value="liquid">Liquid / પ્રવાહી</option>
-<option value="gas">Gas / વાયુ</option>
-</select>
-<p id="matterResult"></p>
-</div>
-<div class="content">
-<h3>${t("4. Biology: Plant Observation","4. જીવવિજ્ઞાન: છોડનું નિરીક્ષણ")}</h3>
-<p>${t("Observe a plant and record its roots, stem and leaves. Never damage the plant.","છોડનાં મૂળ, થડ અને પાંદડાંનું નિરીક્ષણ કરો. છોડને નુકસાન ન પહોંચાડો.")}</p>
-</div>`;
-showMatter();
-}
-if(page==="quiz"){startQuiz()}
-}
-function calculateHyp(){
-let a=Number(document.getElementById("sideA").value);
-let b=Number(document.getElementById("sideB").value);
-let r=document.getElementById("hypResult");
-if(a<=0||b<=0){r.innerText=t("Enter two positive numbers.","બે ધન સંખ્યાઓ દાખલ કરો.");return}
-r.innerText="√("+a+"² + "+b+"²) = "+Math.sqrt(a*a+b*b).toFixed(2);
-}
-function calculateSpeed(){
-let d=Number(document.getElementById("distance").value);
-let tm=Number(document.getElementById("time").value);
-let r=document.getElementById("speedResult");
-if(d<0||tm<=0){r.innerText=t("Enter valid distance and time.","યોગ્ય અંતર અને સમય દાખલ કરો.");return}
-r.innerText="Speed = "+(d/tm).toFixed(2)+" m/s";
-}
-function showMatter(){
-let m=document.getElementById("matter").value;
-let data={
-solid:["A solid has a fixed shape and volume.","ઘનનો આકાર અને કદ નિશ્ચિત હોય છે."],
-liquid:["A liquid has fixed volume but takes the shape of its container.","પ્રવાહીનું કદ નિશ્ચિત હોય છે, પરંતુ આકાર પાત્ર પ્રમાણે બદલાય છે."],
-gas:["A gas has no fixed shape or volume.","વાયુનો આકાર અને કદ નિશ્ચિત હોતાં નથી."]
+const lessons={
+ math:[
+ {title:"Geometry in 3D",gu:"ત્રિ-પરિમાણીય ભૂમિતિ",icon:"📦",model:"cube",body:"A cube has 6 square faces, 12 edges and 8 vertices. A cuboid is used to model boxes, rooms and everyday objects.",guBody:"ઘનને 6 ચોરસ સપાટીઓ, 12 ધાર અને 8 શિરોબિંદુ હોય છે.",steps:["Look at the six faces of the cube.","Rotate the model and observe its edges.","Count its vertices and faces.","Compare it with a real box."],activity:"A cube has how many faces?",answer:"6",extra:"Maths is used in architecture, packaging and construction."},
+ {title:"Discount Calculator",gu:"ડિસ્કાઉન્ટ ગણતરી",icon:"🛍️",model:"cube",body:"Discount = Marked Price × Discount Percentage ÷ 100.",guBody:"ડિસ્કાઉન્ટ = મૂળ કિંમત × ડિસ્કાઉન્ટ ટકાવારી ÷ 100.",steps:["Enter a marked price.","Enter the discount percentage.","Calculate the money saved.","Subtract the discount from the marked price."],activity:"A ₹1000 item has 10% discount. What is the final price?",answer:"900",extra:"Maths is useful while shopping."}
+ ],
+ physics:[
+ {title:"Electric Motor",gu:"ઇલેક્ટ્રિક મોટર",icon:"⚙️",model:"motor",body:"An electric motor converts electrical energy into mechanical energy. A current-carrying coil in a magnetic field experiences a force and can rotate.",guBody:"ઇલેક્ટ્રિક મોટર વિદ્યુત ઊર્જાને યાંત્રિક ઊર્જામાં ફેરવે છે.",steps:["Current flows through the coil.","The coil is in a magnetic field.","Magnetic forces create a turning effect.","The coil rotates."],activity:"What energy does an electric motor produce?",answer:"mechanical",extra:"Motors are used in fans, mixers and pumps."},
+ {title:"Speed in Daily Life",gu:"રોજિંદા જીવનમાં ઝડપ",icon:"🚴",model:"cube",body:"Speed tells us how much distance is travelled in a given time. Speed = Distance ÷ Time.",guBody:"ઝડપ = અંતર ÷ સમય.",steps:["Measure a distance.","Record the time taken.","Divide distance by time.","Write the correct unit."],activity:"A cyclist travels 100 metres in 20 seconds. Speed in m/s?",answer:"5",extra:"Speed calculations are useful in sports and travel."}
+ ],
+ chem:[
+ {title:"Water Molecule",gu:"પાણીનો અણુ",icon:"💧",model:"molecule",body:"A water molecule has two hydrogen atoms and one oxygen atom. Its chemical formula is H₂O.",guBody:"પાણીના એક અણુમાં બે હાઇડ્રોજન અને એક ઓક્સિજન પરમાણુ હોય છે. તેનું સૂત્ર H₂O છે.",steps:["Identify the oxygen atom.","Find the two hydrogen atoms.","Observe their connections.","Remember H₂O."],activity:"How many hydrogen atoms are in H₂O?",answer:"2",extra:"Water is essential for life."},
+ {title:"Why Iron Rusts",gu:"લોખંડને કાટ કેમ લાગે છે?",icon:"🔩",model:"molecule",body:"Iron reacts with oxygen and water to form rust. Keeping iron dry or coating it can slow rusting.",guBody:"લોખંડ પાણી અને ઓક્સિજન સાથે પ્રતિક્રિયા કરે ત્યારે કાટ લાગે છે.",steps:["Observe a rusty iron object with an adult.","Notice moisture.","Compare painted and unpainted iron.","Explain protective coatings."],activity:"Which helps iron rust: moisture or dryness?",answer:"moisture",extra:"Rusting is a chemical change."}
+ ],
+ bio:[
+ {title:"Human Digestive System",gu:"માનવ પાચનતંત્ર",icon:"🫀",model:"organ",body:"Food travels through the mouth, oesophagus, stomach, small intestine and large intestine. Digestion breaks food into smaller substances that the body can absorb.",guBody:"ખોરાક મોં, અન્નનળી, જઠર, નાનું આંતરડું અને મોટું આંતરડુંમાંથી પસાર થાય છે. પાચન ખોરાકને નાના પદાર્થોમાં તોડે છે.",steps:["Mouth: teeth break food and saliva starts starch digestion.","Oesophagus: peristalsis moves food to the stomach.","Stomach: acid and enzymes help digest food, especially proteins.","Small intestine: digestion is completed and nutrients are absorbed by villi.","Large intestine: water is absorbed and waste is formed."],activity:"Where are most digested nutrients absorbed?",answer:"small intestine",extra:"The liver makes bile; the gallbladder stores it; the pancreas releases digestive enzymes."},
+ {title:"Respiratory System",gu:"શ્વસનતંત્ર",icon:"🫁",model:"organ",body:"The respiratory system brings oxygen into the body and removes carbon dioxide. Air travels through the nose, windpipe and bronchi to the lungs. Gas exchange occurs in tiny air sacs called alveoli.",guBody:"શ્વસનતંત્ર શરીરમાં ઓક્સિજન લાવે છે અને કાર્બન ડાયોક્સાઇડ બહાર કાઢે છે.",steps:["Breathe in through your nose.","Air passes down the trachea.","Air reaches the lungs through bronchi.","Oxygen enters blood at the alveoli.","Carbon dioxide is breathed out."],activity:"What gas does the body take in for cellular respiration?",answer:"oxygen",extra:"Never hold your breath as a competition."},
+ {title:"The Human Heart",gu:"માનવ હૃદય",icon:"❤️",model:"organ",body:"The heart is a muscular pump. It sends blood to the lungs to receive oxygen and pumps oxygen-rich blood to the rest of the body.",guBody:"હૃદય એક સ્નાયુબદ્ધ પંપ છે. તે લોહીને ફેફસાં સુધી મોકલે છે અને ઓક્સિજનયુક્ત લોહી શરીરમાં પહોંચાડે છે.",steps:["The right side sends blood to the lungs.","The lungs add oxygen to the blood.","The left side pumps oxygen-rich blood to the body.","Blood returns to the heart."],activity:"Which organ pumps blood around the body?",answer:"heart",extra:"The heart has four chambers."}
+ ],
+ env:[
+ {title:"Water Cycle",gu:"જળચક્ર",icon:"🌧️",model:"molecule",body:"The Sun heats water, causing evaporation. Water vapour cools and condenses into clouds. Water returns as precipitation and collects in rivers, lakes and oceans.",guBody:"સૂર્યની ગરમીથી પાણીનું બાષ્પીભવન થાય છે. વરાળ ઠંડી થઈ વાદળ બનાવે છે અને વરસાદરૂપે પાછી આવે છે.",steps:["Sun heats water.","Water evaporates into vapour.","Vapour condenses to form clouds.","Rain falls.","Water collects and the cycle continues."],activity:"What is liquid water becoming vapour called?",answer:"evaporation",extra:"Healthy ecosystems help maintain the water cycle."},
+ {title:"Rainwater Harvesting",gu:"વરસાદી પાણીનો સંગ્રહ",icon:"🏡",model:"cube",body:"Rainwater harvesting collects rain from roofs. A filter can remove debris before water is stored or directed to recharge groundwater.",guBody:"વરસાદી પાણીનો સંગ્રહ છત પરથી પાણી ભેગું કરે છે અને ભૂગર્ભજળનું પુનર્ભરણ કરવામાં મદદ કરે છે.",steps:["Collect roof runoff in a safe model.","Pass water through a demonstration filter.","Store it in a covered container.","Do not drink demonstration water."],activity:"Which resource can rainwater harvesting help recharge?",answer:"groundwater",extra:"Real installations should follow local rules."}
+ ],
+ cs:[
+ {title:"How a Website Works",gu:"વેબસાઇટ કેવી રીતે કામ કરે છે?",icon:"🌐",model:"network",body:"A browser sends a request to a web server. The server returns HTML, CSS and JavaScript files. The browser uses them to display the website.",guBody:"બ્રાઉઝર વેબ સર્વરને વિનંતી મોકલે છે. સર્વર HTML, CSS અને JavaScript ફાઇલો મોકલે છે.",steps:["Type a website address.","The browser requests the page.","The server responds with files.","The browser displays the page."],activity:"Which language gives a webpage its structure?",answer:"html",extra:"HTML structures content, CSS styles it and JavaScript adds interactivity."},
+ {title:"Algorithm and Logic",gu:"અલ્ગોરિધમ અને તર્ક",icon:"🧠",model:"network",body:"An algorithm is a clear sequence of steps used to solve a problem. Computers follow instructions written in a programming language.",guBody:"અલ્ગોરિધમ સમસ્યા ઉકેલવા માટેના સ્પષ્ટ પગલાંનો ક્રમ છે.",steps:["Define the problem.","Break it into small steps.","Arrange the steps.","Test the result."],activity:"What do we call a sequence of problem-solving steps?",answer:"algorithm",extra:"Algorithms are used in apps, games, maps and search engines."}
+ ]
 };
-document.getElementById("matterResult").innerText=t(...data[m]);
+
+const questions={
+ math:[
+ ["What is 15% of 200?","15","20","30","40",2,"15% of 200 = 30."],
+ ["A cube has how many faces?","4","6","8","12",1,"A cube has six square faces."],
+ ["What is 5²?","10","15","20","25",3,"5 × 5 = 25."]
+ ],
+ physics:[
+ ["What is the SI unit of force?","Joule","Newton","Watt","Volt",1,"Force is measured in newtons."],
+ ["Which energy does a motor produce?","Mechanical","Chemical","Nuclear","Sound only",0,"A motor converts electrical energy into mechanical energy."],
+ ["Speed is equal to:","Time ÷ Distance","Distance × Time","Distance ÷ Time","Mass ÷ Time",2,"Speed = distance divided by time."]
+ ],
+ chem:[
+ ["What is the formula of water?","CO₂","H₂O","O₂","NaCl",1,"Water contains two hydrogen atoms and one oxygen atom."],
+ ["Which gas is needed for ordinary rusting?","Helium","Nitrogen","Oxygen","Neon",2,"Iron reacts with oxygen and water."],
+ ["What is the basic unit of an element?","Atom","Cell","Tissue","Organ",0,"An atom is the basic unit of an element."]
+ ],
+ bio:[
+ ["Where does most nutrient absorption occur?","Mouth","Stomach","Small intestine","Large intestine",2,"Villi in the small intestine absorb nutrients."],
+ ["Which organ pumps blood?","Liver","Heart","Kidney","Lung",1,"The heart pumps blood around the body."],
+ ["Which gas do humans need for cellular respiration?","Oxygen","Helium","Neon","Hydrogen",0,"Cells use oxygen during aerobic respiration."]
+ ],
+ env:[
+ ["What is water vapour becoming liquid droplets called?","Evaporation","Condensation","Melting","Freezing",1,"Condensation helps form clouds."],
+ ["Which action saves water?","Leaking taps","Leaving taps open","Rainwater harvesting","Wasting water",2,"Rainwater harvesting collects water."],
+ ["What is an ecosystem?","Only animals","Living and non-living things interacting","Only plants","Only water",1,"An ecosystem includes organisms and their environment."]
+ ],
+ cs:[
+ ["Which language structures a webpage?","HTML","CSS","SQL","Python only",0,"HTML provides the structure of webpage content."],
+ ["What is an algorithm?","A monitor","A sequence of steps","A keyboard","A computer virus",1,"An algorithm is a problem-solving method."],
+ ["Which technology styles webpages?","HTML","CSS","RAM","CPU",1,"CSS controls webpage appearance."]
+ ]
+};
+
+let lang="en",currentSubject=null,currentMode=null,currentLesson=0;
+let qIndex=0,score=0,answered=false,scale=1,rotX=-12,rotY=20;
+let drag=false,lastX=0,lastY=0;
+
+function t(en,gu){return lang==="en"?en:gu}
+function subjectName(s){return t(s.en,s.gu)}
+
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("view").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-const questions=[
-{q:"What is the value of 3² + 4²?",g:"3² + 4² ની કિંમત કેટલી?",o:["12","25","49","7"],a:1,why:"9 + 16 = 25."},
-{q:"What is the SI unit of force?",g:"બળનો SI એકમ કયો છે?",o:["Joule","Newton","Watt","Metre"],a:1,why:"Force is measured in Newtons."},
-{q:"What is the chemical formula of water?",g:"પાણીનું રાસાયણિક સૂત્ર કયું છે?",o:["CO₂","O₂","H₂O","NaCl"],a:2,why:"Water contains two hydrogen atoms and one oxygen atom."},
-{q:"What is the basic unit of life?",g:"જીવનનો મૂળભૂત એકમ કયો છે?",o:["Tissue","Organ","Cell","Atom"],a:2,why:"The cell is the basic unit of life."},
-{q:"Which of these helps reduce pollution?",g:"આમાંથી કયું પ્રદૂષણ ઘટાડવામાં મદદ કરે છે?",o:["Burning plastic","Planting trees","Wasting water","Littering"],a:1,why:"Trees absorb carbon dioxide and support ecosystems."},
-{q:"What does HTML help create?",g:"HTML શેના નિર્માણમાં મદદ કરે છે?",o:["Webpages","Roads","Electricity","Engines"],a:0,why:"HTML structures webpages."}
-];
-function startQuiz(){
-score=0;questionIndex=0;
-renderQuestion();
+function toggleLanguage(){
+ lang=lang==="en"?"gu":"en";
+ document.getElementById("languageButton").textContent=lang==="en"?"ગુજરાતી":"English";
+ renderHome();
+ if(currentSubject && currentMode==="lesson")showLesson(currentLesson);
+ else if(currentSubject && currentMode==="quiz")showQuiz();
+ else if(currentSubject)showSubject(currentSubject);
 }
-function renderQuestion(){
-let q=questions[questionIndex];
-if(!q){
-document.getElementById("app").innerHTML=`
-<div class="content" style="text-align:center">
-<h1>🎉 ${t("Quiz Completed!","ક્વિઝ પૂર્ણ થઈ!")}</h1>
-<div class="about-name">${score}/${questions.length}</div>
-<h2>${t("Your Score","તમારો સ્કોર")}</h2>
-<p>${t("Keep learning and try again!","શીખતા રહો અને ફરી પ્રયત્ન કરો!")}</p>
-<button class="action gold" onclick="startQuiz()">${t("Try Again","ફરી પ્રયત્ન કરો")}</button>
-<button class="action" onclick="home()">${t("Home","હોમ")}</button>
-</div>`;return;
+function renderHome(){
+ const w=lang==="en"
+ ?["Learn beyond","Explore Subjects ↓","Choose Your Subject","Knowledge is not just memorising. It is understanding.","Learn a concept, see how it works, try an activity and test your understanding. Always perform experiments safely and with teacher or adult supervision.","Explore six subjects through MCQs, practical knowledge, real-life examples, interactive diagrams and experiments. Learn how the world works!"]
+ :["પાઠ્યપુસ્તકથી આગળ શીખો","વિષયો જુઓ ↓","તમારો વિષય પસંદ કરો","જ્ઞાન માત્ર ગોખવાનું નથી. સમજવાનું છે.","વિચાર શીખો, તે કેવી રીતે કાર્ય કરે છે તે જુઓ, પ્રવૃત્તિ કરો અને તમારી સમજ ચકાસો. પ્રયોગો શિક્ષક અથવા વડીલની દેખરેખ હેઠળ કરો.","MCQ, પ્રાયોગિક જ્ઞાન, વાસ્તવિક ઉદાહરણો અને ઇન્ટરેક્ટિવ આકૃતિઓ દ્વારા છ વિષયો શીખો."];
+ document.getElementById("heroTitle").innerHTML=w[0]+" <span>"+(lang==="en"?"textbooks.":"પાઠ્યપુસ્તકો.")+"</span>";
+ document.getElementById("exploreButton").textContent=w[1];
+ document.getElementById("subjectHeading").textContent=w[2];
+ document.getElementById("missionTitle").textContent=w[3];
+ document.getElementById("missionText").textContent=w[4];
+ document.getElementById("heroText").textContent=w[5];
+ document.getElementById("subjects").innerHTML=subjects.map(s=>`
+ <div class="subject-card" onclick="showSubject('${s.id}')">
+ <div class="subject-icon">${s.icon}</div><h3>${subjectName(s)}</h3>
+ <p>${t(s.desc,s.gd)}</p><span class="pill">Class 9 • ${t("Two learning modes","શીખવાની બે રીતો")}</span>
+ </div>`).join("");
 }
-document.getElementById("app").innerHTML=`
-<div class="content">
-<p class="small">${t("Question","પ્રશ્ન")} ${questionIndex+1} / ${questions.length}</p>
-<h2>${t(q.q,q.g)}</h2>
-<div id="options">${q.o.map((o,i)=>`
-<button class="answer" onclick="checkAnswer(${i})">${o}</button>`).join("")}</div>
-<p id="feedback"></p>
-<button id="nextBtn" class="action gold hidden" onclick="nextQuestion()">${t("Next Question","આગળનો પ્રશ્ન")} →</button>
-</div>`;
+function getSubject(id){return subjects.find(s=>s.id===id)}
+function showAbout(){
+ document.getElementById("home").classList.add("hidden");
+ const v=document.getElementById("view");v.classList.remove("hidden");
+ v.innerHTML=`<button class="btn" onclick="goHome()">← ${t("Back to Home","મુખ્ય પૃષ્ઠ પર પાછા")}</button>
+ <div class="about" style="margin-top:18px">
+ <div class="india">🇮🇳 MADE IN INDIA</div><div class="flagline"></div>
+ <h1>INDIAN RIVAL</h1><h3>LEARN. EXPERIMENT. INVENT.</h3>
+ <div class="founder">KRISHAV TRIPATHI</div><h3>FOUNDER &amp; CREATOR</h3>
+ <p>${t("Proudly Made in India. Built for the future of learning.","ગર્વથી ભારતમાં બનાવેલ. ભવિષ્યના શિક્ષણ માટે બનાવેલ.")}</p>
+ <p>${t("An interactive Class 9 learning platform for GSEB and CBSE students.","GSEB અને CBSE વિદ્યાર્થીઓ માટે ઇન્ટરેક્ટિવ ધોરણ 9 અભ્યાસ મંચ.")}</p>
+ <p>${t("Learn through MCQs, practical knowledge, experiments and interactive diagrams.","MCQ, પ્રાયોગિક જ્ઞાન, પ્રયોગો અને ઇન્ટરેક્ટિવ આકૃતિઓ દ્વારા શીખો.")}</p>
+ <div class="flagline"></div><div class="india">🇮🇳 JAI HIND 🇮🇳</div>
+ </div>`;
+ window.scrollTo(0,0);
 }
-function checkAnswer(i){
-let q=questions[questionIndex];
-let buttons=document.querySelectorAll(".answer");
-buttons.forEach((b,index)=>{
-b.disabled=true;
-if(index===q.a)b.classList.add("correct");
-if(index===i&&i!==q.a)b.classList.add("wrong");
-});
-if(i===q.a){score++;document.getElementById("feedback").innerText=t("Correct! Well done! ","સાચો જવાબ! શાબાશ! ")+q.why}
-else{document.getElementById("feedback").innerText=t("Not quite. Correct answer: ","સાચો જવાબ નથી. સાચો જવાબ: ")+q.o[q.a]+". "+q.why}
-document.getElementById("nextBtn").classList.remove("hidden");
+function showSubject(id){
+ currentSubject=id;currentMode="subject";
+ const s=getSubject(id),v=document.getElementById("view");
+ document.getElementById("home").classList.add("hidden");v.classList.remove("hidden");
+ v.innerHTML=`<button class="btn" onclick="goHome()">← ${t("Back to Home","મુખ્ય પૃષ્ઠ પર પાછા")}</button>
+ <div class="panel"><div class="eyebrow">CLASS 9 • ${s.icon} ${subjectName(s)}</div><h1>${subjectName(s)}</h1><p class="muted">${t(s.desc,s.gd)}</p></div>
+ <div class="mode-grid">
+ <div class="mode-card" onclick="startQuiz()"><div class="big">📝</div><h2>${t("MCQ Learning","MCQ અભ્યાસ")}</h2>
+ <p class="muted">${t("Questions, answers, explanations and scores.","પ્રશ્નો, જવાબો, સમજૂતી અને ગુણ.")}</p><button class="btn primary">${t("Start MCQ","MCQ શરૂ કરો")} →</button></div>
+ <div class="mode-card" onclick="showLessons()"><div class="big">🔬</div><h2>${t("Practical Knowledge","પ્રાયોગિક જ્ઞાન")}</h2>
+ <p class="muted">${t("Real-life examples, movable diagrams and activities.","વાસ્તવિક ઉદાહરણો, હલાવી શકાય તેવી આકૃતિઓ અને પ્રવૃત્તિઓ.")}</p><button class="btn green">${t("Explore Practical","પ્રાયોગિક જ્ઞાન જુઓ")} →</button></div>
+ </div>`;
+ window.scrollTo(0,0);
 }
-function nextQuestion(){questionIndex++;renderQuestion()}
-function changeLanguage(){
-lang=document.getElementById("language").value;
-if(currentSubject&&currentChapter){
-openChapter(currentSubject.chapters.indexOf(currentChapter));
-}else{home()}
+function startQuiz(){currentMode="quiz";qIndex=0;score=0;answered=false;showQuiz()}
+function showQuiz(){
+ const qs=questions[currentSubject],v=document.getElementById("view");
+ if(qIndex>=qs.length){
+ v.innerHTML=`<button class="btn" onclick="showSubject(currentSubject)">← ${t("Back","પાછા")}</button>
+ <div class="panel" style="text-align:center"><div style="font-size:55px">🏆</div><h1>${t("Quiz Completed!","ક્વિઝ પૂર્ણ!")}</h1>
+ <h2>${t("Your score","તમારો સ્કોર")}: ${score} / ${qs.length}</h2>
+ <button class="btn primary" onclick="startQuiz()">${t("Try Again","ફરી પ્રયાસ કરો")}</button>
+ <button class="btn" onclick="showSubject(currentSubject)">${t("Subject Home","વિષયનું મુખ્ય પૃષ્ઠ")}</button></div>`;
+ return;
+ }
+ const q=qs[qIndex];
+ v.innerHTML=`<button class="btn" onclick="showSubject(currentSubject)">← ${t("Back","પાછા")}</button>
+ <div class="panel"><div style="display:flex;justify-content:space-between"><b>${t("MCQ Learning","MCQ અભ્યાસ")}</b><span>${t("Score","સ્કોર")}: ${score}</span></div>
+ <p class="muted">${t("Question","પ્રશ્ન")} ${qIndex+1} / ${qs.length}</p>
+ <div class="progress"><div style="width:${qIndex/qs.length*100}%;height:8px"></div></div>
+ <div class="question">${q[0]}</div>
+ <div>${q.slice(1,5).map((a,i)=>`<button class="option" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>
+ <div id="feedback"></div><button class="btn primary hidden" id="nextQuestion" onclick="nextQuestion()">${t("Next Question →","આગળનો પ્રશ્ન →")}</button></div>`;
 }
-home();
+function chooseAnswer(choice){
+ if(answered)return;answered=true;
+ const q=questions[currentSubject][qIndex];
+ document.querySelectorAll(".option").forEach((b,i)=>{
+ b.disabled=true;if(i===q[5])b.classList.add("correct");
+ if(i===choice&&choice!==q[5])b.classList.add("wrong");
+ });
+ const correct=choice===q[5];if(correct)score++;
+ document.getElementById("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><b>${correct?t("Correct!","સાચો જવાબ!"):t("Not quite!","ફરી પ્રયત્ન કરો!")}</b><br>${t("Explanation:","સમજૂતી:")} ${q[6]}</div>`;
+ document.getElementById("nextQuestion").classList.remove("hidden");
+}
+function nextQuestion(){qIndex++;answered=false;showQuiz()}
+function showLessons(){
+ currentMode="lessons";const s=getSubject(currentSubject);
+ document.getElementById("view").innerHTML=`<button class="btn" onclick="showSubject(currentSubject)">← ${t("Back","પાછા")}</button>
+ <div class="panel"><div class="eyebrow">${t("PRACTICAL KNOWLEDGE","પ્રાયોગિક જ્ઞાન")}</div>
+ <h1>${subjectName(s)} – ${t("Explore & Discover","શોધો અને શીખો")}</h1>
+ <p class="muted">${t("Choose a real-life lesson. Move the model, explore and try the challenge.","વાસ્તવિક જીવનનો પાઠ પસંદ કરો. મોડેલ ફેરવો અને પડકાર અજમાવો.")}</p></div>
+ <div class="lesson-list">${lessons[currentSubject].map((l,i)=>`<button class="lesson-btn" onclick="showLesson(${i})"><span style="font-size:26px">${l.icon}</span><br><b>${t(l.title,l.gu)}</b><small>${t("Open interactive lesson →","ઇન્ટરેક્ટિવ પાઠ ખોલો →")}</small></button>`).join("")}</div>`;
+}
+function showLesson(index){
+ currentMode="lesson";currentLesson=index;
+ const l=lessons[currentSubject][index],s=getSubject(currentSubject);
+ scale=1;rotX=-12;rotY=20;
+ document.getElementById("view").innerHTML=`
+ <button class="btn" onclick="showLessons()">← ${t("All Practical Lessons","બધા પ્રાયોગિક પાઠ")}</button>
+ <div class="panel"><div class="eyebrow">${t("PRACTICAL KNOWLEDGE","પ્રાયોગિક જ્ઞાન")} • ${subjectName(s)}</div>
+ <h1>${l.icon} ${t(l.title,l.gu)}</h1><p class="muted">${t(l.body,l.guBody)}</p></div>
+ <div class="panel"><h2>🧊 ${t("Interactive 3D-style Model","ઇન્ટરેક્ટિવ 3D મોડેલ")}</h2>
+ <p class="muted">${t("Drag to rotate. Use buttons or mouse wheel to zoom.","ફેરવવા ખેંચો. ઝૂમ કરવા બટન અથવા માઉસ વ્હીલનો ઉપયોગ કરો.")}</p>
+ <div class="diagram-area"><div class="diagram-stage" id="stage"><div class="model ${l.model==="organ"?"model-organ":l.model==="molecule"?"model-molecule":l.model==="network"?"model-network":""}" id="model">
+ <div class="model-face face-front">${l.icon}</div><div class="model-face face-back">${l.icon}</div>
+ <div class="model-face face-left">🔵</div><div class="model-face face-right">🟢</div>
+ <div class="model-face face-top">🟡</div><div class="model-face face-bottom">🔴</div></div></div>
+ <div class="diagram-controls"><button class="btn" onclick="rotateModel(-25,0)">↶</button>
+ <button class="btn" onclick="rotateModel(25,0)">↷</button><button class="btn" onclick="zoomModel(.15)">＋</button>
+ <button class="btn" onclick="zoomModel(-.15)">－</button><button class="btn" onclick="resetModel()">⟲ ${t("Reset","રીસેટ")}</button></div>
+ <div class="legend"><span>🔵 ${t("Part A","ભાગ A")}</span><span>🟢 ${t("Part B","ભાગ B")}</span><span>🟡 ${t("Part C","ભાગ C")}</span></div></div>
+ <p class="muted" style="font-size:12px">${t("Simplified interactive 3D-style learning visual, not a detailed scientific 3D model.","સરળ ઇન્ટરેક્ટિવ 3D શૈક્ષણિક આકૃતિ, સંપૂર્ણ વૈજ્ઞાનિક મોડેલ નથી.")}</p></div>
+ <div class="panel"><h2>📖 ${t("How does it work?","તે કેવી રીતે કાર્ય કરે છે?")}</h2>
+ <p class="muted">${t(l.body,l.guBody)}</p><ol class="step-list">${l.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+ <div class="callout"><b>${t("Real-life connection","વાસ્તવિક જીવન સાથે સંબંધ")}:</b> ${l.extra}</div></div>
+ <div class="panel"><h2>🎯 ${t("Interactive Challenge","ઇન્ટરેક્ટિવ પડકાર")}</h2>
+ <div class="activity-box"><b>${l.activity}</b>
+ <input id="challengeAnswer" placeholder="${t("Type your answer here...","અહીં જવાબ લખો...")}">
+ <button class="btn green" onclick="checkChallenge()">${t("Check Answer","જવાબ તપાસો")}</button><div id="challengeResult"></div></div></div>
+ <div class="panel"><h3>🛡️ ${t("Safety First","સૌપ્રથમ સુરક્ષા")}</h3>
+ <p class="muted">${t("Do not experiment with mains electricity, chemicals, flames or medicines. Ask a teacher or responsible adult to supervise hands-on activities.","ઘરની વીજળી, રસાયણો, આગ અથવા દવાઓના પ્રયોગો જાતે ન કરો. શિક્ષક અથવા વડીલની દેખરેખમાં પ્રવૃત્તિ કરો.")}</p></div>`;
+ setupDrag();
+}
+function updateModel(){
+ const m=document.getElementById("model");if(m)m.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+}
+function rotateModel(x,y){rotY+=x;rotX+=y;updateModel()}
+function zoomModel(z){scale=Math.max(.55,Math.min(1.8,scale+z));updateModel()}
+function resetModel(){scale=1;rotX=-12;rotY=20;updateModel()}
+function setupDrag(){
+ const stage=document.getElementById("stage");if(!stage)return;
+ stage.addEventListener("pointerdown",e=>{
+ drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);
+ });
+ stage.addEventListener("pointermove",e=>{
+ if(!drag)return;rotY+=(e.clientX-lastX)*.7;rotX-=(e.clientY-lastY)*.7;
+ lastX=e.clientX;lastY=e.clientY;updateModel();
+ });
+ stage.addEventListener("pointerup",()=>drag=false);
+ stage.addEventListener("pointercancel",()=>drag=false);
+ stage.addEventListener("wheel",e=>{e.preventDefault();zoomModel(e.deltaY<0?.08:-.08)},{passive:false});
+}
+function checkChallenge(){
+ const l=lessons[currentSubject][currentLesson];
+ const val=document.getElementById("challengeAnswer").value.trim().toLowerCase();
+ const result=document.getElementById("challengeResult");
+ if(val===l.answer.toLowerCase()){
+ result.innerHTML=`<div class="feedback good">${t("Excellent! Correct answer. 🎉","શાબાશ! સાચો જવાબ. 🎉")}</div>`;
+ }else{
+ result.innerHTML=`<div class="feedback bad">${t("Try again! Think about the explanation above.","ફરી પ્રયાસ કરો! ઉપરની સમજૂતી વાંચો.")}</div>`;
+ }
+}
+renderHome();
 </script>
 </body>
 </html>
